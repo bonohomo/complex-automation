@@ -1,46 +1,31 @@
-# Getting Started with Create React App
+# Комплексная автоматизация
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Дипломный проект на React, React Router и TypeScript. За сборку отвечает esbuild. Для запуска установите Node.js 24 LTS (или 22.18+), откройте каталог проекта в терминале и выполните `npm ci`, затем `npm start`. По умолчанию главная доступна на http://localhost:3000. Остановить сервер можно через Ctrl+C. Если порт занят, выполните `npm start -- --port 3001`. Для UI-кита добавьте к нему `ui-kit`. Команда `npm run build` запускает проверку типов и создаёт статическую сборку в dist. Команда `npm run preview` открывает эту сборку. Развёртывание рассчитано на корень домена.
 
-## Available Scripts
+Команда `npm run typecheck` проверяет типы без сборки. Для запуска из исходников используйте папку с package.json. Файлы JavaScript в dist генерируются автоматически.
 
-In the project directory, you can run:
+## Как устроен сайт
 
-### `npm start`
+- public/index.html — шаблон страницы. build.ts запускает локальный сервер с автоматической перезагрузкой, собирает TSX и CSS и подготавливает прямые ссылки для статического хостинга. Для предпросмотра готовой сборки выполните `npm run build`, затем `npm run preview`.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- src/main.tsx подключает React и BrowserRouter. src/App.tsx собирает разделы главной и UI-кит. BrowserRouter переключает страницы без перезагрузки. Маршруты /about, /projects, /documents, /blog, /blog/gas-control, /contacts и /ui-kit открываются по прямой ссылке. Компоненты компании, блога и статьи лежат в src/Pages.tsx. При добавлении маршрута обновите также build.ts, чтобы статический сервер мог открыть его напрямую.
+- src/ui.tsx содержит кнопку-ссылку, подпись раздела и модальное окно. src/styles.css задаёт переменные, локальные шрифты, сетку и адаптивные правила.
+- src/Portfolio.tsx связывает выбор города и карточку через состояние selected. Интервал переключения 9 секунд действует только в зоне видимости. При ручном выборе автопоказ останавливается. Режим уменьшенного движения учитывается при загрузке.
+- src/projects.json содержит 28 записей из референс-листа. Для ссылки добавьте в нужную запись необязательное строковое поле article с адресом статьи. При city равном null запись видна только в списке. № 1, 2, 15, 17, 22, 23 оставлены без координат. У № 23 в источнике нет названия. Для части остальных записей город определён по предприятию. Сверьте привязки с заказчиком до открытой публикации. Названия заказчиков и логотипы исключены из версии 0.2. География и сроки могут косвенно указывать на объект.
+- src/cities.json хранит центры городов на фрагменте карты. Для долготы L и широты B координаты равны x = (L − 20) × 13, y = (65 − B) × 23. Размер SVG 936 × 506. Подложка упрощена из [Click That 'Hood](https://github.com/codeforgermany/click_that_hood/blob/main/public/data/russia.geojson). Точки не показывают адреса площадок.
+- src/Contact.tsx формирует черновик на устройстве посетителя. Письмо отправляет сам посетитель. Для автоматического приёма обращений потребуется серверный обработчик и согласованный порядок обработки данных. Не помещайте секреты во frontend.
+- public/logo.svg и mark.svg получены из контуров фирменного бланка. Сюжет первого экрана иллюстративный. В public/docs собраны документы, домашний адрес в копии уведомления скрыт. Проверяйте подлинность по оригиналу. Перед открытой публикацией согласуйте материалы с компанией.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Ручная проверка
 
-### `npm test`
+Откройте карту, дважды нажмите на Кстово и сравните карточки. В списке найдите Пермь и проверьте четыре работы. Закройте карточку клавишей Escape. Подготовьте заявку с тестовым email без отправки. Проверьте меню при ширине 360 px.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Главная в версии 0.3
 
-### `npm run build`
+В src/HomeSections.tsx находятся три компонента. Directions связывает направления с номерами примеров из projects.json. Вход по ссылке /projects?project=9 выбирает нужный объект и приостанавливает автопоказ. ProjectStory опирается на записи 9 и 18. BudgetExample показывает оценки из первых двух вариантов в public/docs/article.pdf. При изменении сумм сверяйте их с таблицей в src/Pages.tsx.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Инфографика и движение в версии 0.4
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+ProjectStats.tsx считает проекты по году начала, типу объекта и доле собственных работ. Одна точка представляет одну запись. Доля модернизации округлена до целого процента. В сравнении смет можно переключать рубли и метры. Шкала в каждом режиме строится по большему из двух значений.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+useInView.ts отслеживает видимость схем и карты через IntersectionObserver. Анимации включены только при системной настройке prefers-reduced-motion: no-preference. При уменьшенном движении графики сразу показаны целиком, автопоказ карты можно запустить вручную.
