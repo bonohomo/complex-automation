@@ -1,5 +1,9 @@
 import { type ReactNode } from "react";
 
-export function Label({ children }: { children: ReactNode }) {
+interface LabelProps {
+  children: ReactNode;
+}
+
+export function Label({ children }: LabelProps) {
   return <div className="label">{children}</div>;
 }

@@ -8,7 +8,11 @@ const links = [
   ["contacts", "Контакты"],
 ];
 
-export function Nav({ close }: { close?: () => void }) {
+interface NavProps {
+  close?: () => void;
+}
+
+export function Nav({ close }: NavProps) {
   return (
     <nav>
       {links.map(([id, name]) => (

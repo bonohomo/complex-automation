@@ -1,13 +1,13 @@
 import { ArrowRight } from "lucide-react";
 import { projects, type Project } from "../../data/portfolio";
 
-type Props = {
+interface ProjectListProps {
   search: string;
   setSearch: (value: string) => void;
   onOpen: (project: Project) => void;
-};
+}
 
-export function ProjectList({ search, setSearch, onOpen }: Props) {
+export function ProjectList({ search, setSearch, onOpen }: ProjectListProps) {
   const query = search.trim().toLowerCase();
   const results = projects.filter((project) =>
     [

@@ -1,15 +1,17 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 
+interface ModalProps {
+  title: string;
+  children: ReactNode;
+  close: () => void;
+}
+
 export function Modal({
   title,
   children,
   close,
-}: {
-  title: string;
-  children: ReactNode;
-  close: () => void;
-}) {
+}: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current;

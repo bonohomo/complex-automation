@@ -1,12 +1,31 @@
 import data from "./articles.json" with { type: "json" };
 
-export type ArticleBlock =
-  | { type: "paragraph" | "heading"; text: string }
-  | { type: "cta"; title?: string; text: string }
-  | { type: "pdf"; text: string; href: string }
-  | { type: "table"; headers: string[]; rows: string[][] };
+interface TextBlock {
+  type: "paragraph" | "heading";
+  text: string;
+}
 
-type Article = {
+interface CtaBlock {
+  type: "cta";
+  title?: string;
+  text: string;
+}
+
+interface PdfBlock {
+  type: "pdf";
+  text: string;
+  href: string;
+}
+
+interface TableBlock {
+  type: "table";
+  headers: string[];
+  rows: string[][];
+}
+
+export type ArticleBlock = TextBlock | CtaBlock | PdfBlock | TableBlock;
+
+interface Article {
   id?: number;
   slug: string;
   title: string;
@@ -15,7 +34,7 @@ type Article = {
   image?: string;
   date?: string;
   content: ArticleBlock[];
-};
+}
 
 function hasText(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;

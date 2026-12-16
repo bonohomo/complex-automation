@@ -16,7 +16,11 @@ const docs = [
   ["training.pdf", "Свидетельство об обучении по автоматике нефтепроводов"],
 ];
 
-export function Documents({ standalone = false }: { standalone?: boolean }) {
+interface DocumentsProps {
+  standalone?: boolean;
+}
+
+export function Documents({ standalone = false }: DocumentsProps) {
   const Title = standalone ? "h1" : "h2";
   return (
     <section id="docs" className="pale">

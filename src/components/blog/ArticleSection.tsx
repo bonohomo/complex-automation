@@ -2,7 +2,11 @@ import { FileText, ArrowUpRight } from "lucide-react";
 import { Button } from "../ui/Button";
 import { type ArticleBlock } from "../../data/articles";
 
-export function ArticleSection({ block }: { block: ArticleBlock }) {
+interface ArticleSectionProps {
+  block: ArticleBlock;
+}
+
+export function ArticleSection({ block }: ArticleSectionProps) {
   switch (block.type) {
     case "heading":
       return <h2>{block.text}</h2>;

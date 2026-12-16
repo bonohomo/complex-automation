@@ -1,7 +1,11 @@
 import { MapPin } from "lucide-react";
 import { mapped, type Project } from "../../data/portfolio";
 
-export function ProjectSlides({ selected }: { selected: Project }) {
+interface ProjectSlidesProps {
+  selected: Project;
+}
+
+export function ProjectSlides({ selected }: ProjectSlidesProps) {
   return (
     <div className="project-slides">
       {mapped.map((project) => (

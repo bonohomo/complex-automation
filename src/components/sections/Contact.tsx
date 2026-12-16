@@ -3,7 +3,11 @@ import { ArrowUpRight, Copy } from "lucide-react";
 import { Label } from "../ui/Label";
 import { email, phone, tel } from "../../data/contacts";
 
-export function Contact({ standalone = false }: { standalone?: boolean }) {
+interface ContactProps {
+  standalone?: boolean;
+}
+
+export function Contact({ standalone = false }: ContactProps) {
   const Title = standalone ? "h1" : "h2";
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState(false);

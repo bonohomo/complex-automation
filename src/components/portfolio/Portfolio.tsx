@@ -11,7 +11,11 @@ import { ProjectDetails } from "./ProjectDetails";
 
 const slideDuration = 9000;
 
-export function Portfolio({ standalone = false }: { standalone?: boolean }) {
+interface PortfolioProps {
+  standalone?: boolean;
+}
+
+export function Portfolio({ standalone = false }: PortfolioProps) {
   const Title = standalone ? "h1" : "h2";
   const [params] = useSearchParams();
   const example = mapped.find((p) => p.id === Number(params.get("project")));

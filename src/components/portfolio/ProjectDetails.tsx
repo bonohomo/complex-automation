@@ -2,13 +2,13 @@ import { Modal } from "../ui/Modal";
 import { Button } from "../ui/Button";
 import { type Project } from "../../data/portfolio";
 
-type Props = {
+interface ProjectDetailsProps {
   details: Project;
   standalone: boolean;
   close: () => void;
-};
+}
 
-export function ProjectDetails({ details, standalone, close }: Props) {
+export function ProjectDetails({ details, standalone, close }: ProjectDetailsProps) {
   return (
     <Modal title={details.title} close={close}>
       <p>
