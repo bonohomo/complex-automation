@@ -1,4 +1,4 @@
-import { articles } from "./src/articles.ts";
+import { articles } from "./src/data/articles.ts";
 import { existsSync, copyFileSync, cpSync, mkdirSync, rmSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { build, context, type BuildOptions } from "esbuild";

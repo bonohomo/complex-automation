@@ -1084,7 +1084,7 @@ var require_react_development = __commonJS({
           }
           return dispatcher.useContext(Context);
         }
-        function useState10(initialState) {
+        function useState11(initialState) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useState(initialState);
         }
@@ -1887,7 +1887,7 @@ var require_react_development = __commonJS({
         exports.useMemo = useMemo5;
         exports.useReducer = useReducer;
         exports.useRef = useRef7;
-        exports.useState = useState10;
+        exports.useState = useState11;
         exports.useSyncExternalStore = useSyncExternalStore;
         exports.useTransition = useTransition;
         exports.version = ReactVersion;
@@ -2434,7 +2434,7 @@ var require_react_dom_development = __commonJS({
         var HostPortal = 4;
         var HostComponent = 5;
         var HostText = 6;
-        var Fragment12 = 7;
+        var Fragment13 = 7;
         var Mode = 8;
         var ContextConsumer = 9;
         var ContextProvider = 10;
@@ -3591,7 +3591,7 @@ var require_react_dom_development = __commonJS({
               return "DehydratedFragment";
             case ForwardRef:
               return getWrappedName$1(type, type.render, "ForwardRef");
-            case Fragment12:
+            case Fragment13:
               return "Fragment";
             case HostComponent:
               return type;
@@ -10422,8 +10422,8 @@ var require_react_dom_development = __commonJS({
             var nextNode = node.nextSibling;
             parentInstance.removeChild(node);
             if (nextNode && nextNode.nodeType === COMMENT_NODE) {
-              var data2 = nextNode.data;
-              if (data2 === SUSPENSE_END_DATA) {
+              var data3 = nextNode.data;
+              if (data3 === SUSPENSE_END_DATA) {
                 if (depth === 0) {
                   parentInstance.removeChild(nextNode);
                   retryIfBlockedOn(suspenseInstance);
@@ -10431,7 +10431,7 @@ var require_react_dom_development = __commonJS({
                 } else {
                   depth--;
                 }
-              } else if (data2 === SUSPENSE_START_DATA || data2 === SUSPENSE_PENDING_START_DATA || data2 === SUSPENSE_FALLBACK_START_DATA) {
+              } else if (data3 === SUSPENSE_START_DATA || data3 === SUSPENSE_PENDING_START_DATA || data3 === SUSPENSE_FALLBACK_START_DATA) {
                 depth++;
               }
             }
@@ -10576,14 +10576,14 @@ var require_react_dom_development = __commonJS({
           var depth = 0;
           while (node) {
             if (node.nodeType === COMMENT_NODE) {
-              var data2 = node.data;
-              if (data2 === SUSPENSE_END_DATA) {
+              var data3 = node.data;
+              if (data3 === SUSPENSE_END_DATA) {
                 if (depth === 0) {
                   return getNextHydratableSibling(node);
                 } else {
                   depth--;
                 }
-              } else if (data2 === SUSPENSE_START_DATA || data2 === SUSPENSE_FALLBACK_START_DATA || data2 === SUSPENSE_PENDING_START_DATA) {
+              } else if (data3 === SUSPENSE_START_DATA || data3 === SUSPENSE_FALLBACK_START_DATA || data3 === SUSPENSE_PENDING_START_DATA) {
                 depth++;
               }
             }
@@ -10596,14 +10596,14 @@ var require_react_dom_development = __commonJS({
           var depth = 0;
           while (node) {
             if (node.nodeType === COMMENT_NODE) {
-              var data2 = node.data;
-              if (data2 === SUSPENSE_START_DATA || data2 === SUSPENSE_FALLBACK_START_DATA || data2 === SUSPENSE_PENDING_START_DATA) {
+              var data3 = node.data;
+              if (data3 === SUSPENSE_START_DATA || data3 === SUSPENSE_FALLBACK_START_DATA || data3 === SUSPENSE_PENDING_START_DATA) {
                 if (depth === 0) {
                   return node;
                 } else {
                   depth--;
                 }
-              } else if (data2 === SUSPENSE_END_DATA) {
+              } else if (data3 === SUSPENSE_END_DATA) {
                 depth++;
               }
             }
@@ -12020,7 +12020,7 @@ var require_react_dom_development = __commonJS({
             }
           }
           function updateFragment2(returnFiber, current2, fragment, lanes, key) {
-            if (current2 === null || current2.tag !== Fragment12) {
+            if (current2 === null || current2.tag !== Fragment13) {
               var created = createFiberFromFragment(fragment, returnFiber.mode, lanes, key);
               created.return = returnFiber;
               return created;
@@ -12423,7 +12423,7 @@ var require_react_dom_development = __commonJS({
               if (child.key === key) {
                 var elementType = element.type;
                 if (elementType === REACT_FRAGMENT_TYPE) {
-                  if (child.tag === Fragment12) {
+                  if (child.tag === Fragment13) {
                     deleteRemainingChildren(returnFiber, child.sibling);
                     var existing = useFiber(child, element.props.children);
                     existing.return = returnFiber;
@@ -17899,7 +17899,7 @@ var require_react_dom_development = __commonJS({
               var _resolvedProps2 = workInProgress2.elementType === type ? _unresolvedProps2 : resolveDefaultProps(type, _unresolvedProps2);
               return updateForwardRef(current2, workInProgress2, type, _resolvedProps2, renderLanes2);
             }
-            case Fragment12:
+            case Fragment13:
               return updateFragment(current2, workInProgress2, renderLanes2);
             case Mode:
               return updateMode(current2, workInProgress2, renderLanes2);
@@ -18171,7 +18171,7 @@ var require_react_dom_development = __commonJS({
             case SimpleMemoComponent:
             case FunctionComponent:
             case ForwardRef:
-            case Fragment12:
+            case Fragment13:
             case Mode:
             case Profiler:
             case ContextConsumer:
@@ -22432,7 +22432,7 @@ var require_react_dom_development = __commonJS({
           return fiber;
         }
         function createFiberFromFragment(elements, mode, lanes, key) {
-          var fiber = createFiber(Fragment12, elements, key, mode);
+          var fiber = createFiber(Fragment13, elements, key, mode);
           fiber.lanes = lanes;
           return fiber;
         }
@@ -24464,11 +24464,11 @@ var require_react_jsx_runtime_development = __commonJS({
             return jsxWithValidation(type, props, key, false);
           }
         }
-        var jsx9 = jsxWithValidationDynamic;
-        var jsxs8 = jsxWithValidationStatic;
+        var jsx33 = jsxWithValidationDynamic;
+        var jsxs26 = jsxWithValidationStatic;
         exports.Fragment = REACT_FRAGMENT_TYPE;
-        exports.jsx = jsx9;
-        exports.jsxs = jsxs8;
+        exports.jsx = jsx33;
+        exports.jsxs = jsxs26;
       })();
     }
   }
@@ -25219,15 +25219,15 @@ var normalizePathname = (pathname) => removeTrailingSlash(pathname).replace(/^\/
 var normalizeSearch = (search) => !search || search === "?" ? "" : search.startsWith("?") ? search : "?" + search;
 var normalizeHash = (hash) => !hash || hash === "#" ? "" : hash.startsWith("#") ? hash : "#" + hash;
 var ErrorResponseImpl = class {
-  constructor(status, statusText, data2, internal = false) {
+  constructor(status, statusText, data22, internal = false) {
     this.status = status;
     this.statusText = statusText || "";
     this.internal = internal;
-    if (data2 instanceof Error) {
-      this.data = data2.toString();
-      this.error = data2;
+    if (data22 instanceof Error) {
+      this.data = data22.toString();
+      this.error = data22;
     } else {
-      this.data = data2;
+      this.data = data22;
     }
   }
 };
@@ -27412,431 +27412,14 @@ function useViewTransitionState(to, { relative } = {}) {
   return matchPath(path.pathname, nextPath) != null || matchPath(path.pathname, currentPath) != null;
 }
 
-// src/projects.json
-var projects_default = [
-  {
-    id: 1,
-    title: "Локальная система контроля загазованности",
-    customer: "ООО «Синтек» / АК «Транснефть»",
-    city: null,
-    description: "Проектирование локальной автоматики для измерения содержания вредных веществ в воздухе.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация",
-    share: "100%",
-    dates: "02.2023 — 03.2023"
-  },
-  {
-    id: 2,
-    title: "Лабораторный корпус научного центра",
-    customer: "ООО «Промсервис» / ООО «ЛИНК»",
-    city: null,
-    description: "Корректировка рабочей документации для нового лабораторного корпуса научно-исследовательского центра.",
-    kind: "Вновь строящийся объект",
-    scope: "Рабочая документация по разделам ПС, СС, ЭМ",
-    share: "100%",
-    dates: "05.2024 — 07.2024"
-  },
-  {
-    id: 3,
-    title: "Замена датчиков ПДК и ДВК",
-    customer: "ООО «АСУ-инжиниринг» / ООО «ЗапСибНефтехим»",
-    city: "Тобольск",
-    description: "Консультации по разработке верхнего уровня АСУ ТП при замене датчиков ПДК и ДВК.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация (консультационные услуги по разработке)",
-    share: "100%",
-    dates: "04.2023 — 05.2023"
-  },
-  {
-    id: 4,
-    title: "АСУ ТП перевалочного терминала",
-    customer: "ООО «ННГП» / ООО «РПК-Высоцк»",
-    city: "Высоцк",
-    description: "Дооснащение системы управления в рамках технического перевооружения перевалочного терминала.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделу АК (консультационные услуги по разработке)",
-    share: "100%",
-    dates: "10.2022 — 05.2023"
-  },
-  {
-    id: 5,
-    title: "Административный корпус НПЗ",
-    customer: "ООО «НИПТ» / «Газпромнефть-МНПЗ»",
-    city: "Москва",
-    description: "Рабочая документация для переоборудования помещений административно-бытового корпуса.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделам СС, ПС, СКС, РТ",
-    share: "100%",
-    dates: "03.2023 — 06.2023"
-  },
-  {
-    id: 6,
-    title: "Новая подстанция НПЗ",
-    customer: "ООО «НИПТ» / «Газпромнефть-ОНПЗ»",
-    city: "Омск",
-    description: "Проектирование систем для новой блочно-модульной подстанции при демонтаже старой установки.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделам СС, ПС, АСДУЭл",
-    share: "100%",
-    dates: "05.2023 — 07.2023"
-  },
-  {
-    id: 7,
-    title: "Автоматический учёт топлива",
-    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
-    city: "Екатеринбург",
-    description: "Проектирование автоматического учёта топлива при техническом перевооружении склада ГСМ.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделам АК, АТХ (консультационные услуги по разработке)",
-    share: "90%",
-    dates: "03.2024 — 07.2024"
-  },
-  {
-    id: 8,
-    title: "Автоматический учёт топлива",
-    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
-    city: "Ростов-на-Дону",
-    description: "Проектирование автоматического учёта топлива при техническом перевооружении склада ГСМ.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделам АК, АТХ (консультационные услуги по разработке)",
-    share: "90%",
-    dates: "03.2024 — 07.2024"
-  },
-  {
-    id: 9,
-    title: "Автоматический учёт топлива",
-    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
-    city: "Пермь",
-    description: "Проектирование автоматического учёта топлива при техническом перевооружении склада ГСМ.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделам АК, АТХ (консультационные услуги по разработке)",
-    share: "90%",
-    dates: "03.2024 — 07.2024"
-  },
-  {
-    id: 10,
-    title: "Узел подачи DMDS в печи пиролиза",
-    customer: "ООО «ННГП» / ООО «Сибур-Кстово»",
-    city: "Кстово",
-    description: "Рабочая документация и прикладная программа для раздельной подачи DMDS в печи пиролиза.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделам АК, АТХ, прикладное программное обеспечение",
-    share: "60%",
-    dates: "07.2023 — 11.2023"
-  },
-  {
-    id: 11,
-    title: "Контроль содержания хлора в воздухе",
-    customer: "ООО «ННГП» / ООО «Сибур-Кстово»",
-    city: "Кстово",
-    description: "Разработка верхнего уровня АСУ ТП для контроля содержания хлора в воздухе в здании реагентной обработки.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделам АК, АТХ, прикладное программное обеспечение",
-    share: "60%",
-    dates: "07.2023 — 11.2023"
-  },
-  {
-    id: 12,
-    title: "АСУ ТП малотоннажного производства",
-    customer: "ООО «ННГП» / ООО «ИНТЕСМО»",
-    city: "Волгоград",
-    description: "Разработка АСУ ТП при переходе к малотоннажному и каскадному производству.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделу АК",
-    share: "100%",
-    dates: "07.2023 — 11.2023"
-  },
-  {
-    id: 13,
-    title: "Перенос управления производством",
-    customer: "ООО «АСУ-инжиниринг» / ООО «Томскнефтехим»",
-    city: "Томск",
-    description: "Перенос управления несколькими производствами в новое помещение с обновлением проектной документации.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделам АК, СС, ЭМ, СКУД (консультационные услуги по разработке)",
-    share: "100%",
-    dates: "07.2024 — 11.2024"
-  },
-  {
-    id: 14,
-    title: "Алгоритмы ТСУ СУН",
-    customer: "ООО «АСУ-инжиниринг» / ООО «Сибур-Кстово»",
-    city: "Кстово",
-    description: "Разработка алгоритмов управления для нефтехимического производства.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделу АК (консультационные услуги по разработке)",
-    share: "100%",
-    dates: "09.2024 — 12.2024"
-  },
-  {
-    id: 15,
-    title: "Реконструкция нефтебазы",
-    customer: "ООО «ЛУКОЙЛ-Технологии»",
-    city: null,
-    description: "Разработка верхнего уровня АСУ ТП в рамках реконструкции нефтебазы.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделу АК",
-    share: "100%",
-    dates: "12.2024 — 02.2025"
-  },
-  {
-    id: 16,
-    title: "Техническое перевооружение нефтебазы",
-    customer: "ООО «ЛУКОЙЛ-Технологии»",
-    city: "Бугульма",
-    description: "Проектирование АСУ ТП при техническом перевооружении нефтебазы.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделу АК",
-    share: "100%",
-    dates: "12.2024 — 02.2025"
-  },
-  {
-    id: 17,
-    title: "Типовые решения для нефтебаз",
-    customer: "ООО «ЛУКОЙЛ-Технологии»",
-    city: null,
-    description: "Подготовка альбома типовых проектных решений для систем управления технологическими процессами нефтебаз.",
-    kind: "Типовые проектные решения",
-    scope: "Типовые проектные решения систем управления технологическими процессами нефтебаз",
-    share: "100%",
-    dates: "12.2024 — 02.2025"
-  },
-  {
-    id: 18,
-    title: "Авторский надзор за системой учёта топлива",
-    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
-    city: "Пермь",
-    description: "Авторский надзор при внедрении автоматического учёта топлива на складе ГСМ.",
-    kind: "Модернизация существующего объекта",
-    scope: "Авторский надзор",
-    share: "100%",
-    dates: "04.2025 — 09.2025"
-  },
-  {
-    id: 19,
-    title: "Контроль довзрывных концентраций ГСМ",
-    customer: "ООО «ЛУКОЙЛ-АЭРО»",
-    city: "Пермь",
-    description: "Разработка документации для системы контроля довзрывных концентраций ГСМ в топливозаправочном комплексе.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделу АТХ",
-    share: "100%",
-    dates: "04.2025 — 09.2025"
-  },
-  {
-    id: 20,
-    title: "Узел обессоливания речной воды",
-    customer: "ООО «АСУ-инжиниринг» / ООО «Томскнефтехим»",
-    city: "Томск",
-    description: "Корректировка документации при замене контрольно-измерительных приборов и регулирующей арматуры узла обессоливания воды.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделам АТХ, ЭМ, (консультационные услуги по разработке)",
-    share: "70%",
-    dates: "04.2025 — 09.2025"
-  },
-  {
-    id: 21,
-    title: "Электроснабжение модулей",
-    customer: "ООО «Инфраструктура ТК»",
-    city: "Кстово",
-    description: "Рабочая документация для временного подключения электроприёмников модульных зданий.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделу АК",
-    share: "100%",
-    dates: "07.2025 — 07.2025"
-  },
-  {
-    id: 22,
-    title: "Площадка перевалки нефти",
-    customer: "ООО «Инриск-Холдинг» / ООО «ЛУКОЙЛ-ЦЕНТРНЕФТЕПРОДУКТ»",
-    city: null,
-    description: "Документация по автоматизации площадки хранения и перевалки нефти и нефтепродуктов.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделу АТХ",
-    share: "70%",
-    dates: "04.2025 — 09.2025"
-  },
-  {
-    id: 23,
-    title: "Рабочая документация по разделу АТХ",
-    customer: "ООО «Инриск-Холдинг» / ООО «ЛУКОЙЛ-ЦЕНТРНЕФТЕПРОДУКТ»",
-    city: null,
-    description: "Разработка рабочей документации по автоматизации технологических процессов при модернизации объекта.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделу АТХ",
-    share: "70%",
-    dates: "12.2025 — 05.2026"
-  },
-  {
-    id: 24,
-    title: "Авторский надзор за системой учёта топлива",
-    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
-    city: "Ростов-на-Дону",
-    description: "Авторский надзор при внедрении автоматического учёта топлива на складе ГСМ.",
-    kind: "Модернизация существующего объекта",
-    scope: "Авторский надзор",
-    share: "100%",
-    dates: "04.2026 — 07.2026"
-  },
-  {
-    id: 25,
-    title: "Контроль довзрывных концентраций ГСМ",
-    customer: "ООО «ЛУКОЙЛ-АЭРО»",
-    city: "Ростов-на-Дону",
-    description: "Проектирование системы контроля довзрывных концентраций ГСМ в топливозаправочном комплексе.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделу АТХ",
-    share: "100%",
-    dates: "01.2026 — 06.2026"
-  },
-  {
-    id: 26,
-    title: "Авторский надзор за системой контроля ГСМ",
-    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
-    city: "Пермь",
-    description: "Авторский надзор за реализацией проекта контроля довзрывных концентраций ГСМ.",
-    kind: "Модернизация существующего объекта",
-    scope: "Авторский надзор",
-    share: "100%",
-    dates: "09.2026 — 10.2026"
-  },
-  {
-    id: 27,
-    title: "Авторский надзор за системой учёта топлива",
-    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
-    city: "Екатеринбург",
-    description: "Авторский надзор при внедрении автоматического учёта топлива на складе ГСМ.",
-    kind: "Модернизация существующего объекта",
-    scope: "Авторский надзор",
-    share: "100%",
-    dates: "11.2026 — 12.2026"
-  },
-  {
-    id: 28,
-    title: "Контроль pH при очистке стоков",
-    customer: "ООО «НИПТ» / ООО «Экоин-НОРСИ»",
-    city: "Кстово",
-    description: "Обновление проекта АСУ ТП для вывода показаний pH на рабочее место оператора участка очистки стоков.",
-    kind: "Модернизация существующего объекта",
-    scope: "Рабочая документация по разделу АК",
-    share: "100%",
-    dates: "11.2026 — 12.2026"
-  }
-];
+// src/App.tsx
+var import_react10 = __toESM(require_react(), 1);
 
-// src/useInView.ts
-var import_react = __toESM(require_react(), 1);
-function useInView() {
-  const ref = (0, import_react.useRef)(null);
-  const [visible, setVisible] = (0, import_react.useState)(false);
-  (0, import_react.useEffect)(() => {
-    const element = ref.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
-      { rootMargin: "0px 0px -5% 0px" }
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  return { ref, visible };
-}
-
-// src/ProjectStats.tsx
-var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
-var total = projects_default.length;
-var modernized = projects_default.filter(
-  (p) => p.kind.startsWith("Модернизация")
-).length;
-var inHouse = projects_default.filter((p) => p.share === "100%").length;
-var percent = Math.round(modernized / total * 100);
-var starts = projects_default.map((p) => p.dates.slice(3, 7));
-var years = [...new Set(starts)].sort().map((year) => ({
-  year,
-  count: starts.filter((start) => start === year).length
-}));
-var peak = Math.max(...years.map((item) => item.count));
-function ProjectStats() {
-  const { ref, visible } = useInView();
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
-    "div",
-    {
-      className: "stats",
-      ref,
-      "data-visible": visible,
-      role: "group",
-      "aria-label": "Опыт компании",
-      children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figcaption", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: total }),
-            "Проекты по году начала"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "years", children: years.map(({ year, count }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-              "div",
-              {
-                className: "column",
-                style: { height: count / peak * 100 + "%" },
-                children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: count })
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: year })
-          ] }, year)) })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figcaption", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", { children: [
-              percent,
-              "%"
-            ] }),
-            "Модернизация объектов",
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("small", { children: [
-              modernized,
-              " из ",
-              total,
-              " проектов"
-            ] })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", { viewBox: "0 0 80 80", "aria-hidden": "true", className: "ring", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", { cx: "40", cy: "40", r: "34" }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-              "circle",
-              {
-                cx: "40",
-                cy: "40",
-                r: "34",
-                pathLength: "100",
-                strokeDasharray: modernized / total * 100 + " 100"
-              }
-            )
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figure", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("figcaption", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", { children: [
-              inHouse,
-              " ",
-              /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("small", { children: [
-                "из ",
-                total
-              ] })
-            ] }),
-            "Выполнены полностью своими силами"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dots", "aria-hidden": "true", children: Array.from({ length: total }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", { className: index < inHouse ? "filled" : "" }, index)) })
-        ] })
-      ]
-    }
-  );
-}
-
-// src/HomeSections.tsx
-var import_react5 = __toESM(require_react(), 1);
+// src/components/layout/Header.tsx
+var import_react3 = __toESM(require_react(), 1);
 
 // node_modules/lucide-react/dist/esm/createLucideIcon.js
-var import_react3 = __toESM(require_react());
+var import_react2 = __toESM(require_react());
 
 // node_modules/lucide-react/dist/esm/shared/src/utils.js
 var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
@@ -27845,7 +27428,7 @@ var mergeClasses = (...classes) => classes.filter((className, index, array) => {
 }).join(" ").trim();
 
 // node_modules/lucide-react/dist/esm/Icon.js
-var import_react2 = __toESM(require_react());
+var import_react = __toESM(require_react());
 
 // node_modules/lucide-react/dist/esm/defaultAttributes.js
 var defaultAttributes = {
@@ -27861,7 +27444,7 @@ var defaultAttributes = {
 };
 
 // node_modules/lucide-react/dist/esm/Icon.js
-var Icon = (0, import_react2.forwardRef)(
+var Icon = (0, import_react.forwardRef)(
   ({
     color = "currentColor",
     size = 24,
@@ -27872,7 +27455,7 @@ var Icon = (0, import_react2.forwardRef)(
     iconNode,
     ...rest
   }, ref) => {
-    return (0, import_react2.createElement)(
+    return (0, import_react.createElement)(
       "svg",
       {
         ref,
@@ -27885,7 +27468,7 @@ var Icon = (0, import_react2.forwardRef)(
         ...rest
       },
       [
-        ...iconNode.map(([tag, attrs]) => (0, import_react2.createElement)(tag, attrs)),
+        ...iconNode.map(([tag, attrs]) => (0, import_react.createElement)(tag, attrs)),
         ...Array.isArray(children) ? children : [children]
       ]
     );
@@ -27894,8 +27477,8 @@ var Icon = (0, import_react2.forwardRef)(
 
 // node_modules/lucide-react/dist/esm/createLucideIcon.js
 var createLucideIcon = (iconName, iconNode) => {
-  const Component4 = (0, import_react3.forwardRef)(
-    ({ className, ...props }, ref) => (0, import_react3.createElement)(Icon, {
+  const Component4 = (0, import_react2.forwardRef)(
+    ({ className, ...props }, ref) => (0, import_react2.createElement)(Icon, {
       ref,
       iconNode,
       className: mergeClasses(`lucide-${toKebabCase(iconName)}`, className),
@@ -28110,52 +27693,124 @@ var X = createLucideIcon("X", [
   ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
 ]);
 
-// src/ui.tsx
-var import_react4 = __toESM(require_react(), 1);
+// src/components/layout/Brand.tsx
+var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
+function Brand() {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, { to: "/", className: "brand", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: "/mark.svg", alt: "" }),
+    "Комплексная",
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
+    "автоматизация"
+  ] });
+}
+
+// src/components/layout/Nav.tsx
 var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
+var links = [
+  ["about", "О компании"],
+  ["projects", "Проекты"],
+  ["documents", "Документы"],
+  ["blog", "Блог"],
+  ["contacts", "Контакты"]
+];
+function Nav({ close }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("nav", { children: links.map(([id, name]) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(NavLink, { onClick: close, to: "/" + id, children: name }, id)) });
+}
+
+// src/data/contacts.ts
+var email = "dmitry.anischenko@complex-automation.ru";
+var phone = "+7 (930) 819-97-01";
+var tel = "tel:+79308199701";
+
+// src/components/layout/Header.tsx
+var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+function Header() {
+  const [open, setOpen] = (0, import_react3.useState)(false);
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("header", { className: open ? "open" : "", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Brand, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Nav, { close: () => setOpen(false) }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { className: "phone", href: tel, "aria-label": "Позвонить " + phone, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Phone, { size: 18 }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: phone })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      "button",
+      {
+        "aria-label": "Меню",
+        "aria-expanded": open,
+        className: "menu",
+        onClick: () => setOpen(!open),
+        children: open ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Menu, {})
+      }
+    )
+  ] }) });
+}
+
+// src/components/layout/Footer.tsx
+var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+function Footer() {
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("footer", { id: "contacts", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Brand, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Nav, {})
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: tel, children: phone }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: "mailto:" + email, children: email }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
+        "607657, Нижегородская обл., г. Кстово,",
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("br", {}),
+        "пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4"
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: "© 2026 ООО «Комплексная автоматизация»" }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: "ИНН 5250077069 · ОГРН 1225200034399" })
+    ] })
+  ] }) });
+}
+
+// src/components/ui/Button.tsx
+var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
 function Button({
   children,
   href = "#contact"
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Link, { className: "button", to: href, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Link, { className: "button", to: href, children: [
     children,
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ArrowUpRight, { size: 20 })
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ArrowUpRight, { size: 20 })
   ] });
 }
-function Label({ children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "label", children });
-}
-function Modal({
-  title,
-  children,
-  close
-}) {
-  const ref = (0, import_react4.useRef)(null);
-  (0, import_react4.useEffect)(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    dialog.showModal();
-    return () => dialog.close();
-  }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-    "dialog",
-    {
-      ref,
-      "aria-label": title,
-      onCancel: close,
-      onClick: (e) => {
-        if (e.target === ref.current) close();
-      },
-      children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "inside", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { className: "circle close", "aria-label": "Закрыть", onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(X, {}) }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { children: title }),
-        children
-      ] })
-    }
-  );
+
+// src/components/blog/ArticleSection.tsx
+var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
+function ArticleSection({ block }) {
+  switch (block.type) {
+    case "heading":
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { children: block.text });
+    case "paragraph":
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: block.text });
+    case "cta":
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("aside", { className: "pale", children: [
+        block.title && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: block.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Button, { href: "/contacts", children: block.text })
+      ] });
+    case "pdf":
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { className: "text", href: block.href, target: "_blank", rel: "noreferrer", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(FileText, { size: 19 }),
+        block.text,
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowUpRight, { size: 16 })
+      ] });
+    case "table":
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("table", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tr", { children: block.headers.map((name, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { scope: "col", children: name }, i)) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tbody", { children: block.rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tr", { children: row.map((cell, j) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: cell }, j)) }, i)) })
+      ] }) });
+  }
 }
 
-// src/articles.json
+// src/data/articles.json
 var articles_default = [
   {
     id: 1,
@@ -28172,7 +27827,7 @@ var articles_default = [
       { type: "heading", text: "Что входит в расчёт" },
       {
         type: "paragraph",
-        text: "Мы сравнили два варианта подключения датчиков на одном объекте. В обоих вариантах метр кабеля с монтажом оценён в 300 рублей. Меняется суммарная длина линий."
+        text: "В приложенном анализе автор сравнивает два варианта подключения датчиков на одном объекте. В обоих вариантах метр кабеля с монтажом оценён в 300 рублей. Меняется суммарная длина линий."
       },
       {
         type: "table",
@@ -28202,7 +27857,7 @@ var articles_default = [
   }
 ];
 
-// src/articles.ts
+// src/data/articles.ts
 function hasText(value) {
   return typeof value === "string" && value.trim().length > 0;
 }
@@ -28257,8 +27912,863 @@ function readArticles(records) {
 }
 var articles = readArticles(articles_default);
 
-// src/HomeSections.tsx
-var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+// src/pages/ArticlePage.tsx
+var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+function ArticlePage() {
+  const { slug } = useParams();
+  const article = articles.find((item) => item.slug === slug);
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "wrap prose reading", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Link, { className: "text", to: "/blog", children: "← Все статьи" }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { children: article?.title ?? "Статья не найдена" }),
+    article?.date && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: article.date }),
+    article?.content.map((block, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArticleSection, { block }, index))
+  ] });
+}
+
+// src/components/ui/Label.tsx
+var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
+function Label({ children }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "label", children });
+}
+
+// src/pages/BlogPage.tsx
+var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+function BlogPage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "wrap prose", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Label, { children: "Публикации" }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h1", { children: "Блог" }),
+    articles.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: "Публикаций пока нет." }),
+    articles.map((article) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+      Link,
+      {
+        className: article.image ? "story split" : "story",
+        style: article.image ? void 0 : { display: "block" },
+        to: "/blog/" + article.slug,
+        children: [
+          article.image && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("img", { src: article.image, alt: "", loading: "lazy" }),
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(Label, { children: [
+              article.category,
+              article.date && " · " + article.date
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { children: article.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: article.description }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "text", children: [
+              "Читать статью ",
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ArrowRight, { size: 18 })
+            ] })
+          ] })
+        ]
+      },
+      article.slug
+    ))
+  ] });
+}
+
+// src/pages/CompanyPage.tsx
+var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
+function CompanyPage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "intro", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "О компании" }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h1", { children: [
+        "Комплексная",
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("br", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("em", { children: "автоматизация" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Мы — проектная компания из Кстова Нижегородской области. Разрабатываем системы управления для новых и действующих производств, включая опасные промышленные объекты." }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Button, { href: "/contacts", children: "Обсудить задачу" }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Link, { to: "/projects", children: [
+          "Наши проекты ",
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowRight, { size: 19 })
+        ] })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "wrap split prose", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "Подход" }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { children: "Как мы работаем" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: "Изучаем производство" }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Обсуждаем с инженерами предприятия, какие процессы нужно автоматизировать. При реконструкции уточняем, какое оборудование останется в работе и как подключить к нему новые системы." }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: "Сравниваем варианты" }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Для каждого варианта оцениваем состав оборудования, объём монтажа и затраты на эксплуатацию. Объясняем, как выбранная схема повлияет на проект и его стоимость." }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: "Готовим документацию" }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Разрабатываем проектную и рабочую документацию, пишем прикладные программы для АСУ ТП. При необходимости ведём авторский надзор." }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Link, { className: "text", to: "/documents", children: [
+          "Документы и квалификация ",
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowUpRight, { size: 18 })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "pale", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "Девиз компании" }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("blockquote", { children: "«Находить самые оптимальные с технической, экономической и юридической точек зрения решения для выполнения задач заказчика»." })
+    ] }) })
+  ] });
+}
+
+// src/components/sections/Contact.tsx
+var import_react4 = __toESM(require_react(), 1);
+var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
+function Contact({ standalone = false }) {
+  const Title = standalone ? "h1" : "h2";
+  const [draft, setDraft] = (0, import_react4.useState)("");
+  const [copied, setCopied] = (0, import_react4.useState)(false);
+  function prepare(e) {
+    e.preventDefault();
+    const data3 = new FormData(e.currentTarget);
+    setDraft(
+      [
+        "Прошу проконсультировать по проектированию.",
+        "Имя — " + data3.get("name"),
+        "Контакт — " + data3.get("contact"),
+        "Предприятие — " + (data3.get("company") || "не указано"),
+        String(data3.get("task"))
+      ].join("\n")
+    );
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { id: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "wrap split", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Label, { children: "Консультация" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Title, { className: "section-title", children: standalone ? "Контакты" : "Обсудим ваш проект?" }),
+      standalone && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "607657, Нижегородская обл., г. Кстово, пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Расскажите, что нужно спроектировать или изменить на предприятии. Инженер подскажет, какие исходные данные понадобятся для оценки работ." }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: tel, children: phone }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: "mailto:" + email, children: email })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+      "form",
+      {
+        onSubmit: prepare,
+        onChange: () => {
+          setDraft("");
+          setCopied(false);
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+            "Ваше имя",
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+              "input",
+              {
+                name: "name",
+                autoComplete: "name",
+                required: true,
+                pattern: ".*\\S.*",
+                maxLength: 70
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+            "Телефон или электронная почта",
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+              "input",
+              {
+                name: "contact",
+                required: true,
+                pattern: "([^@\\s]+@[^@\\s]+[.][^@\\s]+|\\+?([ \\(\\)\\-]*[0-9]){7,15})",
+                title: "Укажите телефон с кодом города или email",
+                maxLength: 120
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+            "Предприятие ",
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("small", { children: "необязательно" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("input", { name: "company", autoComplete: "organization", maxLength: 120 })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+            "Задача ",
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("small", { children: "необязательно" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("textarea", { name: "task", rows: 3, maxLength: 500 })
+          ] }),
+          !draft ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { className: "button", children: [
+              "Подготовить заявку ",
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ArrowUpRight, {})
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("small", { children: "Заявка откроется для проверки. Вы отправите её через свою почту." })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "draft", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: draft }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+              "a",
+              {
+                className: "button",
+                href: "mailto:" + email + "?subject=" + encodeURIComponent("Консультация по проектированию") + "&body=" + encodeURIComponent(draft),
+                children: [
+                  "Открыть почту ",
+                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ArrowUpRight, {})
+                ]
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+              "button",
+              {
+                className: "text",
+                type: "button",
+                onClick: async () => {
+                  try {
+                    await navigator.clipboard.writeText(draft);
+                    setCopied(true);
+                  } catch {
+                    window.prompt("Скопируйте текст", draft);
+                  }
+                },
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Copy, { size: 16 }),
+                  copied ? "Скопировано" : "Скопировать текст"
+                ]
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("small", { children: [
+              "Чтобы заявка дошла до инженера, отправьте письмо на ",
+              email,
+              "."
+            ] })
+          ] })
+        ]
+      }
+    )
+  ] }) });
+}
+
+// src/pages/ContactsPage.tsx
+var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
+function ContactsPage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Contact, { standalone: true });
+}
+
+// src/components/sections/Documents.tsx
+var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
+var docs = [
+  ["sro.pdf", "Выписка из реестра членов СРО"],
+  [
+    "register.pdf",
+    "Уведомление НОПРИЗ о включении в реестр специалистов · копия без адреса"
+  ],
+  [
+    "qualification.pdf",
+    "Свидетельство о квалификации главного инженера проекта"
+  ],
+  ["management.webp", "Сертификат по управлению проектами PMI PMBOK"],
+  ["training.pdf", "Свидетельство об обучении по автоматике нефтепроводов"]
+];
+function Documents({ standalone = false }) {
+  const Title = standalone ? "h1" : "h2";
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("section", { id: "docs", className: "pale", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "wrap split", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Label, { children: "СРО и достижения" }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Title, { className: "section-title", children: "Документы и квалификация" }),
+      !standalone && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Link, { className: "text doc-link", to: "/documents", children: [
+        "О документах ",
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(ArrowUpRight, { size: 18 })
+      ] }),
+      standalone && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "doc-link", children: "Выписка из реестра относится к организации. Уведомление, свидетельства и сертификат подтверждают квалификацию и обучение специалиста. Каждый файл открывается в новой вкладке." })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { children: docs.map(([src, name]) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+      "a",
+      {
+        className: "doc",
+        href: "/docs/" + src,
+        target: "_blank",
+        rel: "noreferrer",
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(FileText, {}),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: name }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("small", { children: src.split(".")[1].toUpperCase() }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(ArrowUpRight, {})
+        ]
+      },
+      src
+    )) })
+  ] }) });
+}
+
+// src/pages/DocumentsPage.tsx
+var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
+function DocumentsPage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Documents, { standalone: true });
+}
+
+// src/components/sections/Hero.tsx
+var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
+function Hero() {
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("section", { className: "hero", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Label, { children: "Инженерное проектирование" }),
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("h1", { children: [
+      "Автоматизация",
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("br", {}),
+      "промышленных",
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("br", {}),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("em", { children: "предприятий" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { children: "Проектируем системы управления и безопасности для нефтебаз, НПЗ и других опасных производственных объектов." }),
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Button, { children: "Получить консультацию" }),
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("a", { href: "#projects", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(MapPinned, { size: 21 }),
+        "Карта проектов"
+      ] })
+    ] })
+  ] }) });
+}
+
+// src/hooks/useInView.ts
+var import_react5 = __toESM(require_react(), 1);
+function useInView() {
+  const ref = (0, import_react5.useRef)(null);
+  const [visible, setVisible] = (0, import_react5.useState)(false);
+  (0, import_react5.useEffect)(() => {
+    const element = ref.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.isIntersecting),
+      { rootMargin: "0px 0px -5% 0px" }
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return { ref, visible };
+}
+
+// src/data/projects.json
+var projects_default = [
+  {
+    id: 1,
+    title: "Локальная система контроля загазованности",
+    customer: "ООО «Синтек» / АК «Транснефть»",
+    cityId: null,
+    description: "Проектирование локальной автоматики для измерения содержания вредных веществ в воздухе.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация",
+    share: "100%",
+    dates: "02.2023 — 03.2023"
+  },
+  {
+    id: 2,
+    title: "Лабораторный корпус научного центра",
+    customer: "ООО «Промсервис» / ООО «ЛИНК»",
+    cityId: null,
+    description: "Корректировка рабочей документации для нового лабораторного корпуса научно-исследовательского центра.",
+    kind: "Вновь строящийся объект",
+    scope: "Рабочая документация по разделам ПС, СС, ЭМ",
+    share: "100%",
+    dates: "05.2024 — 07.2024"
+  },
+  {
+    id: 3,
+    title: "Замена датчиков ПДК и ДВК",
+    customer: "ООО «АСУ-инжиниринг» / ООО «ЗапСибНефтехим»",
+    cityId: 2,
+    description: "Консультации по разработке верхнего уровня АСУ ТП при замене датчиков ПДК и ДВК.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация (консультационные услуги по разработке)",
+    share: "100%",
+    dates: "04.2023 — 05.2023"
+  },
+  {
+    id: 4,
+    title: "АСУ ТП перевалочного терминала",
+    customer: "ООО «ННГП» / ООО «РПК-Высоцк»",
+    cityId: 1,
+    description: "Дооснащение системы управления в рамках технического перевооружения перевалочного терминала.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделу АК (консультационные услуги по разработке)",
+    share: "100%",
+    dates: "10.2022 — 05.2023"
+  },
+  {
+    id: 5,
+    title: "Административный корпус НПЗ",
+    customer: "ООО «НИПТ» / «Газпромнефть-МНПЗ»",
+    cityId: 3,
+    description: "Рабочая документация для переоборудования помещений административно-бытового корпуса.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделам СС, ПС, СКС, РТ",
+    share: "100%",
+    dates: "03.2023 — 06.2023"
+  },
+  {
+    id: 6,
+    title: "Новая подстанция НПЗ",
+    customer: "ООО «НИПТ» / «Газпромнефть-ОНПЗ»",
+    cityId: 4,
+    description: "Проектирование систем для новой блочно-модульной подстанции при демонтаже старой установки.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделам СС, ПС, АСДУЭл",
+    share: "100%",
+    dates: "05.2023 — 07.2023"
+  },
+  {
+    id: 7,
+    title: "Автоматический учёт топлива",
+    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
+    cityId: 5,
+    description: "Проектирование автоматического учёта топлива при техническом перевооружении склада ГСМ.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделам АК, АТХ (консультационные услуги по разработке)",
+    share: "90%",
+    dates: "03.2024 — 07.2024"
+  },
+  {
+    id: 8,
+    title: "Автоматический учёт топлива",
+    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
+    cityId: 6,
+    description: "Проектирование автоматического учёта топлива при техническом перевооружении склада ГСМ.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделам АК, АТХ (консультационные услуги по разработке)",
+    share: "90%",
+    dates: "03.2024 — 07.2024"
+  },
+  {
+    id: 9,
+    title: "Автоматический учёт топлива",
+    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
+    cityId: 7,
+    description: "Проектирование автоматического учёта топлива при техническом перевооружении склада ГСМ.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделам АК, АТХ (консультационные услуги по разработке)",
+    share: "90%",
+    dates: "03.2024 — 07.2024"
+  },
+  {
+    id: 10,
+    title: "Узел подачи DMDS в печи пиролиза",
+    customer: "ООО «ННГП» / ООО «Сибур-Кстово»",
+    cityId: 8,
+    locality: "Кстово",
+    description: "Рабочая документация и прикладная программа для раздельной подачи DMDS в печи пиролиза.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделам АК, АТХ, прикладное программное обеспечение",
+    share: "60%",
+    dates: "07.2023 — 11.2023"
+  },
+  {
+    id: 11,
+    title: "Контроль содержания хлора в воздухе",
+    customer: "ООО «ННГП» / ООО «Сибур-Кстово»",
+    cityId: 8,
+    locality: "Кстово",
+    description: "Разработка верхнего уровня АСУ ТП для контроля содержания хлора в воздухе в здании реагентной обработки.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделам АК, АТХ, прикладное программное обеспечение",
+    share: "60%",
+    dates: "07.2023 — 11.2023"
+  },
+  {
+    id: 12,
+    title: "АСУ ТП малотоннажного производства",
+    customer: "ООО «ННГП» / ООО «ИНТЕСМО»",
+    cityId: 11,
+    description: "Разработка АСУ ТП при переходе к малотоннажному и каскадному производству.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделу АК",
+    share: "100%",
+    dates: "07.2023 — 11.2023"
+  },
+  {
+    id: 13,
+    title: "Перенос управления производством",
+    customer: "ООО «АСУ-инжиниринг» / ООО «Томскнефтехим»",
+    cityId: 9,
+    description: "Перенос управления несколькими производствами в новое помещение с обновлением проектной документации.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделам АК, СС, ЭМ, СКУД (консультационные услуги по разработке)",
+    share: "100%",
+    dates: "07.2024 — 11.2024"
+  },
+  {
+    id: 14,
+    title: "Алгоритмы ТСУ СУН",
+    customer: "ООО «АСУ-инжиниринг» / ООО «Сибур-Кстово»",
+    cityId: 8,
+    locality: "Кстово",
+    description: "Разработка алгоритмов управления для нефтехимического производства.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделу АК (консультационные услуги по разработке)",
+    share: "100%",
+    dates: "09.2024 — 12.2024"
+  },
+  {
+    id: 15,
+    title: "Реконструкция нефтебазы",
+    customer: "ООО «ЛУКОЙЛ-Технологии»",
+    cityId: null,
+    description: "Разработка верхнего уровня АСУ ТП в рамках реконструкции нефтебазы.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделу АК",
+    share: "100%",
+    dates: "12.2024 — 02.2025"
+  },
+  {
+    id: 16,
+    title: "Техническое перевооружение нефтебазы",
+    customer: "ООО «ЛУКОЙЛ-Технологии»",
+    cityId: 10,
+    description: "Проектирование АСУ ТП при техническом перевооружении нефтебазы.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделу АК",
+    share: "100%",
+    dates: "12.2024 — 02.2025"
+  },
+  {
+    id: 17,
+    title: "Типовые решения для нефтебаз",
+    customer: "ООО «ЛУКОЙЛ-Технологии»",
+    cityId: null,
+    description: "Подготовка альбома типовых проектных решений для систем управления технологическими процессами нефтебаз.",
+    kind: "Типовые проектные решения",
+    scope: "Типовые проектные решения систем управления технологическими процессами нефтебаз",
+    share: "100%",
+    dates: "12.2024 — 02.2025"
+  },
+  {
+    id: 18,
+    title: "Авторский надзор за системой учёта топлива",
+    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
+    cityId: 7,
+    description: "Авторский надзор при внедрении автоматического учёта топлива на складе ГСМ.",
+    kind: "Модернизация существующего объекта",
+    scope: "Авторский надзор",
+    share: "100%",
+    dates: "04.2025 — 09.2025"
+  },
+  {
+    id: 19,
+    title: "Контроль довзрывных концентраций ГСМ",
+    customer: "ООО «ЛУКОЙЛ-АЭРО»",
+    cityId: 7,
+    description: "Разработка документации для системы контроля довзрывных концентраций ГСМ в топливозаправочном комплексе.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделу АТХ",
+    share: "100%",
+    dates: "04.2025 — 09.2025"
+  },
+  {
+    id: 20,
+    title: "Узел обессоливания речной воды",
+    customer: "ООО «АСУ-инжиниринг» / ООО «Томскнефтехим»",
+    cityId: 9,
+    description: "Корректировка документации при замене контрольно-измерительных приборов и регулирующей арматуры узла обессоливания воды.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделам АТХ, ЭМ, (консультационные услуги по разработке)",
+    share: "70%",
+    dates: "04.2025 — 09.2025"
+  },
+  {
+    id: 21,
+    title: "Электроснабжение модулей",
+    customer: "ООО «Инфраструктура ТК»",
+    cityId: 8,
+    locality: "Кстово",
+    description: "Рабочая документация для временного подключения электроприёмников модульных зданий.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделу АК",
+    share: "100%",
+    dates: "07.2025 — 07.2025"
+  },
+  {
+    id: 22,
+    title: "Площадка перевалки нефти",
+    customer: "ООО «Инриск-Холдинг» / ООО «ЛУКОЙЛ-ЦЕНТРНЕФТЕПРОДУКТ»",
+    cityId: null,
+    description: "Документация по автоматизации площадки хранения и перевалки нефти и нефтепродуктов.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделу АТХ",
+    share: "70%",
+    dates: "04.2025 — 09.2025"
+  },
+  {
+    id: 23,
+    title: "Рабочая документация по разделу АТХ",
+    customer: "ООО «Инриск-Холдинг» / ООО «ЛУКОЙЛ-ЦЕНТРНЕФТЕПРОДУКТ»",
+    cityId: null,
+    description: "Разработка рабочей документации по автоматизации технологических процессов при модернизации объекта.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделу АТХ",
+    share: "70%",
+    dates: "12.2025 — 05.2026"
+  },
+  {
+    id: 24,
+    title: "Авторский надзор за системой учёта топлива",
+    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
+    cityId: 6,
+    description: "Авторский надзор при внедрении автоматического учёта топлива на складе ГСМ.",
+    kind: "Модернизация существующего объекта",
+    scope: "Авторский надзор",
+    share: "100%",
+    dates: "04.2026 — 07.2026"
+  },
+  {
+    id: 25,
+    title: "Контроль довзрывных концентраций ГСМ",
+    customer: "ООО «ЛУКОЙЛ-АЭРО»",
+    cityId: 6,
+    description: "Проектирование системы контроля довзрывных концентраций ГСМ в топливозаправочном комплексе.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделу АТХ",
+    share: "100%",
+    dates: "01.2026 — 06.2026"
+  },
+  {
+    id: 26,
+    title: "Авторский надзор за системой контроля ГСМ",
+    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
+    cityId: 7,
+    description: "Авторский надзор за реализацией проекта контроля довзрывных концентраций ГСМ.",
+    kind: "Модернизация существующего объекта",
+    scope: "Авторский надзор",
+    share: "100%",
+    dates: "09.2026 — 10.2026"
+  },
+  {
+    id: 27,
+    title: "Авторский надзор за системой учёта топлива",
+    customer: "ООО «Инфраструктура ТК» / ООО «ЛУКОЙЛ-АЭРО»",
+    cityId: 5,
+    description: "Авторский надзор при внедрении автоматического учёта топлива на складе ГСМ.",
+    kind: "Модернизация существующего объекта",
+    scope: "Авторский надзор",
+    share: "100%",
+    dates: "11.2026 — 12.2026"
+  },
+  {
+    id: 28,
+    title: "Контроль pH при очистке стоков",
+    customer: "ООО «НИПТ» / ООО «Экоин-НОРСИ»",
+    cityId: 8,
+    locality: "Кстово",
+    description: "Обновление проекта АСУ ТП для вывода показаний pH на рабочее место оператора участка очистки стоков.",
+    kind: "Модернизация существующего объекта",
+    scope: "Рабочая документация по разделу АК",
+    share: "100%",
+    dates: "11.2026 — 12.2026"
+  }
+];
+
+// src/data/cities.json
+var cities_default = [
+  {
+    id: 1,
+    name: "Высоцк",
+    x: 111.4,
+    y: 100.7
+  },
+  {
+    id: 2,
+    name: "Тобольск",
+    x: 627.4,
+    y: 156.4,
+    above: true
+  },
+  {
+    id: 3,
+    name: "Москва",
+    x: 229.1,
+    y: 212.8
+  },
+  {
+    id: 4,
+    name: "Омск",
+    x: 693.8,
+    y: 230.2,
+    above: true
+  },
+  {
+    id: 5,
+    name: "Екатеринбург",
+    x: 527.8,
+    y: 187.7
+  },
+  {
+    id: 6,
+    name: "Ростов-на-Дону",
+    x: 256.1,
+    y: 408.7
+  },
+  {
+    id: 7,
+    name: "Пермь",
+    x: 471.2,
+    y: 161,
+    above: true
+  },
+  {
+    id: 8,
+    name: "Нижний Новгород",
+    x: 314.5,
+    y: 203.6,
+    above: true
+  },
+  {
+    id: 9,
+    name: "Томск",
+    x: 844.4,
+    y: 195.7,
+    above: true
+  },
+  {
+    id: 10,
+    name: "Бугульма",
+    x: 426.4,
+    y: 240.6
+  },
+  {
+    id: 11,
+    name: "Волгоград",
+    x: 318.6,
+    y: 374.7
+  }
+];
+
+// src/data/portfolio.ts
+var points = cities_default;
+var data2 = projects_default;
+var projects = data2.map((project) => {
+  const point = points.find((city) => city.id === project.cityId);
+  const location = [point?.name, project.locality].filter(Boolean).join(" · ");
+  return { ...project, point, location };
+});
+var mapped = projects.filter((project) => project.point);
+var markers = points.map((point) => ({
+  ...point,
+  group: mapped.filter((project) => project.cityId === point.id)
+})).filter((marker) => marker.group.length > 0);
+
+// src/components/sections/ProjectStats.tsx
+var import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
+var total = projects.length;
+var modernized = projects.filter(
+  (p) => p.kind.startsWith("Модернизация")
+).length;
+var inHouse = projects.filter((p) => p.share === "100%").length;
+var percent = Math.round(modernized / total * 100);
+var starts = projects.map((p) => p.dates.slice(3, 7));
+var years = [...new Set(starts)].sort().map((year) => ({
+  year,
+  count: starts.filter((start) => start === year).length
+}));
+var peak = Math.max(...years.map((item) => item.count));
+function ProjectStats() {
+  const { ref, visible } = useInView();
+  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+    "div",
+    {
+      className: "stats",
+      ref,
+      "data-visible": visible,
+      role: "group",
+      "aria-label": "Опыт компании",
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { children: total }),
+            "Проекты по году начала"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "years", children: years.map(({ year, count }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+              "div",
+              {
+                className: "column",
+                style: { height: count / peak * 100 + "%" },
+                children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("b", { children: count })
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("small", { children: year })
+          ] }, year)) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("strong", { children: [
+              percent,
+              "%"
+            ] }),
+            "Модернизация объектов",
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("br", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("small", { children: [
+              modernized,
+              " из ",
+              total,
+              " проектов"
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", { viewBox: "0 0 80 80", "aria-hidden": "true", className: "ring", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", { cx: "40", cy: "40", r: "34" }),
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+              "circle",
+              {
+                cx: "40",
+                cy: "40",
+                r: "34",
+                pathLength: "100",
+                strokeDasharray: modernized / total * 100 + " 100"
+              }
+            )
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("strong", { children: [
+              inHouse,
+              " ",
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("small", { children: [
+                "из ",
+                total
+              ] })
+            ] }),
+            "Выполнены полностью своими силами"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "dots", "aria-hidden": "true", children: Array.from({ length: total }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("i", { className: index < inHouse ? "filled" : "" }, index)) })
+        ] })
+      ]
+    }
+  );
+}
+
+// src/components/sections/Benefits.tsx
+var import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
+var features = [
+  {
+    icon: MessagesSquare,
+    title: "Быстрое согласование",
+    text: "Вы обсуждаете задачу напрямую с инженером. Небольшая команда быстрее согласует объём работ и условия договора."
+  },
+  {
+    icon: ChartNoAxesCombined,
+    title: "Меньше накладных расходов",
+    text: "У нас нет лишних управленческих звеньев. Это помогает снизить стоимость договора без сокращения объёма проектирования."
+  },
+  {
+    icon: Layers,
+    title: "Решение под ваш объект",
+    text: "Учитываем существующее оборудование, режим работы и планы реконструкции. Сравниваем варианты по стоимости и техническим ограничениям."
+  }
+];
+function Benefits() {
+  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("section", { id: "about", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Label, { children: "О компании" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "heading", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("h2", { children: "Почему выбирают нас" }),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(Link, { className: "text", to: "/about", children: [
+        "Подробнее о компании ",
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(ArrowUpRight, { size: 19 })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "features", children: features.map(({ icon: Icon2, title, text }) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("article", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon2, { size: 42, strokeWidth: 1.4 }),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("h3", { children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { children: text })
+    ] }, title)) })
+  ] }) });
+}
+
+// src/components/sections/Directions.tsx
+var import_react6 = __toESM(require_react(), 1);
+var import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1);
 var directions = [
   {
     title: "Управление производством",
@@ -28283,16 +28793,16 @@ var directions = [
 ];
 function Directions() {
   const { ref, visible } = useInView();
-  const [active, setActive] = (0, import_react5.useState)(0);
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("section", { ref, "data-visible": visible, className: "directions", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wrap split", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Label, { children: "Направления" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("h2", { children: [
+  const [active, setActive] = (0, import_react6.useState)(0);
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("section", { ref, "data-visible": visible, className: "directions", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "wrap split", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Label, { children: "Направления" }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("h2", { children: [
         "Что мы ",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("br", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("br", {}),
         "проектируем"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
         "svg",
         {
           className: "blueprint",
@@ -28301,36 +28811,36 @@ function Directions() {
           stroke: "currentColor",
           "aria-hidden": "true",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
               "path",
               {
                 strokeDasharray: "7 5",
                 d: "M0 125H460M74 21V146M255 0V146M355 35V146M0 50H415"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("g", { strokeWidth: "1.4", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("g", { strokeWidth: "1.4", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
                 "path",
                 {
                   pathLength: "1",
                   d: "M15 125V68Q74 36 133 68V125ZM15 68H133M26 62V48H122V62M26 54H122M40 48V59M56 48V55M74 48V55M92 48V55M109 48V60M15 113L113 68M15 117L121 68M23 108L121 63M116 75V125M124 75V125"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
                 "path",
                 {
                   pathLength: "1",
                   d: "M168 125V23Q181 7 194 23V125ZM168 30H194M168 37H194M159 51H203V61H159ZM159 86H203V96H159ZM182 17V7H255V35M182 17V12H250V35"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
                 "path",
                 {
                   pathLength: "1",
                   d: "M213 125V45Q255 21 297 45V125ZM213 45H297M213 53H297M224 125V55M230 125V55M305 125V88H421V125ZM315 88V75H411V88M315 80H411M330 75V88M355 75V88M380 75V88M393 75V88M347 75V43H363V75M345 43H365V38H345Z"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
                 "path",
                 {
                   pathLength: "1",
@@ -28338,7 +28848,7 @@ function Directions() {
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
               "path",
               {
                 pathLength: "1",
@@ -28349,41 +28859,41 @@ function Directions() {
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: directions.map(({ title, description, project }, i) => {
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { children: directions.map(({ title, description, project }, i) => {
       const open = active === i;
-      return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "direction", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "direction", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("h3", { children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
           "button",
           {
             "aria-expanded": open,
             "aria-controls": "direction-" + i,
             onClick: () => setActive(open ? null : i),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("small", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("small", { children: [
                 "0",
                 i + 1
               ] }),
               title,
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Plus, {})
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Plus, {})
             ]
           }
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
           "div",
           {
             "aria-hidden": !open,
             id: "direction-" + i,
             className: "panel",
-            children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "panel-body", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: description }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "panel-body", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { children: description }),
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
                 Link,
                 {
                   tabIndex: open ? 0 : -1,
                   to: "/projects?project=" + project,
                   children: [
                     "Посмотреть пример ",
-                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 17 })
+                    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(ArrowRight, { size: 17 })
                   ]
                 }
               )
@@ -28394,6 +28904,342 @@ function Directions() {
     }) })
   ] }) });
 }
+
+// src/components/portfolio/Portfolio.tsx
+var import_react8 = __toESM(require_react(), 1);
+
+// src/components/portfolio/ProjectMap.tsx
+var import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
+function ProjectMap({ selected, onSelect }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "map", "aria-label": "Выберите город", children: markers.map(({ id, name, x, y, above, group }) => {
+    const active = selected.cityId === id;
+    const next = (group.indexOf(selected) + 1) % group.length;
+    return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
+      "button",
+      {
+        style: {
+          left: x / 936 * 100 + "%",
+          top: y / 506 * 100 + "%"
+        },
+        "aria-label": name + ", проектов " + group.length,
+        "aria-pressed": active,
+        className: above ? "pin above" : "pin",
+        onClick: () => onSelect(group[next]),
+        children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: name })
+      },
+      id
+    );
+  }) });
+}
+
+// src/components/portfolio/ProjectList.tsx
+var import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1);
+function ProjectList({ search, setSearch, onOpen }) {
+  const query = search.trim().toLowerCase();
+  const results = projects.filter(
+    (project) => [
+      project.id,
+      project.title,
+      project.customer,
+      project.location,
+      project.description,
+      project.kind,
+      project.scope,
+      project.dates,
+      project.share
+    ].join(" ").toLowerCase().includes(query)
+  );
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "catalog change", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+      "input",
+      {
+        placeholder: "Проект, город или заказчик",
+        "aria-label": "Поиск по проектам",
+        type: "search",
+        value: search,
+        onChange: (e) => setSearch(e.target.value)
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("p", { children: [
+      "Найдено проектов — ",
+      results.length
+    ] }),
+    results.map((p) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { onClick: () => onOpen(p), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("small", { children: [
+        "№ ",
+        p.id
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("b", { children: p.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("small", { className: "project-customer", children: [
+          "Заказчик — ",
+          p.customer
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: p.location || "Без привязки" }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ArrowRight, {})
+    ] }, p.id)),
+    !results.length && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { onClick: () => setSearch(""), children: "Сбросить поиск" })
+  ] });
+}
+
+// src/components/portfolio/ProjectSlides.tsx
+var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
+function ProjectSlides({ selected }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "project-slides", children: mapped.map((project) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(
+    "div",
+    {
+      className: project === selected ? "change" : void 0,
+      "aria-hidden": project !== selected,
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("strong", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(MapPin, { size: 19 }),
+          project.location
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: project.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: project.scope }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("small", { className: "project-customer", children: [
+          "Заказчик — ",
+          project.customer
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("small", { children: project.dates })
+      ]
+    },
+    project.id
+  )) });
+}
+
+// src/components/ui/Modal.tsx
+var import_react7 = __toESM(require_react(), 1);
+var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
+function Modal({
+  title,
+  children,
+  close
+}) {
+  const ref = (0, import_react7.useRef)(null);
+  (0, import_react7.useEffect)(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
+    "dialog",
+    {
+      ref,
+      "aria-label": title,
+      onCancel: close,
+      onClick: (e) => {
+        if (e.target === ref.current) close();
+      },
+      children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "inside", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { className: "circle close", "aria-label": "Закрыть", onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(X, {}) }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h3", { children: title }),
+        children
+      ] })
+    }
+  );
+}
+
+// src/components/portfolio/ProjectDetails.tsx
+var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
+function ProjectDetails({ details, standalone, close }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(Modal, { title: details.title, close, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { children: details.description || "Наименование объекта не указано в референс-листе." }),
+    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dl", { children: Object.entries({
+      Проект: "№ " + details.id,
+      Заказчик: details.customer,
+      "Город на карте": details.point?.name,
+      "Место работ": details.locality,
+      Объект: details.kind,
+      "Состав работ": details.scope,
+      "Своими силами": /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "share", children: [
+        details.share,
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
+          "meter",
+          {
+            "aria-label": "Доля собственных работ",
+            min: 0,
+            max: 100,
+            value: parseInt(details.share)
+          }
+        )
+      ] }),
+      Период: details.dates
+    }).map(
+      ([label, value]) => value && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dt", { children: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dd", { children: value })
+      ] }, label)
+    ) }),
+    details.article && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href: details.article, children: "Читать статью" }),
+    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Button, { href: standalone ? "/contacts" : "#contact", children: "Обсудить похожую задачу" }) })
+  ] });
+}
+
+// src/components/portfolio/Portfolio.tsx
+var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
+var slideDuration = 9e3;
+function Portfolio({ standalone = false }) {
+  const Title = standalone ? "h1" : "h2";
+  const [params] = useSearchParams();
+  const example = mapped.find((p) => p.id === Number(params.get("project")));
+  const [selected, setSelected] = (0, import_react8.useState)(
+    example ?? mapped.find((p) => p.id === 7) ?? mapped[0]
+  );
+  const [details, setDetails] = (0, import_react8.useState)(null);
+  const [list, setList] = (0, import_react8.useState)(false);
+  const [search, setSearch] = (0, import_react8.useState)("");
+  const [playing, setPlaying] = (0, import_react8.useState)(
+    !example && !matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const { ref: section, visible } = useInView();
+  const index = selected ? mapped.indexOf(selected) : -1;
+  function step(direction) {
+    if (!mapped.length) return;
+    setSelected(mapped[(index + direction + mapped.length) % mapped.length]);
+  }
+  (0, import_react8.useEffect)(() => {
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const stop = () => {
+      if (preference.matches) setPlaying(false);
+    };
+    preference.addEventListener("change", stop);
+    return () => preference.removeEventListener("change", stop);
+  }, []);
+  (0, import_react8.useEffect)(() => {
+    if (mapped.length < 2 || !playing || list || !visible || details) return;
+    const timer = setTimeout(() => step(1), slideDuration);
+    return () => clearTimeout(timer);
+  }, [playing, list, visible, details, index]);
+  function choose(project) {
+    setPlaying(false);
+    setSelected(project);
+    setList(false);
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("section", { id: "projects", ref: section, className: "pale", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(Label, { children: [
+      "Портфолио · Городов на карте — ",
+      markers.length
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "heading", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(Title, { className: "section-title", children: [
+        "География проектов ",
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("sup", { children: projects.length })
+      ] }),
+      selected && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "switch", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { "aria-pressed": !list, onClick: () => setList(false), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Map2, {}),
+          "Карта"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+          "button",
+          {
+            "aria-pressed": list,
+            onClick: () => {
+              setList(true);
+              setPlaying(false);
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(List, {}),
+              "Список"
+            ]
+          }
+        )
+      ] })
+    ] }),
+    list || !selected ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ProjectList, { search, setSearch, onOpen: setDetails }) : /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "atlas change", onClick: () => setPlaying(false), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ProjectMap, { selected, onSelect: choose }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("article", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ProjectSlides, { selected }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { className: "text", onClick: () => setDetails(selected), children: [
+            "О проекте ",
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Plus, { size: 19 })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "steps", children: [
+            playing && visible && !details && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+              "span",
+              {
+                "aria-hidden": "true",
+                className: "timer",
+                style: { animationDuration: slideDuration + "ms" }
+              },
+              selected.id
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+              "button",
+              {
+                className: "circle",
+                "aria-label": "Назад",
+                onClick: () => step(-1),
+                children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ArrowLeft, {})
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { children: [
+              String(index + 1).padStart(2, "0"),
+              " / ",
+              mapped.length
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+              "button",
+              {
+                className: "circle",
+                "aria-label": "Вперёд",
+                onClick: () => step(1),
+                children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ArrowRight, {})
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+              "button",
+              {
+                className: "circle",
+                "aria-label": playing ? "Пауза" : "Автопоказ",
+                onClick: (e) => {
+                  e.stopPropagation();
+                  setPlaying(!playing);
+                },
+                children: playing ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Pause, {}) : /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Play, {})
+              }
+            )
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "note", children: [
+        "Нажмите на город ещё раз, чтобы увидеть следующий проект в нём.",
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+          "button",
+          {
+            onClick: () => {
+              setList(true);
+              setPlaying(false);
+              section.current?.scrollIntoView();
+            },
+            children: [
+              "Все ",
+              projects.length,
+              " проектов, включая работы без привязки к городу ",
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ArrowRight, { size: 16 })
+            ]
+          }
+        )
+      ] })
+    ] }),
+    details && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+      ProjectDetails,
+      {
+        details,
+        standalone,
+        close: () => setDetails(null)
+      }
+    )
+  ] }) });
+}
+
+// src/components/sections/ProjectStory.tsx
+var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
 var projectStages = [
   {
     icon: FilePenLine,
@@ -28410,25 +29256,29 @@ var projectStages = [
 ];
 function ProjectStory() {
   const { ref, visible } = useInView();
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "wrap case", id: "perm", "aria-labelledby": "perm-title", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "case-intro", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Label, { children: "Проект в деталях · Пермь" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { id: "perm-title", children: "Автоматический учёт топлива на складе ГСМ" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: "На действующем складе в Перми требовалось автоматизировать учёт топлива. Мы подключились к проекту дважды — при подготовке документации и на этапе внедрения системы." })
+  return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("section", { className: "wrap case", id: "perm", "aria-labelledby": "perm-title", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "case-intro", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Label, { children: "Проект в деталях · Пермь" }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h2", { id: "perm-title", children: "Автоматический учёт топлива на складе ГСМ" }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: "На действующем складе в Перми требовалось автоматизировать учёт топлива. Мы подключились к проекту дважды — при подготовке документации и на этапе внедрения системы." })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ol", { ref, "data-visible": visible, "aria-label": "Этапы работы над проектом", children: projectStages.map(({ icon: Icon2, period, title, description }, index) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("li", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "case-stage", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon2, { "aria-hidden": "true", size: 24, strokeWidth: 1.6 }),
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("ol", { ref, "data-visible": visible, "aria-label": "Этапы работы над проектом", children: projectStages.map(({ icon: Icon2, period, title, description }, index) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("li", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "case-stage", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Icon2, { "aria-hidden": "true", size: 24, strokeWidth: 1.6 }),
         "Этап ",
         index + 1,
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: period })
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { children: period })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: title }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { children: description })
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h3", { children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: description })
     ] }, title)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Button, { children: "Обсудить похожую задачу" })
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Button, { children: "Обсудить похожую задачу" })
   ] });
 }
+
+// src/components/sections/BudgetExample.tsx
+var import_react9 = __toESM(require_react(), 1);
+var import_jsx_runtime26 = __toESM(require_jsx_runtime(), 1);
 var equipmentCost = 5362125;
 var estimates = [
   { name: "RS-485", length: 4785, total: 6797625 },
@@ -28436,51 +29286,51 @@ var estimates = [
 ];
 function BudgetExample() {
   const { ref, visible } = useInView();
-  const [mode, setMode] = (0, import_react5.useState)("total");
+  const [mode, setMode] = (0, import_react9.useState)("total");
   const budget = mode === "total";
   const max = Math.max(...estimates.map((item) => item[mode]));
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("section", { className: "estimate", id: "estimate", "aria-labelledby": "estimate-title", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wrap estimate-layout", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Label, { children: "Из инженерного блога" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { id: "estimate-title", children: "Как длина кабеля меняет смету" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("section", { className: "estimate", id: "estimate", "aria-labelledby": "estimate-title", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "wrap estimate-layout", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Label, { children: "Из инженерного блога" }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { id: "estimate-title", children: "Как длина кабеля меняет смету" }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("p", { children: [
         "Сравнили два варианта системы контроля загазованности для одной нефтебазы. Оборудование стоило одинаково, но дополнительные",
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: "10 090 м" }),
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("strong", { children: "10 090 м" }),
         " кабеля вместе с монтажом увеличили смету на ",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: "3 027 000 ₽" }),
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("strong", { children: "3 027 000 ₽" }),
         "."
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("figure", { ref, "data-visible": visible, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("figcaption", { children: "Сравнение двух вариантов" }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("figure", { ref, "data-visible": visible, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("figcaption", { children: "Сравнение двух вариантов" }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(
         "div",
         {
           className: "switch",
           role: "group",
           "aria-label": "Показатель для сравнения",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { "aria-pressed": budget, onClick: () => setMode("total"), children: "Бюджет" }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { "aria-pressed": !budget, onClick: () => setMode("length"), children: "Длина кабеля" })
+            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { "aria-pressed": budget, onClick: () => setMode("total"), children: "Бюджет" }),
+            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { "aria-pressed": !budget, onClick: () => setMode("length"), children: "Длина кабеля" })
           ]
         }
       ),
-      estimates.map((item) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "cost", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+      estimates.map((item) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "cost", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { children: [
           item.name,
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("b", { children: [
             item[mode].toLocaleString("ru-RU"),
             " ",
             budget ? "₽" : "м"
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
           "div",
           {
             className: "bar",
             style: { width: item[mode] / max * 100 + "%" },
-            children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
               "span",
               {
                 style: {
@@ -28491,10 +29341,10 @@ function BudgetExample() {
           }
         )
       ] }, item.name)),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "legend", "aria-live": "polite", children: budget ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Оборудование" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "Кабель и монтаж" })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("b", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "legend", "aria-live": "polite", children: budget ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { children: "Оборудование" }),
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { children: "Кабель и монтаж" })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("b", { children: [
         "Разница —",
         " ",
         (estimates[1].length - estimates[0].length).toLocaleString(
@@ -28503,837 +29353,134 @@ function BudgetExample() {
         " ",
         "м"
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: "Расчёт для одного объекта. Цены взяты из сравнительного анализа." })
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("small", { children: "Расчёт для одного объекта. Цены взяты из сравнительного анализа." })
     ] }),
-    articles.some((article) => article.slug === "gas-control") && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(Link, { to: "/blog/gas-control", className: "text", children: [
+    articles.some((article) => article.slug === "gas-control") && /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(Link, { to: "/blog/gas-control", className: "text", children: [
       "Разобрать расчёт ",
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(ArrowRight, { size: 18 })
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ArrowRight, { size: 18 })
     ] })
   ] }) });
 }
 
-// src/Contact.tsx
-var import_react6 = __toESM(require_react(), 1);
-var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
-var email = "dmitry.anischenko@complex-automation.ru";
-var phone = "+7 (930) 819-97-01";
-var tel = "tel:+79308199701";
-function Contact({ standalone = false }) {
-  const Title = standalone ? "h1" : "h2";
-  const [draft, setDraft] = (0, import_react6.useState)("");
-  const [copied, setCopied] = (0, import_react6.useState)(false);
-  function prepare(e) {
-    e.preventDefault();
-    const data2 = new FormData(e.currentTarget);
-    setDraft(
-      [
-        "Прошу проконсультировать по проектированию.",
-        "Имя — " + data2.get("name"),
-        "Контакт — " + data2.get("contact"),
-        "Предприятие — " + (data2.get("company") || "не указано"),
-        String(data2.get("task"))
-      ].join("\n")
-    );
-  }
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("section", { id: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "wrap split", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Label, { children: "Консультация" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Title, { className: "section-title", children: standalone ? "Контакты" : "Обсудим ваш проект?" }),
-      standalone && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "607657, Нижегородская обл., г. Кстово, пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "Расскажите, что нужно спроектировать или изменить на предприятии. Инженер подскажет, какие исходные данные понадобятся для оценки работ." }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: tel, children: phone }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: "mailto:" + email, children: email })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
-      "form",
-      {
-        onSubmit: prepare,
-        onChange: () => {
-          setDraft("");
-          setCopied(false);
-        },
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
-            "Ваше имя",
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-              "input",
-              {
-                name: "name",
-                autoComplete: "name",
-                required: true,
-                pattern: ".*\\S.*",
-                maxLength: 70
-              }
-            )
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
-            "Телефон или электронная почта",
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-              "input",
-              {
-                name: "contact",
-                required: true,
-                pattern: "([^@\\s]+@[^@\\s]+[.][^@\\s]+|\\+?([ \\(\\)\\-]*[0-9]){7,15})",
-                title: "Укажите телефон с кодом города или email",
-                maxLength: 120
-              }
-            )
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
-            "Предприятие ",
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: "необязательно" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("input", { name: "company", autoComplete: "organization", maxLength: 120 })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { children: [
-            "Задача ",
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: "необязательно" }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("textarea", { name: "task", rows: 3, maxLength: 500 })
-          ] }),
-          !draft ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { className: "button", children: [
-              "Подготовить заявку ",
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ArrowUpRight, {})
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: "Заявка откроется для проверки. Вы отправите её через свою почту." })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "draft", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: draft }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
-              "a",
-              {
-                className: "button",
-                href: "mailto:" + email + "?subject=" + encodeURIComponent("Консультация по проектированию") + "&body=" + encodeURIComponent(draft),
-                children: [
-                  "Открыть почту ",
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ArrowUpRight, {})
-                ]
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
-              "button",
-              {
-                className: "text",
-                type: "button",
-                onClick: async () => {
-                  try {
-                    await navigator.clipboard.writeText(draft);
-                    setCopied(true);
-                  } catch {
-                    window.prompt("Скопируйте текст", draft);
-                  }
-                },
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Copy, { size: 16 }),
-                  copied ? "Скопировано" : "Скопировать текст"
-                ]
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("small", { children: [
-              "Чтобы заявка дошла до инженера, отправьте письмо на ",
-              email,
-              "."
-            ] })
-          ] })
-        ]
-      }
-    )
-  ] }) });
-}
-
-// src/Pages.tsx
-var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
-function CompanyPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("section", { className: "intro", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { children: "О компании" }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("h1", { children: [
-        "Комплексная",
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("br", {}),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("em", { children: "автоматизация" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: "Мы — проектная компания из Кстова Нижегородской области. Разрабатываем системы управления для новых и действующих производств, включая опасные промышленные объекты." }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Button, { href: "/contacts", children: "Обсудить задачу" }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Link, { to: "/projects", children: [
-          "Наши проекты ",
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ArrowRight, { size: 19 })
-        ] })
-      ] })
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "wrap split prose", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { children: "Подход" }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { children: "Как мы работаем" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { children: "Изучаем производство" }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: "Обсуждаем с инженерами предприятия, какие процессы нужно автоматизировать. При реконструкции уточняем, какое оборудование останется в работе и как подключить к нему новые системы." }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { children: "Сравниваем варианты" }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: "Для каждого варианта оцениваем состав оборудования, объём монтажа и затраты на эксплуатацию. Объясняем, как выбранная схема повлияет на проект и его стоимость." }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { children: "Готовим документацию" }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: "Разрабатываем проектную и рабочую документацию, пишем прикладные программы для АСУ ТП. При необходимости ведём авторский надзор." }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Link, { className: "text", to: "/documents", children: [
-          "Документы и квалификация ",
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ArrowUpRight, { size: 18 })
-        ] })
-      ] })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("section", { className: "pale", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "wrap", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { children: "Девиз компании" }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("blockquote", { children: "«Находить самые оптимальные с технической, экономической и юридической точек зрения решения для выполнения задач заказчика»." })
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Contact, {})
-  ] });
-}
-function BlogPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "wrap prose", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Label, { children: "Публикации" }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h1", { children: "Блог" }),
-    articles.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: "Публикаций пока нет." }),
-    articles.map((article) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
-      Link,
-      {
-        className: article.image ? "story split" : "story",
-        style: article.image ? void 0 : { display: "block" },
-        to: "/blog/" + article.slug,
-        children: [
-          article.image && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("img", { src: article.image, alt: "", loading: "lazy" }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Label, { children: [
-              article.category,
-              article.date && " · " + article.date
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { children: article.title }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: article.description }),
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "text", children: [
-              "Читать статью ",
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ArrowRight, { size: 18 })
-            ] })
-          ] })
-        ]
-      },
-      article.slug
-    ))
-  ] });
-}
-function ArticleSection({ block }) {
-  switch (block.type) {
-    case "heading":
-      return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { children: block.text });
-    case "paragraph":
-      return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { children: block.text });
-    case "cta":
-      return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("aside", { className: "pale", children: [
-        block.title && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { children: block.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Button, { href: "/contacts", children: block.text })
-      ] });
-    case "pdf":
-      return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "text", href: block.href, target: "_blank", rel: "noreferrer", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(FileText, { size: 19 }),
-        block.text,
-        " ",
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ArrowUpRight, { size: 16 })
-      ] });
-    case "table":
-      return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("table", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("tr", { children: block.headers.map((name, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("th", { scope: "col", children: name }, i)) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("tbody", { children: block.rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("tr", { children: row.map((cell, j) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { children: cell }, j)) }, i)) })
-      ] }) });
-  }
-}
-function ArticlePage() {
-  const { slug } = useParams();
-  const article = articles.find((item) => item.slug === slug);
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "wrap prose reading", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Link, { className: "text", to: "/blog", children: "← Все статьи" }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h1", { children: article?.title ?? "Статья не найдена" }),
-    article?.date && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: article.date }),
-    article?.content.map((block, index) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ArticleSection, { block }, index))
+// src/pages/HomePage.tsx
+var import_jsx_runtime27 = __toESM(require_jsx_runtime(), 1);
+function HomePage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Hero, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "wrap", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ProjectStats, {}) }),
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Benefits, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Directions, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Portfolio, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ProjectStory, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Documents, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BudgetExample, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Contact, {})
   ] });
 }
 
-// src/App.tsx
-var import_react8 = __toESM(require_react(), 1);
-
-// src/Portfolio.tsx
-var import_react7 = __toESM(require_react(), 1);
-
-// src/cities.json
-var cities_default = [
-  {
-    name: "Высоцк",
-    x: 111.4,
-    y: 100.7
-  },
-  {
-    name: "Тобольск",
-    x: 627.4,
-    y: 156.4,
-    above: true
-  },
-  {
-    name: "Москва",
-    x: 229.1,
-    y: 212.8
-  },
-  {
-    name: "Омск",
-    x: 693.8,
-    y: 230.2,
-    above: true
-  },
-  {
-    name: "Екатеринбург",
-    x: 527.8,
-    y: 187.7
-  },
-  {
-    name: "Ростов-на-Дону",
-    x: 256.1,
-    y: 408.7
-  },
-  {
-    name: "Пермь",
-    x: 471.2,
-    y: 161,
-    above: true
-  },
-  {
-    name: "Кстово",
-    x: 314.5,
-    y: 203.6,
-    above: true
-  },
-  {
-    name: "Томск",
-    x: 844.4,
-    y: 195.7,
-    above: true
-  },
-  {
-    name: "Бугульма",
-    x: 426.4,
-    y: 240.6
-  },
-  {
-    name: "Волгоград",
-    x: 318.6,
-    y: 374.7
-  }
-];
-
-// src/Portfolio.tsx
-var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
-var slideDuration = 9e3;
-var projects = projects_default;
-var mapped = projects.filter((p) => p.city);
-var forCity = (city) => mapped.filter((p) => p.city === city);
-function Portfolio({ standalone = false }) {
-  const Title = standalone ? "h1" : "h2";
-  const [params] = useSearchParams();
-  const example = mapped.find((p) => p.id === Number(params.get("project")));
-  const [selected, setSelected] = (0, import_react7.useState)(example ?? projects[6]);
-  const [details, setDetails] = (0, import_react7.useState)(null);
-  const [list, setList] = (0, import_react7.useState)(false);
-  const [search, setSearch] = (0, import_react7.useState)("");
-  const [playing, setPlaying] = (0, import_react7.useState)(
-    !example && !matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-  const { ref: section, visible } = useInView();
-  const index = mapped.indexOf(selected);
-  function step(direction) {
-    setSelected(mapped[(index + direction + mapped.length) % mapped.length]);
-  }
-  (0, import_react7.useEffect)(() => {
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    const stop = () => {
-      if (preference.matches) setPlaying(false);
-    };
-    preference.addEventListener("change", stop);
-    return () => preference.removeEventListener("change", stop);
-  }, []);
-  (0, import_react7.useEffect)(() => {
-    if (!playing || list || !visible || details) return;
-    const timer = setTimeout(() => step(1), slideDuration);
-    return () => clearTimeout(timer);
-  }, [playing, list, visible, details, index]);
-  function choose(project) {
-    setPlaying(false);
-    setSelected(project);
-    setList(false);
-  }
-  const results = projects.filter(
-    (project) => Object.values(project).join(" ").toLowerCase().includes(search.trim().toLowerCase())
-  );
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("section", { id: "projects", ref: section, className: "pale", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "wrap", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Label, { children: [
-      "Портфолио · ",
-      cities_default.length,
-      " городов"
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "heading", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Title, { className: "section-title", children: [
-        "География проектов ",
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("sup", { children: projects.length })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "switch", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { "aria-pressed": !list, onClick: () => setList(false), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Map2, {}),
-          "Карта"
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
-          "button",
-          {
-            "aria-pressed": list,
-            onClick: () => {
-              setList(true);
-              setPlaying(false);
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(List, {}),
-              "Список"
-            ]
-          }
-        )
-      ] })
-    ] }),
-    list ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "catalog change", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-        "input",
-        {
-          placeholder: "Проект, город или заказчик",
-          "aria-label": "Поиск по проектам",
-          type: "search",
-          value: search,
-          onChange: (e) => setSearch(e.target.value)
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { children: [
-        "Найдено проектов — ",
-        results.length
-      ] }),
-      results.map((p) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { onClick: () => setDetails(p), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("small", { children: [
-          "№ ",
-          p.id
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: p.title }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("small", { className: "project-customer", children: [
-            "Заказчик — ",
-            p.customer
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: p.city || "Без привязки" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowRight, {})
-      ] }, p.id)),
-      !results.length && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { onClick: () => setSearch(""), children: "Сбросить поиск" })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "atlas change", onClick: () => setPlaying(false), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "map", "aria-label": "Выберите город", children: cities_default.map(({ name, x, y, above }) => {
-          const group = forCity(name);
-          const active = selected.city === name;
-          return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-            "button",
-            {
-              style: {
-                left: x / 936 * 100 + "%",
-                top: y / 506 * 100 + "%"
-              },
-              "aria-label": name + ", проектов " + group.length,
-              "aria-pressed": active,
-              className: above ? "pin above" : "pin",
-              onClick: () => choose(
-                active ? group[(group.indexOf(selected) + 1) % group.length] : group[0]
-              ),
-              children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: name })
-            },
-            name
-          );
-        }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("article", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "change", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("strong", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(MapPin, { size: 19 }),
-              selected.city
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: selected.title }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: selected.scope }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("small", { className: "project-customer", children: [
-              "Заказчик — ",
-              selected.customer
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("small", { children: selected.dates }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { className: "text", onClick: () => setDetails(selected), children: [
-              "О проекте ",
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Plus, { size: 19 })
-            ] })
-          ] }, selected.id),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "steps", children: [
-            playing && visible && !details && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-              "span",
-              {
-                "aria-hidden": "true",
-                className: "timer",
-                style: { animationDuration: slideDuration + "ms" }
-              },
-              selected.id
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-              "button",
-              {
-                className: "circle",
-                "aria-label": "Назад",
-                onClick: () => step(-1),
-                children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowLeft, {})
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
-              String(index + 1).padStart(2, "0"),
-              " / ",
-              mapped.length
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-              "button",
-              {
-                className: "circle",
-                "aria-label": "Вперёд",
-                onClick: () => step(1),
-                children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowRight, {})
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-              "button",
-              {
-                className: "circle",
-                "aria-label": playing ? "Пауза" : "Автопоказ",
-                onClick: (e) => {
-                  e.stopPropagation();
-                  setPlaying(!playing);
-                },
-                children: playing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Pause, {}) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Play, {})
-              }
-            )
-          ] })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "note", children: [
-        "Нажмите на город ещё раз, чтобы увидеть следующий проект в нём.",
-        " ",
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
-          "button",
-          {
-            onClick: () => {
-              setList(true);
-              setPlaying(false);
-              section.current?.scrollIntoView();
-            },
-            children: [
-              "Все ",
-              projects.length,
-              " проектов, включая работы без привязки к городу ",
-              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowRight, { size: 16 })
-            ]
-          }
-        )
-      ] })
-    ] }),
-    details && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Modal, { title: details.title, close: () => setDetails(null), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: details.description || "Наименование объекта не указано в референс-листе." }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dl", { children: Object.entries({
-        Проект: "№ " + details.id,
-        Заказчик: details.customer,
-        Город: details.city,
-        Объект: details.kind,
-        "Состав работ": details.scope,
-        "Своими силами": /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "share", children: [
-          details.share,
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-            "meter",
-            {
-              "aria-label": "Доля собственных работ",
-              min: 0,
-              max: 100,
-              value: parseInt(details.share)
-            }
-          )
-        ] }),
-        Период: details.dates
-      }).map(
-        ([label, value]) => value && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dt", { children: label }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("dd", { children: value })
-        ] }, label)
-      ) }),
-      details.article && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("a", { href: details.article, children: "Читать статью" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { onClick: () => setDetails(null), children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Button, { href: standalone ? "/contacts" : "#contact", children: "Обсудить похожую задачу" }) })
-    ] })
-  ] }) });
-}
-
-// src/App.tsx
-var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
-var links = [
-  ["about", "О компании"],
-  ["projects", "Проекты"],
-  ["documents", "Документы"],
-  ["blog", "Блог"],
-  ["contacts", "Контакты"]
-];
-function Brand() {
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Link, { to: "/", className: "brand", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("img", { src: "/mark.svg", alt: "" }),
-    "Комплексная",
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("br", {}),
-    "автоматизация"
+// src/pages/NotFoundPage.tsx
+var import_jsx_runtime28 = __toESM(require_jsx_runtime(), 1);
+function NotFoundPage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h1", { children: "Страница не найдена" }),
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Button, { href: "/", children: "На главную" })
   ] });
 }
-function Nav({ close }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("nav", { children: links.map(([id, name]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(NavLink, { onClick: close, to: "/" + id, children: name }, id)) });
+
+// src/pages/ProjectsPage.tsx
+var import_jsx_runtime29 = __toESM(require_jsx_runtime(), 1);
+function ProjectsPage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Portfolio, { standalone: true });
 }
-function Header() {
-  const [open, setOpen] = (0, import_react8.useState)(false);
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("header", { className: open ? "open" : "", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wrap", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Brand, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Nav, { close: () => setOpen(false) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("a", { className: "phone", href: tel, "aria-label": "Позвонить " + phone, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Phone, { size: 18 }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: phone })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-      "button",
-      {
-        "aria-label": "Меню",
-        "aria-expanded": open,
-        className: "menu",
-        onClick: () => setOpen(!open),
-        children: open ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(X, {}) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Menu, {})
-      }
-    )
-  ] }) });
-}
-function Hero() {
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("section", { className: "hero", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wrap", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Label, { children: "Инженерное проектирование" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("h1", { children: [
-      "Автоматизация",
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("br", {}),
-      "промышленных",
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("br", {}),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("em", { children: "предприятий" })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "Проектируем системы управления и безопасности для нефтебаз, НПЗ и других опасных производственных объектов." }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "actions", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Button, { children: "Получить консультацию" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("a", { href: "#projects", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(MapPinned, { size: 21 }),
-        "Карта проектов"
-      ] })
-    ] })
-  ] }) });
-}
-var features = [
-  {
-    icon: MessagesSquare,
-    title: "Быстрое согласование",
-    text: "Вы обсуждаете задачу напрямую с инженером. Небольшая команда быстрее согласует объём работ и условия договора."
-  },
-  {
-    icon: ChartNoAxesCombined,
-    title: "Меньше накладных расходов",
-    text: "У нас нет лишних управленческих звеньев. Это помогает снизить стоимость договора без сокращения объёма проектирования."
-  },
-  {
-    icon: Layers,
-    title: "Решение под ваш объект",
-    text: "Учитываем существующее оборудование, режим работы и планы реконструкции. Сравниваем варианты по стоимости и техническим ограничениям."
-  }
-];
-function Benefits() {
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("section", { id: "about", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wrap", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Label, { children: "О компании" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "heading", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { children: "Почему выбирают нас" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Link, { className: "text", to: "/about", children: [
-        "Подробнее о компании ",
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowUpRight, { size: 19 })
-      ] })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "features", children: features.map(({ icon: Icon2, title, text }) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon2, { size: 42, strokeWidth: 1.4 }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: title }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: text })
-    ] }, title)) })
-  ] }) });
-}
-var docs = [
-  ["sro.pdf", "Выписка из реестра членов СРО"],
-  [
-    "register.pdf",
-    "Уведомление НОПРИЗ о включении в реестр специалистов · копия без адреса"
-  ],
-  [
-    "qualification.pdf",
-    "Свидетельство о квалификации главного инженера проекта"
-  ],
-  ["management.webp", "Сертификат по управлению проектами PMI PMBOK"],
-  ["training.pdf", "Свидетельство об обучении по автоматике нефтепроводов"]
-];
-function Documents({ standalone = false }) {
-  const Title = standalone ? "h1" : "h2";
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("section", { id: "docs", className: "pale", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wrap split", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Label, { children: "СРО и достижения" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Title, { className: "section-title", children: "Документы и квалификация" }),
-      !standalone && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Link, { className: "text doc-link", to: "/documents", children: [
-        "О документах ",
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowUpRight, { size: 18 })
-      ] }),
-      standalone && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "doc-link", children: "Наша команда регулярно подтверждает свою квалификацию: специалисты проходят периодическую аттестацию по промышленной безопасности каждые 5 лет. Действующий комплект документов даёт право вести работы на опасных производственных объектах — мы полностью соответствуем установленным требованиям и готовы к реализации ответственных проектов." })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { children: docs.map(([src, name]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
-      "a",
-      {
-        className: "doc",
-        href: "/docs/" + src,
-        target: "_blank",
-        rel: "noreferrer",
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(FileText, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: name }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: src.split(".")[1].toUpperCase() }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowUpRight, {})
-        ]
-      },
-      src
-    )) })
-  ] }) });
-}
-function Footer() {
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("footer", { id: "contacts", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "wrap", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Brand, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Nav, {})
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { href: tel, children: phone }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", { href: "mailto:" + email, children: email }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
-        "607657, Нижегородская обл., г. Кстово,",
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("br", {}),
-        "пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4"
-      ] })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: "© 2026 ООО «Комплексная автоматизация»" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: "ИНН 5250077069 · ОГРН 1225200034399" })
-    ] })
-  ] }) });
-}
-function Home() {
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Hero, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "wrap", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ProjectStats, {}) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Benefits, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Directions, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Portfolio, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ProjectStory, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Documents, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(BudgetExample, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Contact, {})
-  ] });
-}
-function Kit() {
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("main", { className: "kit wrap", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Brand, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { children: "Дизайн-система" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Label, { children: "01 / Фирменная графика" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("img", { width: "420", src: "/logo.svg", alt: "Логотип" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "В шапке используем компактную компоновку, в документах — горизонтальную. Минимальное свободное поле равно половине высоты знака." }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Label, { children: "02 / Цвет" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "colors", children: Object.entries({
+
+// src/pages/UiKitPage.tsx
+var import_jsx_runtime30 = __toESM(require_jsx_runtime(), 1);
+function UiKitPage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("main", { className: "kit wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Brand, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h1", { children: "Дизайн-система" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Label, { children: "01 / Фирменная графика" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("img", { width: "420", src: "/logo.svg", alt: "Логотип" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { children: "В шапке используем компактную компоновку, в документах — горизонтальную. Минимальное свободное поле равно половине высоты знака." }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Label, { children: "02 / Цвет" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "colors", children: Object.entries({
       brand: "Логотип",
       ink: "Заголовки",
       accent: "Действия",
       muted: "Текст",
       pale: "Фон",
       line: "Границы"
-    }).map(([key, name]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { style: { background: "var(--" + key + ")" } }),
+    }).map(([key, name]) => /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { style: { background: "var(--" + key + ")" } }),
       name,
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("br", {}),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("br", {}),
       getComputedStyle(document.documentElement).getPropertyValue(
         "--" + key
       )
     ] }, key)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Label, { children: "03 / Montserrat" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { children: "Заголовок H1" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { children: "Заголовок раздела H2" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "Заголовок карточки H3" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "Основной текст · 16 px / 1,6 · 400" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: "Подпись · 13 px" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Label, { children: "04 / Компоненты" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "actions", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Button, { href: "/", children: "К главной" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("a", { href: "/#projects", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(MapPinned, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Label, { children: "03 / Montserrat" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h1", { children: "Заголовок H1" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h2", { children: "Заголовок раздела H2" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h3", { children: "Заголовок карточки H3" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { children: "Основной текст · 16 px / 1,6 · 400" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("small", { children: "Подпись · 13 px" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Label, { children: "04 / Компоненты" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Button, { href: "/", children: "К главной" }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("a", { href: "/#projects", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(MapPinned, {}),
         "Карта проектов"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { disabled: true, className: "button", children: "Недоступно" })
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { disabled: true, className: "button", children: "Недоступно" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("label", { children: [
       "Предприятие",
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { placeholder: "Название компании" })
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("input", { placeholder: "Название компании" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Label, { children: "05 / Сетка и движение" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "Ширина до 1320 px. Три колонки преимуществ, две колонки для документов и формы, одна на телефоне. Шаг отступов 8 px. Микроанимации 200–450 мс. Автопоказ карты через 9 секунд, остановка при ручном выборе." }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ProjectStats, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Button, { href: "/#projects", children: "Карта в работе" })
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Label, { children: "05 / Сетка и движение" }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { children: "Ширина до 1320 px. Три колонки преимуществ, две колонки для документов и формы, одна на телефоне. Шаг отступов 8 px. Микроанимации 200–450 мс. Автопоказ карты через 9 секунд, остановка при ручном выборе." }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ProjectStats, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Button, { href: "/#projects", children: "Карта в работе" })
   ] });
 }
+
+// src/App.tsx
+var import_jsx_runtime31 = __toESM(require_jsx_runtime(), 1);
 function App() {
   const { pathname, hash, search } = useLocation();
   const path = pathname.replace(/\/$/, "");
-  (0, import_react8.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     const title = document.querySelector("main h1")?.textContent;
     document.title = (path && title ? title : "Автоматизация промышленных предприятий") + " — Комплексная автоматизация";
     const target = document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [path, hash, search]);
-  if (path === "/ui-kit" || search === "?kit") return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Kit, {});
+  if (path === "/ui-kit" || search === "?kit") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(UiKitPage, {});
   if (!path && ["#blog", "#about", "#contacts"].includes(hash))
-    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Navigate, { replace: true, to: "/" + hash.slice(1) });
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Header, {}, path),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("main", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Routes, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Home, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/about", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CompanyPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/blog", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(BlogPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/blog/:slug", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArticlePage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/projects", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Portfolio, { standalone: true }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/documents", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Documents, { standalone: true }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/contacts", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Contact, { standalone: true }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-        Route,
-        {
-          path: "*",
-          element: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "wrap", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { children: "Страница не найдена" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Button, { href: "/", children: "На главную" })
-          ] })
-        }
-      )
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Navigate, { replace: true, to: "/" + hash.slice(1) });
+  return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Header, {}, path),
+    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("main", { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Routes, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(HomePage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/about", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CompanyPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/blog", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(BlogPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/blog/:slug", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ArticlePage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/projects", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ProjectsPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/documents", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(DocumentsPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/contacts", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ContactsPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(NotFoundPage, {}) })
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Footer, {})
+    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Footer, {})
   ] });
 }
 
 // src/main.tsx
-var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime32 = __toESM(require_jsx_runtime(), 1);
 var root = document.getElementById("root");
 if (!root) throw new Error("Не найден контейнер приложения");
 (0, import_client.createRoot)(root).render(
-  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(App, {}) })
+  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(App, {}) })
 );
 /*! Bundled license information:
 

@@ -1,8 +1,7 @@
-import { Link, useParams } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
-import { Button, Label } from "./ui";
-import { articles, type ArticleBlock } from "./articles";
-import { Contact } from "./Contact";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Button } from "../components/ui/Button";
+import { Label } from "../components/ui/Label";
 
 export function CompanyPage() {
   return (
@@ -65,100 +64,6 @@ export function CompanyPage() {
           </blockquote>
         </div>
       </section>
-      <Contact />
     </>
-  );
-}
-
-export function BlogPage() {
-  return (
-    <section className="wrap prose">
-      <Label>Публикации</Label>
-      <h1>Блог</h1>
-      {articles.length === 0 && <p>Публикаций пока нет.</p>}
-      {articles.map((article) => (
-        <Link
-          key={article.slug}
-          className={article.image ? "story split" : "story"}
-          style={article.image ? undefined : { display: "block" }}
-          to={"/blog/" + article.slug}
-        >
-          {article.image && <img src={article.image} alt="" loading="lazy" />}
-          <div>
-            <Label>
-              {article.category}
-              {article.date && " · " + article.date}
-            </Label>
-            <h2>{article.title}</h2>
-            <p>{article.description}</p>
-            <span className="text">
-              Читать статью <ArrowRight size={18} />
-            </span>
-          </div>
-        </Link>
-      ))}
-    </section>
-  );
-}
-
-function ArticleSection({ block }: { block: ArticleBlock }) {
-  switch (block.type) {
-    case "heading":
-      return <h2>{block.text}</h2>;
-    case "paragraph":
-      return <p>{block.text}</p>;
-    case "cta":
-      return (
-        <aside className="pale">
-          {block.title && <h3>{block.title}</h3>}
-          <Button href="/contacts">{block.text}</Button>
-        </aside>
-      );
-    case "pdf":
-      return (
-        <a className="text" href={block.href} target="_blank" rel="noreferrer">
-          <FileText size={19} />
-          {block.text} <ArrowUpRight size={16} />
-        </a>
-      );
-    case "table":
-      return (
-        <div style={{ overflowX: "auto" }}>
-          <table>
-            <thead>
-              <tr>
-                {block.headers.map((name, i) => (
-                  <th scope="col" key={i}>{name}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row, i) => (
-                <tr key={i}>
-                  {row.map((cell, j) => <td key={j}>{cell}</td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
-  }
-}
-
-export function ArticlePage() {
-  const { slug } = useParams();
-  const article = articles.find((item) => item.slug === slug);
-
-  return (
-    <section className="wrap prose reading">
-      <Link className="text" to="/blog">
-        ← Все статьи
-      </Link>
-      <h1>{article?.title ?? "Статья не найдена"}</h1>
-      {article?.date && <small>{article.date}</small>}
-      {article?.content.map((block, index) => (
-        <ArticleSection key={index} block={block} />
-      ))}
-    </section>
   );
 }

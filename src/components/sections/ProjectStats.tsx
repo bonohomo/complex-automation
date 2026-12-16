@@ -1,6 +1,5 @@
-import projects from "./projects.json";
-import { useInView } from "./useInView";
-import "./stats.css";
+import { useInView } from "../../hooks/useInView";
+import { projects } from "../../data/portfolio";
 
 const total = projects.length;
 const modernized = projects.filter((p) =>

@@ -1,24 +1,6 @@
-import { Link } from "react-router-dom";
 import { useEffect, useRef, type ReactNode } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { X } from "lucide-react";
 
-export function Button({
-  children,
-  href = "#contact",
-}: {
-  children: ReactNode;
-  href?: string;
-}) {
-  return (
-    <Link className="button" to={href}>
-      {children}
-      <ArrowUpRight size={20} />
-    </Link>
-  );
-}
-export function Label({ children }: { children: ReactNode }) {
-  return <div className="label">{children}</div>;
-}
 export function Modal({
   title,
   children,

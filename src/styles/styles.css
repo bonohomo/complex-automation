@@ -369,7 +369,23 @@ sup {
   padding: clamp(18px, 2vw, 36px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  min-width: 0;
+}
+/* Одна ячейка сохраняет высоту самой высокой карточки при смене проекта. */
+.project-slides {
+  display: grid;
+  flex-grow: 1;
+  overflow-wrap: anywhere;
+}
+.project-slides > div {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.project-slides > [aria-hidden="true"] {
+  visibility: hidden;
+}
+.atlas article > .text {
+  align-self: flex-start;
 }
 .atlas h3 {
   margin: 18px 0 12px;
@@ -965,9 +981,6 @@ td:first-child {
   }
   .atlas article {
     margin: 0 8px 8px;
-  }
-  .atlas .change {
-    min-height: 242px;
   }
   .steps {
     gap: 10px;

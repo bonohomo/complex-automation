@@ -1,9 +1,7 @@
 import { type FormEvent, useState } from "react";
 import { ArrowUpRight, Copy } from "lucide-react";
-import { Label } from "./ui";
-export const email = "dmitry.anischenko@complex-automation.ru";
-export const phone = "+7 (930) 819-97-01";
-export const tel = "tel:+79308199701";
+import { Label } from "../ui/Label";
+import { email, phone, tel } from "../../data/contacts";
 
 export function Contact({ standalone = false }: { standalone?: boolean }) {
   const Title = standalone ? "h1" : "h2";
