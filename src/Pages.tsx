@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { Button, Label } from "./ui";
 import { articles, type ArticleBlock } from "./articles";
+import { Contact } from "./Contact";
 
 export function CompanyPage() {
   return (
@@ -64,6 +65,7 @@ export function CompanyPage() {
           </blockquote>
         </div>
       </section>
+      <Contact />
     </>
   );
 }

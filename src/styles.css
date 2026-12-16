@@ -434,6 +434,14 @@ sup {
   gap: 16px;
   padding: 20px 0;
 }
+.project-customer {
+  display: block;
+  margin-top: 4px;
+}
+.project-customer,
+.inside dd {
+  overflow-wrap: anywhere;
+}
 .catalog p {
   margin: 16px 0;
 }

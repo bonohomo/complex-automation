@@ -15,7 +15,10 @@ import records from "./projects.json";
 import cities from "./cities.json";
 import { Label, Modal, Button } from "./ui";
 
-type Project = (typeof records)[number] & { article?: string };
+type Project = (typeof records)[number] & {
+  customer: string;
+  article?: string;
+};
 const slideDuration = 9000;
 const projects: Project[] = records;
 const mapped = projects.filter((p) => p.city);
@@ -90,7 +93,7 @@ export function Portfolio({ standalone = false }: { standalone?: boolean }) {
         {list ? (
           <div className="catalog change">
             <input
-              placeholder="Город или название проекта"
+              placeholder="Проект, город или заказчик"
               aria-label="Поиск по проектам"
               type="search"
               value={search}
@@ -100,7 +103,10 @@ export function Portfolio({ standalone = false }: { standalone?: boolean }) {
             {results.map((p) => (
               <button key={p.id} onClick={() => setDetails(p)}>
                 <small>№ {p.id}</small>
-                <b>{p.title}</b>
+                <span>
+                  <b>{p.title}</b>
+                  <small className="project-customer">Заказчик — {p.customer}</small>
+                </span>
                 <span>{p.city || "Без привязки"}</span>
                 <ArrowRight />
               </button>
@@ -149,6 +155,9 @@ export function Portfolio({ standalone = false }: { standalone?: boolean }) {
                   </strong>
                   <h3>{selected.title}</h3>
                   <p>{selected.scope}</p>
+                  <small className="project-customer">
+                    Заказчик — {selected.customer}
+                  </small>
                   <small>{selected.dates}</small>
                   <button className="text" onClick={() => setDetails(selected)}>
                     О проекте <Plus size={19} />
@@ -202,7 +211,8 @@ export function Portfolio({ standalone = false }: { standalone?: boolean }) {
                   section.current?.scrollIntoView();
                 }}
               >
-                Все {projects.length} проектов <ArrowRight size={16} />
+                Все {projects.length} проектов, включая работы без привязки к
+                городу <ArrowRight size={16} />
               </button>
             </p>
           </>
@@ -216,6 +226,7 @@ export function Portfolio({ standalone = false }: { standalone?: boolean }) {
             <dl>
               {Object.entries({
                 Проект: "№ " + details.id,
+                Заказчик: details.customer,
                 Город: details.city,
                 Объект: details.kind,
                 "Состав работ": details.scope,
