@@ -24464,11 +24464,11 @@ var require_react_jsx_runtime_development = __commonJS({
             return jsxWithValidation(type, props, key, false);
           }
         }
-        var jsx33 = jsxWithValidationDynamic;
-        var jsxs26 = jsxWithValidationStatic;
+        var jsx32 = jsxWithValidationDynamic;
+        var jsxs25 = jsxWithValidationStatic;
         exports.Fragment = REACT_FRAGMENT_TYPE;
-        exports.jsx = jsx33;
-        exports.jsxs = jsxs26;
+        exports.jsx = jsx32;
+        exports.jsxs = jsxs25;
       })();
     }
   }
@@ -29393,59 +29393,8 @@ function ProjectsPage() {
   return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Portfolio, { standalone: true });
 }
 
-// src/pages/UiKitPage.tsx
-var import_jsx_runtime30 = __toESM(require_jsx_runtime(), 1);
-function UiKitPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("main", { className: "kit wrap", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Brand, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h1", { children: "Дизайн-система" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Label, { children: "01 / Фирменная графика" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("img", { width: "420", src: "/logo.svg", alt: "Логотип" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { children: "В шапке используем компактную компоновку, в документах — горизонтальную. Минимальное свободное поле равно половине высоты знака." }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Label, { children: "02 / Цвет" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "colors", children: Object.entries({
-      brand: "Логотип",
-      ink: "Заголовки",
-      accent: "Действия",
-      muted: "Текст",
-      pale: "Фон",
-      line: "Границы"
-    }).map(([key, name]) => /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { style: { background: "var(--" + key + ")" } }),
-      name,
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("br", {}),
-      getComputedStyle(document.documentElement).getPropertyValue(
-        "--" + key
-      )
-    ] }, key)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Label, { children: "03 / Montserrat" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h1", { children: "Заголовок H1" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h2", { children: "Заголовок раздела H2" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("h3", { children: "Заголовок карточки H3" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { children: "Основной текст · 16 px / 1,6 · 400" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("small", { children: "Подпись · 13 px" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Label, { children: "04 / Компоненты" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "actions", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Button, { href: "/", children: "К главной" }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("a", { href: "/#projects", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(MapPinned, {}),
-        "Карта проектов"
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("button", { disabled: true, className: "button", children: "Недоступно" })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("label", { children: [
-      "Предприятие",
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("input", { placeholder: "Название компании" })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Label, { children: "05 / Сетка и движение" }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { children: "Ширина до 1320 px. Три колонки преимуществ, две колонки для документов и формы, одна на телефоне. Шаг отступов 8 px. Микроанимации 200–450 мс. Автопоказ карты через 9 секунд, остановка при ручном выборе." }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ProjectStats, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Button, { href: "/#projects", children: "Карта в работе" })
-  ] });
-}
-
 // src/App.tsx
-var import_jsx_runtime31 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime30 = __toESM(require_jsx_runtime(), 1);
 function App() {
   const { pathname, hash, search } = useLocation();
   const path = pathname.replace(/\/$/, "");
@@ -29456,31 +29405,30 @@ function App() {
     if (target) target.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [path, hash, search]);
-  if (path === "/ui-kit" || search === "?kit") return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(UiKitPage, {});
   if (!path && ["#blog", "#about", "#contacts"].includes(hash))
-    return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Navigate, { replace: true, to: "/" + hash.slice(1) });
-  return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Header, {}, path),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("main", { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Routes, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(HomePage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/about", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CompanyPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/blog", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(BlogPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/blog/:slug", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ArticlePage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/projects", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ProjectsPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/documents", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(DocumentsPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/contacts", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ContactsPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(NotFoundPage, {}) })
+    return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Navigate, { replace: true, to: "/" + hash.slice(1) });
+  return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Header, {}, path),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("main", { children: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(Routes, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(HomePage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/about", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(CompanyPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/blog", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(BlogPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/blog/:slug", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ArticlePage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/projects", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ProjectsPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/documents", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(DocumentsPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/contacts", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ContactsPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(NotFoundPage, {}) })
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Footer, {})
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Footer, {})
   ] });
 }
 
 // src/main.tsx
-var import_jsx_runtime32 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime31 = __toESM(require_jsx_runtime(), 1);
 var root = document.getElementById("root");
 if (!root) throw new Error("Не найден контейнер приложения");
 (0, import_client.createRoot)(root).render(
-  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(App, {}) })
+  /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(App, {}) })
 );
 /*! Bundled license information:
 

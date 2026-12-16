@@ -10,7 +10,6 @@ const pages = [
   "contacts",
   "blog",
   ...articles.map((article) => "blog/" + article.slug),
-  "ui-kit",
 ];
 const mode = process.argv[2];
 const development = mode === "start";
@@ -49,7 +48,6 @@ if (mode === "build") {
   cpSync("public", "dist", { recursive: true });
   await build(options);
 
-  // При открытии вложенного адреса браузер также должен получить приложение.
   for (const page of pages) {
     mkdirSync("dist/" + page, { recursive: true });
     copyFileSync("dist/index.html", "dist/" + page + "/index.html");
@@ -65,7 +63,6 @@ if (mode === "build") {
     },
   });
 
-  // Во время разработки файлы собираются в памяти. Предпросмотр читает dist.
   const server = await context(
     development
       ? {

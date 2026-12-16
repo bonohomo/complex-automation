@@ -10,7 +10,6 @@ import { DocumentsPage } from "./pages/DocumentsPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
-import { UiKitPage } from "./pages/UiKitPage";
 
 export default function App() {
   const { pathname, hash, search } = useLocation();
@@ -24,7 +23,6 @@ export default function App() {
     if (target) target.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [path, hash, search]);
-  if (path === "/ui-kit" || search === "?kit") return <UiKitPage />;
   if (!path && ["#blog", "#about", "#contacts"].includes(hash))
     return <Navigate replace to={"/" + hash.slice(1)} />;
   return (
