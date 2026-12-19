@@ -2,9 +2,11 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Label } from "../components/ui/Label";
 import { articles } from "../data/articles";
+import { Contact } from "../components/sections/Contact";
 
 export function BlogPage() {
   return (
+    <>
     <section className="container prose blog">
       <Label>Публикации</Label>
       <h1>Блог</h1>
@@ -31,5 +33,7 @@ export function BlogPage() {
         </Link>
       ))}
     </section>
+    <Contact />
+    </>
   );
 }

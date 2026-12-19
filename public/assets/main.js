@@ -2434,7 +2434,7 @@ var require_react_dom_development = __commonJS({
         var HostPortal = 4;
         var HostComponent = 5;
         var HostText = 6;
-        var Fragment13 = 7;
+        var Fragment16 = 7;
         var Mode = 8;
         var ContextConsumer = 9;
         var ContextProvider = 10;
@@ -3591,7 +3591,7 @@ var require_react_dom_development = __commonJS({
               return "DehydratedFragment";
             case ForwardRef:
               return getWrappedName$1(type, type.render, "ForwardRef");
-            case Fragment13:
+            case Fragment16:
               return "Fragment";
             case HostComponent:
               return type;
@@ -12020,7 +12020,7 @@ var require_react_dom_development = __commonJS({
             }
           }
           function updateFragment2(returnFiber, current2, fragment, lanes, key) {
-            if (current2 === null || current2.tag !== Fragment13) {
+            if (current2 === null || current2.tag !== Fragment16) {
               var created = createFiberFromFragment(fragment, returnFiber.mode, lanes, key);
               created.return = returnFiber;
               return created;
@@ -12423,7 +12423,7 @@ var require_react_dom_development = __commonJS({
               if (child.key === key) {
                 var elementType = element.type;
                 if (elementType === REACT_FRAGMENT_TYPE) {
-                  if (child.tag === Fragment13) {
+                  if (child.tag === Fragment16) {
                     deleteRemainingChildren(returnFiber, child.sibling);
                     var existing = useFiber(child, element.props.children);
                     existing.return = returnFiber;
@@ -17899,7 +17899,7 @@ var require_react_dom_development = __commonJS({
               var _resolvedProps2 = workInProgress2.elementType === type ? _unresolvedProps2 : resolveDefaultProps(type, _unresolvedProps2);
               return updateForwardRef(current2, workInProgress2, type, _resolvedProps2, renderLanes2);
             }
-            case Fragment13:
+            case Fragment16:
               return updateFragment(current2, workInProgress2, renderLanes2);
             case Mode:
               return updateMode(current2, workInProgress2, renderLanes2);
@@ -18171,7 +18171,7 @@ var require_react_dom_development = __commonJS({
             case SimpleMemoComponent:
             case FunctionComponent:
             case ForwardRef:
-            case Fragment13:
+            case Fragment16:
             case Mode:
             case Profiler:
             case ContextConsumer:
@@ -22432,7 +22432,7 @@ var require_react_dom_development = __commonJS({
           return fiber;
         }
         function createFiberFromFragment(elements, mode, lanes, key) {
-          var fiber = createFiber(Fragment13, elements, key, mode);
+          var fiber = createFiber(Fragment16, elements, key, mode);
           fiber.lanes = lanes;
           return fiber;
         }
@@ -24465,10 +24465,10 @@ var require_react_jsx_runtime_development = __commonJS({
           }
         }
         var jsx32 = jsxWithValidationDynamic;
-        var jsxs25 = jsxWithValidationStatic;
+        var jsxs27 = jsxWithValidationStatic;
         exports.Fragment = REACT_FRAGMENT_TYPE;
         exports.jsx = jsx32;
-        exports.jsxs = jsxs25;
+        exports.jsxs = jsxs27;
       })();
     }
   }
@@ -27940,88 +27940,9 @@ function Label({ children }) {
   return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "section-label", children });
 }
 
-// src/pages/BlogPage.tsx
-var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
-function BlogPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "container prose blog", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Label, { children: "Публикации" }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h1", { children: "Блог" }),
-    articles.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: "Публикаций пока нет." }),
-    articles.map((article) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
-      Link,
-      {
-        className: article.image ? "blog-card blog-card--illustrated layout-split" : "blog-card",
-        style: article.image ? void 0 : { display: "block" },
-        to: "/blog/" + article.slug,
-        children: [
-          article.image && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("img", { className: "blog-card__image", src: article.image, alt: "", loading: "lazy" }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(Label, { children: [
-              article.category,
-              article.date && " · " + article.date
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { className: "blog-card__title", children: article.title }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: article.description }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "text-link", children: [
-              "Читать статью ",
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ArrowRight, { size: 18 })
-            ] })
-          ] })
-        ]
-      },
-      article.slug
-    ))
-  ] });
-}
-
-// src/pages/CompanyPage.tsx
-var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
-function CompanyPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "company-hero", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "container company-hero__inner", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "О компании" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h1", { className: "company-hero__title", children: [
-        "Комплексная",
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("br", {}),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("em", { children: "автоматизация" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Мы — проектная компания из Кстова Нижегородской области. Разрабатываем системы управления для новых и действующих производств, включая опасные промышленные объекты." }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "action-group company-hero__actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Button, { href: "/contacts", children: "Обсудить задачу" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Link, { to: "/projects", children: [
-          "Наши проекты ",
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowRight, { size: 19 })
-        ] })
-      ] })
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "container layout-split prose company", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "Подход" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { children: "Как мы работаем" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: "Изучаем производство" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Обсуждаем с инженерами предприятия, какие процессы нужно автоматизировать. При реконструкции уточняем, какое оборудование останется в работе и как подключить к нему новые системы." }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: "Сравниваем варианты" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Для каждого варианта оцениваем состав оборудования, объём монтажа и затраты на эксплуатацию. Объясняем, как выбранная схема повлияет на проект и его стоимость." }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: "Готовим документацию" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Разрабатываем проектную и рабочую документацию, пишем прикладные программы для АСУ ТП. При необходимости ведём авторский надзор." }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Link, { className: "text-link", to: "/documents", children: [
-          "Документы и квалификация ",
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowUpRight, { size: 18 })
-        ] })
-      ] })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "surface-muted company-quote", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "container", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "Девиз компании" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("blockquote", { className: "company-quote__text", children: "«Находить самые оптимальные с технической, экономической и юридической точек зрения решения для выполнения задач заказчика»." })
-    ] }) })
-  ] });
-}
-
 // src/components/sections/Contact.tsx
 var import_react4 = __toESM(require_react(), 1);
-var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
 function Contact({ standalone = false }) {
   const Title = standalone ? "h1" : "h2";
   const [draft, setDraft] = (0, import_react4.useState)("");
@@ -28039,16 +27960,16 @@ function Contact({ standalone = false }) {
       ].join("\n")
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { id: "contact", className: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "container layout-split", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "contact__intro", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Label, { children: "Консультация" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Title, { className: "section-heading", children: standalone ? "Контакты" : "Обсудим ваш проект?" }),
-      standalone && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "contact__text", children: "607657, Нижегородская обл., г. Кстово, пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "contact__text", children: "Расскажите, что нужно спроектировать или изменить на предприятии. Инженер подскажет, какие исходные данные понадобятся для оценки работ." }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { className: "contact__link", href: tel, children: phone }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { className: "contact__link", href: "mailto:" + email, children: email })
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("section", { id: "contact", className: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "container layout-split", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "contact__intro", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Label, { children: "Консультация" }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Title, { className: "section-heading", children: standalone ? "Контакты" : "Обсудим ваш проект?" }),
+      standalone && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "contact__text", children: "607657, Нижегородская обл., г. Кстово, пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4" }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "contact__text", children: "Расскажите, что нужно спроектировать или изменить на предприятии. Инженер подскажет, какие исходные данные понадобятся для оценки работ." }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "contact__link", href: tel, children: phone }),
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "contact__link", href: "mailto:" + email, children: email })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
       "form",
       {
         className: "contact__form",
@@ -28058,9 +27979,9 @@ function Contact({ standalone = false }) {
           setCopied(false);
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "contact__field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "contact__field", children: [
             "Ваше имя",
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
               "input",
               {
                 name: "name",
@@ -28071,9 +27992,9 @@ function Contact({ standalone = false }) {
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "contact__field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "contact__field", children: [
             "Телефон или электронная почта",
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
               "input",
               {
                 name: "contact",
@@ -28084,36 +28005,36 @@ function Contact({ standalone = false }) {
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "contact__field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "contact__field", children: [
             "Предприятие ",
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("small", { children: "необязательно" }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("input", { name: "company", autoComplete: "organization", maxLength: 120 })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: "необязательно" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { name: "company", autoComplete: "organization", maxLength: 120 })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "contact__field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "contact__field", children: [
             "Задача ",
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("small", { children: "необязательно" }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("textarea", { name: "task", rows: 3, maxLength: 500 })
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: "необязательно" }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("textarea", { name: "task", rows: 3, maxLength: 500 })
           ] }),
-          !draft ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { className: "button", children: [
+          !draft ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { className: "button", children: [
               "Подготовить заявку ",
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ArrowUpRight, {})
+              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ArrowUpRight, {})
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("small", { children: "Заявка откроется для проверки. Вы отправите её через свою почту." })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "contact__draft", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "contact__text", children: draft }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: "Заявка откроется для проверки. Вы отправите её через свою почту." })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "contact__draft", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "contact__text", children: draft }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
               "a",
               {
                 className: "button",
                 href: "mailto:" + email + "?subject=" + encodeURIComponent("Консультация по проектированию") + "&body=" + encodeURIComponent(draft),
                 children: [
                   "Открыть почту ",
-                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ArrowUpRight, {})
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ArrowUpRight, {})
                 ]
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
               "button",
               {
                 className: "text-link contact__copy",
@@ -28127,12 +28048,12 @@ function Contact({ standalone = false }) {
                   }
                 },
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Copy, { size: 16 }),
+                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Copy, { size: 16 }),
                   copied ? "Скопировано" : "Скопировать текст"
                 ]
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("small", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("small", { children: [
               "Чтобы заявка дошла до инженера, отправьте письмо на ",
               email,
               "."
@@ -28142,6 +28063,89 @@ function Contact({ standalone = false }) {
       }
     )
   ] }) });
+}
+
+// src/pages/BlogPage.tsx
+var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
+function BlogPage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "container prose blog", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "Публикации" }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h1", { children: "Блог" }),
+      articles.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Публикаций пока нет." }),
+      articles.map((article) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+        Link,
+        {
+          className: article.image ? "blog-card blog-card--illustrated layout-split" : "blog-card",
+          style: article.image ? void 0 : { display: "block" },
+          to: "/blog/" + article.slug,
+          children: [
+            article.image && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("img", { className: "blog-card__image", src: article.image, alt: "", loading: "lazy" }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Label, { children: [
+                article.category,
+                article.date && " · " + article.date
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { className: "blog-card__title", children: article.title }),
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: article.description }),
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "text-link", children: [
+                "Читать статью ",
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowRight, { size: 18 })
+              ] })
+            ] })
+          ]
+        },
+        article.slug
+      ))
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Contact, {})
+  ] });
+}
+
+// src/pages/CompanyPage.tsx
+var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
+function CompanyPage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { className: "company-hero", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "container company-hero__inner", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Label, { children: "О компании" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("h1", { className: "company-hero__title", children: [
+        "Комплексная",
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("br", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("em", { children: "автоматизация" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Мы — проектная компания из Кстова Нижегородской области. Разрабатываем системы управления для новых и действующих производств, включая опасные промышленные объекты." }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "action-group company-hero__actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Button, { href: "/contacts", children: "Обсудить задачу" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Link, { to: "/projects", children: [
+          "Наши проекты ",
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ArrowRight, { size: 19 })
+        ] })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "container layout-split prose company", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Label, { children: "Подход" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h2", { children: "Как мы работаем" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "Изучаем производство" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Обсуждаем с инженерами предприятия, какие процессы нужно автоматизировать. При реконструкции уточняем, какое оборудование останется в работе и как подключить к нему новые системы." }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "Сравниваем варианты" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Для каждого варианта оцениваем состав оборудования, объём монтажа и затраты на эксплуатацию. Объясняем, как выбранная схема повлияет на проект и его стоимость." }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "Готовим документацию" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Разрабатываем проектную и рабочую документацию, пишем прикладные программы для АСУ ТП. При необходимости ведём авторский надзор." }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Link, { className: "text-link", to: "/documents", children: [
+          "Документы и квалификация ",
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ArrowUpRight, { size: 18 })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { className: "surface-muted company-quote", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "container", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Label, { children: "Девиз компании" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("blockquote", { className: "company-quote__text", children: "«Находить самые оптимальные с технической, экономической и юридической точек зрения решения для выполнения задач заказчика»." })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Contact, {})
+  ] });
 }
 
 // src/pages/ContactsPage.tsx
@@ -28200,7 +28204,10 @@ function Documents({ standalone = false }) {
 // src/pages/DocumentsPage.tsx
 var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
 function DocumentsPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Documents, { standalone: true });
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Documents, { standalone: true }),
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Contact, {})
+  ] });
 }
 
 // src/components/sections/Hero.tsx
@@ -29249,9 +29256,9 @@ function Portfolio({ standalone = false }) {
               section.current?.scrollIntoView();
             },
             children: [
-              "Все ",
+              "Посмотреть все ",
               projects.length,
-              " проектов, включая работы без привязки к городу ",
+              " проектов ",
               /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ArrowRight, { size: 16 })
             ]
           }
@@ -29422,7 +29429,10 @@ function NotFoundPage() {
 // src/pages/ProjectsPage.tsx
 var import_jsx_runtime29 = __toESM(require_jsx_runtime(), 1);
 function ProjectsPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Portfolio, { standalone: true });
+  return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Portfolio, { standalone: true }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Contact, {})
+  ] });
 }
 
 // src/App.tsx

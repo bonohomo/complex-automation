@@ -142,8 +142,7 @@ export function Portfolio({ standalone = false }: PortfolioProps) {
                   section.current?.scrollIntoView();
                 }}
               >
-                Все {projects.length} проектов, включая работы без привязки к
-                городу <ArrowRight size={16} />
+                Посмотреть все {projects.length} проектов <ArrowRight size={16} />
               </button>
             </p>
           </>

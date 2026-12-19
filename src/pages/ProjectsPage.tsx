@@ -1,5 +1,11 @@
 import { Portfolio } from "../components/portfolio/Portfolio";
+import { Contact } from "../components/sections/Contact";
 
 export function ProjectsPage() {
-  return <Portfolio standalone />;
+  return (
+    <>
+      <Portfolio standalone />
+      <Contact />
+    </>
+  );
 }
