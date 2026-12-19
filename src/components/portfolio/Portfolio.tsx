@@ -60,7 +60,7 @@ export function Portfolio({ standalone = false }: PortfolioProps) {
         <Label>Портфолио · Городов на карте — {markers.length}</Label>
         <div className="section-header">
           <Title className="section-heading portfolio__title">
-            География проектов&nbsp;<sup className="portfolio__count">{projects.length}</sup>
+            География проектов&nbsp;<sup className="portfolio__count">{projects.length} проектов</sup>
           </Title>
           {selected && (
             <div className="view-switch">

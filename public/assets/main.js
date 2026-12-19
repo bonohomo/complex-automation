@@ -29162,7 +29162,10 @@ function Portfolio({ standalone = false }) {
     /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "section-header", children: [
       /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(Title, { className: "section-heading portfolio__title", children: [
         "География проектов ",
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("sup", { className: "portfolio__count", children: projects.length })
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("sup", { className: "portfolio__count", children: [
+          projects.length,
+          " проектов"
+        ] })
       ] }),
       selected && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "view-switch", children: [
         /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { className: "view-switch__button", "aria-pressed": !list, onClick: () => setList(false), children: [
