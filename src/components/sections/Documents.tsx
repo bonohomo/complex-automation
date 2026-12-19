@@ -6,7 +6,7 @@ const docs = [
   ["sro.pdf", "Выписка из реестра членов СРО"],
   [
     "register.pdf",
-    "Уведомление НОПРИЗ о включении в реестр специалистов · копия без адреса",
+    "Уведомление НОПРИЗ о включении в реестр специалистов",
   ],
   [
     "qualification.pdf",
@@ -14,6 +14,7 @@ const docs = [
   ],
   ["management.webp", "Сертификат по управлению проектами PMI PMBOK"],
   ["training.pdf", "Свидетельство об обучении по автоматике нефтепроводов"],
+  ["reference-list.pdf", "Референс лист"],
 ];
 
 interface DocumentsProps {
@@ -23,18 +24,18 @@ interface DocumentsProps {
 export function Documents({ standalone = false }: DocumentsProps) {
   const Title = standalone ? "h1" : "h2";
   return (
-    <section id="docs" className="pale">
-      <div className="wrap split">
+    <section id="docs" className="surface-muted documents">
+      <div className="container layout-split">
         <div>
           <Label>СРО и достижения</Label>
-          <Title className="section-title">Документы и&nbsp;квалификация</Title>
+          <Title className="section-heading">Документы и&nbsp;квалификация</Title>
           {!standalone && (
-            <Link className="text doc-link" to="/documents">
-              О документах <ArrowUpRight size={18} />
+            <Link className="text-link documents__info" to="/documents">
+              О документах <ArrowUpRight className="documents__link-icon" size={18} />
             </Link>
           )}
           {standalone && (
-            <p className="doc-link">
+            <p className="documents__info">
               Выписка из реестра относится к организации. Уведомление,
               свидетельства и сертификат подтверждают квалификацию и обучение
               специалиста. Каждый файл открывается в новой вкладке.
@@ -44,16 +45,16 @@ export function Documents({ standalone = false }: DocumentsProps) {
         <div>
           {docs.map(([src, name]) => (
             <a
-              className="doc"
+              className="documents__item"
               key={src}
               href={"/docs/" + src}
               target="_blank"
               rel="noreferrer"
             >
-              <FileText />
+              <FileText className="documents__icon" />
               <b>{name}</b>
-              <small>{src.split(".")[1].toUpperCase()}</small>
-              <ArrowUpRight />
+              <small className="documents__format">{src.split(".")[1].toUpperCase()}</small>
+              <ArrowUpRight className="documents__arrow" />
             </a>
           ))}
         </div>

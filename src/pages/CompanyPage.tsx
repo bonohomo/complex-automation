@@ -6,10 +6,10 @@ import { Label } from "../components/ui/Label";
 export function CompanyPage() {
   return (
     <>
-      <section className="intro">
-        <div className="wrap">
+      <section className="company-hero">
+        <div className="container company-hero__inner">
           <Label>О компании</Label>
-          <h1>
+          <h1 className="company-hero__title">
             Комплексная
             <br />
             <em>автоматизация</em>
@@ -19,7 +19,7 @@ export function CompanyPage() {
             Разрабатываем системы управления для новых и действующих
             производств, включая опасные промышленные объекты.
           </p>
-          <div className="actions">
+          <div className="action-group company-hero__actions">
             <Button href="/contacts">Обсудить задачу</Button>
             <Link to="/projects">
               Наши проекты <ArrowRight size={19} />
@@ -27,7 +27,7 @@ export function CompanyPage() {
           </div>
         </div>
       </section>
-      <section className="wrap split prose">
+      <section className="container layout-split prose company">
         <div>
           <Label>Подход</Label>
           <h2>Как мы работаем</h2>
@@ -50,15 +50,15 @@ export function CompanyPage() {
             Разрабатываем проектную и рабочую документацию, пишем прикладные
             программы для АСУ ТП. При необходимости ведём авторский надзор.
           </p>
-          <Link className="text" to="/documents">
+          <Link className="text-link" to="/documents">
             Документы и квалификация <ArrowUpRight size={18} />
           </Link>
         </div>
       </section>
-      <section className="pale">
-        <div className="wrap">
+      <section className="surface-muted company-quote">
+        <div className="container">
           <Label>Девиз компании</Label>
-          <blockquote>
+          <blockquote className="company-quote__text">
             «Находить самые оптимальные с технической, экономической и
             юридической точек зрения решения для выполнения задач заказчика».
           </blockquote>

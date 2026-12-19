@@ -5,5 +5,5 @@ interface LabelProps {
 }
 
 export function Label({ children }: LabelProps) {
-  return <div className="label">{children}</div>;
+  return <div className="section-label">{children}</div>;
 }

@@ -55,20 +55,21 @@ export function Portfolio({ standalone = false }: PortfolioProps) {
   }
 
   return (
-    <section id="projects" ref={section} className="pale">
-      <div className="wrap">
+    <section id="projects" ref={section} className="surface-muted portfolio">
+      <div className="container">
         <Label>Портфолио · Городов на карте — {markers.length}</Label>
-        <div className="heading">
-          <Title className="section-title">
-            География проектов&nbsp;<sup>{projects.length}</sup>
+        <div className="section-header">
+          <Title className="section-heading portfolio__title">
+            География проектов&nbsp;<sup className="portfolio__count">{projects.length}</sup>
           </Title>
           {selected && (
-            <div className="switch">
-              <button aria-pressed={!list} onClick={() => setList(false)}>
+            <div className="view-switch">
+              <button className="view-switch__button" aria-pressed={!list} onClick={() => setList(false)}>
                 <MapIcon />
                 Карта
               </button>
               <button
+                className="view-switch__button"
                 aria-pressed={list}
                 onClick={() => {
                   setList(true);
@@ -85,24 +86,24 @@ export function Portfolio({ standalone = false }: PortfolioProps) {
           <ProjectList search={search} setSearch={setSearch} onOpen={setDetails} />
         ) : (
           <>
-            <div className="atlas change" onClick={() => setPlaying(false)}>
+            <div className="portfolio__atlas fade-in" onClick={() => setPlaying(false)}>
               <ProjectMap selected={selected} onSelect={choose} />
-              <article>
+              <article className="portfolio__card">
                 <ProjectSlides selected={selected} />
-                <button className="text" onClick={() => setDetails(selected)}>
+                <button className="text-link portfolio__details" onClick={() => setDetails(selected)}>
                   О проекте <Plus size={19} />
                 </button>
-                <div className="steps">
+                <div className="portfolio__controls">
                   {playing && visible && !details && (
                     <span
                       key={selected.id}
                       aria-hidden="true"
-                      className="timer"
+                      className="portfolio__timer"
                       style={{ animationDuration: slideDuration + "ms" }}
                     />
                   )}
                   <button
-                    className="circle"
+                    className="icon-button"
                     aria-label="Назад"
                     onClick={() => step(-1)}
                   >
@@ -112,14 +113,14 @@ export function Portfolio({ standalone = false }: PortfolioProps) {
                     {String(index + 1).padStart(2, "0")} / {mapped.length}
                   </span>
                   <button
-                    className="circle"
+                    className="icon-button"
                     aria-label="Вперёд"
                     onClick={() => step(1)}
                   >
                     <ArrowRight />
                   </button>
                   <button
-                    className="circle"
+                    className="icon-button portfolio__play"
                     aria-label={playing ? "Пауза" : "Автопоказ"}
                     onClick={(e) => {
                       e.stopPropagation();
@@ -131,9 +132,10 @@ export function Portfolio({ standalone = false }: PortfolioProps) {
                 </div>
               </article>
             </div>
-            <p className="note">
+            <p className="portfolio__note">
               Нажмите на город ещё раз, чтобы увидеть следующий проект в нём.{" "}
               <button
+                className="portfolio__show-all"
                 onClick={() => {
                   setList(true);
                   setPlaying(false);

@@ -11,16 +11,16 @@ export function ProjectSlides({ selected }: ProjectSlidesProps) {
       {mapped.map((project) => (
         <div
           key={project.id}
-          className={project === selected ? "change" : undefined}
+          className={project === selected ? "project-slides__item fade-in" : "project-slides__item"}
           aria-hidden={project !== selected}
         >
-          <strong>
+          <strong className="project-slides__location">
             <MapPin size={19} />
             {project.location}
           </strong>
-          <h3>{project.title}</h3>
-          <p>{project.scope}</p>
-          <small className="project-customer">
+          <h3 className="project-slides__title">{project.title}</h3>
+          <p className="project-slides__scope">{project.scope}</p>
+          <small className="project-slides__customer">
             Заказчик — {project.customer}
           </small>
           <small>{project.dates}</small>

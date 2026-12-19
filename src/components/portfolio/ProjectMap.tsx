@@ -7,7 +7,7 @@ interface ProjectMapProps {
 
 export function ProjectMap({ selected, onSelect }: ProjectMapProps) {
   return (
-    <div className="map" aria-label="Выберите город">
+    <div className="project-map" aria-label="Выберите город">
       {markers.map(({ id, name, x, y, above, group }) => {
         const active = selected.cityId === id;
         const next = (group.indexOf(selected) + 1) % group.length;
@@ -20,10 +20,12 @@ export function ProjectMap({ selected, onSelect }: ProjectMapProps) {
             }}
             aria-label={name + ", проектов " + group.length}
             aria-pressed={active}
-            className={above ? "pin above" : "pin"}
+            className={
+              above ? "project-map__pin project-map__pin--above" : "project-map__pin"
+            }
             onClick={() => onSelect(group[next])}
           >
-            <span>{name}</span>
+            <span className="project-map__city">{name}</span>
           </button>
         );
       })}

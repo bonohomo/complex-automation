@@ -16,45 +16,46 @@ export function BudgetExample() {
   const budget = mode === "total";
   const max = Math.max(...estimates.map((item) => item[mode]));
   return (
-    <section className="estimate" id="estimate" aria-labelledby="estimate-title">
-      <div className="wrap estimate-layout">
-        <div>
+    <section className="budget" id="estimate" aria-labelledby="estimate-title">
+      <div className="container budget__layout">
+        <div className="budget__intro">
           <Label>Из инженерного блога</Label>
-          <h2 id="estimate-title">Как длина кабеля меняет смету</h2>
-          <p>
+          <h2 className="budget__title" id="estimate-title">Как длина кабеля меняет смету</h2>
+          <p className="budget__description">
             Сравнили два варианта системы контроля загазованности для одной
             нефтебазы. Оборудование стоило одинаково, но дополнительные{" "}
-            <strong>10 090 м</strong> кабеля вместе с монтажом увеличили смету
-            на <strong>3 027 000 ₽</strong>.
+            <strong className="budget__highlight">10 090 м</strong> кабеля вместе с монтажом увеличили смету
+            на <strong className="budget__highlight">3 027 000 ₽</strong>.
           </p>
         </div>
-        <figure ref={ref} data-visible={visible}>
-          <figcaption>Сравнение двух вариантов</figcaption>
+        <figure className="budget__chart" ref={ref} data-visible={visible}>
+          <figcaption className="budget__caption">Сравнение двух вариантов</figcaption>
           <div
-            className="switch"
+            className="view-switch budget__switch"
             role="group"
             aria-label="Показатель для сравнения"
           >
-            <button aria-pressed={budget} onClick={() => setMode("total")}>
+            <button className="view-switch__button" aria-pressed={budget} onClick={() => setMode("total")}>
               Бюджет
             </button>
-            <button aria-pressed={!budget} onClick={() => setMode("length")}>
+            <button className="view-switch__button" aria-pressed={!budget} onClick={() => setMode("length")}>
               Длина кабеля
             </button>
           </div>
           {estimates.map((item) => (
-            <div key={item.name} className="cost">
-              <div>
+            <div key={item.name} className="budget__row">
+              <div className="budget__summary">
                 {item.name}
                 <b>
                   {item[mode].toLocaleString("ru-RU")} {budget ? "₽" : "м"}
                 </b>
               </div>
               <div
-                className="bar"
+                className="budget__bar"
                 style={{ width: (item[mode] / max) * 100 + "%" }}
               >
                 <span
+                  className="budget__equipment"
                   style={{
                     width: budget
                       ? (equipmentCost / item.total) * 100 + "%"
@@ -64,11 +65,11 @@ export function BudgetExample() {
               </div>
             </div>
           ))}
-          <div className="legend" aria-live="polite">
+          <div className="budget__legend" aria-live="polite">
             {budget ? (
               <>
-                <span>Оборудование</span>
-                <span>Кабель и монтаж</span>
+                <span className="budget__key">Оборудование</span>
+                <span className="budget__key">Кабель и монтаж</span>
               </>
             ) : (
               <b>
@@ -80,12 +81,12 @@ export function BudgetExample() {
               </b>
             )}
           </div>
-          <small>
+          <small className="budget__disclaimer">
             Расчёт для одного объекта. Цены взяты из сравнительного анализа.
           </small>
         </figure>
         {articles.some((article) => article.slug === "gas-control") && (
-          <Link to="/blog/gas-control" className="text">
+          <Link to="/blog/gas-control" className="text-link budget__link">
             Разобрать расчёт <ArrowRight size={18} />
           </Link>
         )}

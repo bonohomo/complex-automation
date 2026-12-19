@@ -24,35 +24,36 @@ export function ProjectStats() {
       role="group"
       aria-label="Опыт компании"
     >
-      <figure>
-        <figcaption>
-          <strong>{total}</strong>Проекты по году начала
+      <figure className="stats__item">
+        <figcaption className="stats__caption">
+          <strong className="stats__value">{total}</strong>Проекты по году начала
         </figcaption>
-        <div className="years">
+        <div className="stats__years">
           {years.map(({ year, count }) => (
-            <div key={year}>
+            <div className="stats__year" key={year}>
               <div
-                className="column"
+                className="stats__column"
                 style={{ height: (count / peak) * 100 + "%" }}
               >
-                <b>{count}</b>
+                <b className="stats__count">{count}</b>
               </div>
-              <small>{year}</small>
+              <small className="stats__year-label">{year}</small>
             </div>
           ))}
         </div>
       </figure>
-      <figure>
-        <figcaption>
-          <strong>{percent}%</strong>Модернизация объектов
+      <figure className="stats__item">
+        <figcaption className="stats__caption">
+          <strong className="stats__value">{percent}%</strong>Модернизация объектов
           <br />
           <small>
             {modernized} из {total} проектов
           </small>
         </figcaption>
-        <svg viewBox="0 0 80 80" aria-hidden="true" className="ring">
+        <svg viewBox="0 0 80 80" aria-hidden="true" className="stats__ring">
           <circle cx="40" cy="40" r="34" />
           <circle
+            className="stats__arc"
             cx="40"
             cy="40"
             r="34"
@@ -61,16 +62,19 @@ export function ProjectStats() {
           />
         </svg>
       </figure>
-      <figure>
-        <figcaption>
-          <strong>
+      <figure className="stats__item">
+        <figcaption className="stats__caption">
+          <strong className="stats__value">
             {inHouse} <small>из {total}</small>
           </strong>
           Выполнены полностью своими силами
         </figcaption>
-        <div className="dots" aria-hidden="true">
+        <div className="stats__dots" aria-hidden="true">
           {Array.from({ length: total }, (_, index) => (
-            <i className={index < inHouse ? "filled" : ""} key={index} />
+            <i
+              key={index}
+              className={index < inHouse ? "stats__dot stats__dot--filled" : "stats__dot"}
+            />
           ))}
         </div>
       </figure>

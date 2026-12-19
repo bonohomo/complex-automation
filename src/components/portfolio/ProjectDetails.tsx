@@ -11,11 +11,11 @@ interface ProjectDetailsProps {
 export function ProjectDetails({ details, standalone, close }: ProjectDetailsProps) {
   return (
     <Modal title={details.title} close={close}>
-      <p>
+      <p className="project-details__description">
         {details.description ||
           "Наименование объекта не указано в референс-листе."}
       </p>
-      <dl>
+      <dl className="project-details">
         {Object.entries({
           Проект: "№ " + details.id,
           Заказчик: details.customer,
@@ -24,9 +24,9 @@ export function ProjectDetails({ details, standalone, close }: ProjectDetailsPro
           Объект: details.kind,
           "Состав работ": details.scope,
           "Своими силами": (
-            <span className="share">
+            <span className="project-details__share">
               {details.share}
-              <meter
+              <meter className="project-details__meter"
                 aria-label="Доля собственных работ"
                 min={0}
                 max={100}
@@ -38,9 +38,9 @@ export function ProjectDetails({ details, standalone, close }: ProjectDetailsPro
         }).map(
           ([label, value]) =>
             value && (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
+              <div className="project-details__row" key={label}>
+                <dt className="project-details__label">{label}</dt>
+                <dd className="project-details__value">{value}</dd>
               </div>
             ),
         )}

@@ -25,35 +25,36 @@ export function Contact({ standalone = false }: ContactProps) {
     );
   }
   return (
-    <section id="contact">
-      <div className="wrap split">
-        <div>
+    <section id="contact" className="contact">
+      <div className="container layout-split">
+        <div className="contact__intro">
           <Label>Консультация</Label>
-          <Title className="section-title">
+          <Title className="section-heading">
             {standalone ? "Контакты" : "Обсудим ваш проект?"}
           </Title>
           {standalone && (
-            <p>
+            <p className="contact__text">
               607657, Нижегородская обл., г. Кстово, пр-т Капитана Рачкова, д.
               21, пом. 2, оф. 4
             </p>
           )}
-          <p>
+          <p className="contact__text">
             Расскажите, что нужно спроектировать или изменить на предприятии.
             Инженер подскажет, какие исходные данные понадобятся для оценки
             работ.
           </p>
-          <a href={tel}>{phone}</a>
-          <a href={"mailto:" + email}>{email}</a>
+          <a className="contact__link" href={tel}>{phone}</a>
+          <a className="contact__link" href={"mailto:" + email}>{email}</a>
         </div>
         <form
+          className="contact__form"
           onSubmit={prepare}
           onChange={() => {
             setDraft("");
             setCopied(false);
           }}
         >
-          <label>
+          <label className="contact__field">
             Ваше имя
             <input
               name="name"
@@ -63,7 +64,7 @@ export function Contact({ standalone = false }: ContactProps) {
               maxLength={70}
             />
           </label>
-          <label>
+          <label className="contact__field">
             Телефон или электронная почта
             <input
               name="contact"
@@ -73,11 +74,11 @@ export function Contact({ standalone = false }: ContactProps) {
               maxLength={120}
             />
           </label>
-          <label>
+          <label className="contact__field">
             Предприятие <small>необязательно</small>
             <input name="company" autoComplete="organization" maxLength={120} />
           </label>
-          <label>
+          <label className="contact__field">
             Задача <small>необязательно</small>
             <textarea name="task" rows={3} maxLength={500} />
           </label>
@@ -91,8 +92,8 @@ export function Contact({ standalone = false }: ContactProps) {
               </small>
             </>
           ) : (
-            <div className="draft">
-              <p>{draft}</p>
+            <div className="contact__draft">
+              <p className="contact__text">{draft}</p>
               <a
                 className="button"
                 href={
@@ -107,7 +108,7 @@ export function Contact({ standalone = false }: ContactProps) {
                 Открыть почту <ArrowUpRight />
               </a>
               <button
-                className="text"
+                className="text-link contact__copy"
                 type="button"
                 onClick={async () => {
                   try {

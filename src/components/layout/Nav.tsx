@@ -9,14 +9,22 @@ const links = [
 ];
 
 interface NavProps {
+  className?: string;
   close?: () => void;
 }
 
-export function Nav({ close }: NavProps) {
+export function Nav({ className, close }: NavProps) {
   return (
-    <nav>
+    <nav className={className ? `nav ${className}` : "nav"}>
       {links.map(([id, name]) => (
-        <NavLink key={id} onClick={close} to={"/" + id}>
+        <NavLink
+          key={id}
+          className={({ isActive }) =>
+            isActive ? "nav__link nav__link--active" : "nav__link"
+          }
+          onClick={close}
+          to={"/" + id}
+        >
           {name}
         </NavLink>
       ))}

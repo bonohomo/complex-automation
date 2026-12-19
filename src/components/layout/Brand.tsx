@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
 
-export function Brand() {
+interface BrandProps {
+  className?: string;
+}
+
+export function Brand({ className }: BrandProps) {
   return (
-    <Link to="/" className="brand">
-      <img src="/mark.svg" alt="" />
+    <Link to="/" className={className ? `brand ${className}` : "brand"}>
+      <img className="brand__image" src="/mark.svg" alt="" />
       Комплексная
       <br />
       автоматизация

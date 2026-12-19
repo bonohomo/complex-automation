@@ -1,0 +1,325 @@
+/* Портфолио */
+.portfolio__atlas {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  background: #e7edfc;
+  border-radius: 18px;
+  align-items: center;
+  overflow: hidden;
+}
+.portfolio__controls {
+  justify-content: flex-start;
+  gap: 14px;
+  position: relative;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 22px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.portfolio__timer {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: left;
+  background: var(--accent);
+  transform: scaleX(0);
+}
+.portfolio__play {
+  margin-left: auto;
+}
+.portfolio__note,
+.portfolio__show-all {
+  margin-top: 12px;
+  font-size: 13px;
+  text-align: left;
+}
+.project-list__customer,
+.project-slides__customer {
+  display: block;
+  margin-top: 4px;
+}
+.project-list__customer,
+.project-slides__customer,
+.project-details__value {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1150px) {
+  .portfolio__atlas {
+    grid-template-columns: 1.9fr 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .portfolio__atlas {
+    display: block;
+  }
+}
+
+@media (max-width: 740px) {
+  .portfolio__show-all {
+    display: inline;
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio__controls {
+    gap: 10px;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 450px) {
+  .portfolio__title {
+    font-size: 7.1vw;
+  }
+  .portfolio__count {
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio__timer {
+    animation-name: progress;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+  @keyframes progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Карта */
+.project-map {
+  aspect-ratio: 936/506;
+  position: relative;
+  background: url("/regions.svg") center/100% 100% no-repeat;
+}
+.project-map__pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: 34px;
+  width: 34px;
+  display: grid;
+  place-items: center;
+}
+.project-map__pin:before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 1px 5px #33367855;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--accent);
+}
+.project-map__city {
+  position: absolute;
+  font-weight: 600;
+  font-size: clamp(10px, 0.85vw, 14px);
+  white-space: nowrap;
+  top: 79%;
+  text-shadow: 0 0 4px white;
+}
+.project-map__pin--above .project-map__city {
+  top: auto;
+  bottom: 79%;
+}
+.project-map__pin:is(:hover, [aria-pressed="true"]) {
+  z-index: 2;
+}
+.project-map__pin:is(:hover, [aria-pressed="true"]):before {
+  box-shadow: 0 0 0 8px #5251d32a;
+  transform: scale(1.3);
+}
+.project-map__pin:is(:hover, [aria-pressed="true"]) .project-map__city {
+  background: var(--accent);
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: white;
+  text-shadow: none;
+}
+
+@media (max-width: 960px) {
+  .project-map {
+    max-width: 814px;
+    margin: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .project-map {
+    aspect-ratio: 1.45;
+  }
+  .project-map__pin {
+    width: 24px;
+    height: 24px;
+  }
+  .project-map__city {
+    display: none;
+  }
+  .project-map__pin[aria-pressed="true"]:before {
+    box-shadow: 0 0 0 5px #4543d649;
+    background: #24209b;
+  }
+  .project-map__pin:before {
+    width: 9px;
+    height: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-map__pin:before {
+    transition:
+      transform 0.32s var(--ease),
+      box-shadow 0.42s,
+      background-color 0.25s;
+  }
+  .project-map__city {
+    transition:
+      background-color 0.28s,
+      color 0.28s;
+  }
+}
+
+/* Слайды */
+.portfolio__card {
+  margin: 18px;
+  background: white;
+  border-radius: 13px;
+  min-height: 378px;
+  padding: clamp(18px, 2vw, 36px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* Одна ячейка сохраняет высоту самой высокой карточки при смене проекта. */
+.project-slides {
+  display: grid;
+  flex-grow: 1;
+  overflow-wrap: anywhere;
+}
+.project-slides__item {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.project-slides__item[aria-hidden="true"] {
+  visibility: hidden;
+}
+.portfolio__details {
+  align-self: flex-start;
+}
+.project-slides__title {
+  margin: 18px 0 12px;
+}
+.project-slides__scope {
+  font-size: 14px;
+}
+.project-slides small,
+.portfolio__details {
+  display: block;
+  margin-top: 16px;
+}
+
+@media (max-width: 1150px) {
+  .portfolio__card {
+    margin: 10px;
+  }
+}
+
+@media (max-width: 960px) {
+  .portfolio__card {
+    margin: 0 14px 14px;
+    min-height: 0;
+  }
+  .project-slides__title {
+    margin: 8px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio__card {
+    margin: 0 8px 8px;
+  }
+}
+
+/* Список проектов */
+.project-list__button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 50px 1fr 20% auto;
+  text-align: left;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  gap: 16px;
+  padding: 20px 0;
+}
+.project-list__count {
+  margin: 16px 0;
+}
+.project-list__search {
+  max-width: 600px;
+}
+
+@media (max-width: 740px) {
+  .project-list__button {
+    grid-template-columns: 40px 1fr auto;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .project-list__field {
+    grid-column: 2;
+  }
+  .project-list__arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* Детали проекта */
+.project-details__row {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  font-size: 14px;
+}
+.project-details__value {
+  margin: 0;
+  font-weight: 550;
+}
+
+@media (max-width: 740px) {
+  .project-details__row {
+    display: block;
+  }
+  .project-details__label {
+    color: var(--muted);
+  }
+}
+
+.project-details__share {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.project-details__meter {
+  width: min(110px, 60%);
+  height: 12px;
+  border: none;
+  background: none;
+}
+.project-details__meter::-webkit-meter-bar {
+  background: var(--line);
+  border: none;
+}
+.project-details__meter::-webkit-meter-optimum-value {
+  background: var(--accent);
+}
+.project-details__meter::-moz-meter-bar {
+  background: var(--accent);
+}

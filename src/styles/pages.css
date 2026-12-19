@@ -1,0 +1,94 @@
+/* О компании */
+.company-hero {
+  background:
+    linear-gradient(90deg, #f3f5fc 15%, #f3f5fcf5 40%, #f3f5fc00 73%),
+    url(/plant.webp) center/cover;
+}
+.company-hero p {
+  max-width: min(46vw, 620px);
+  font-size: 18px;
+}
+.company-quote__text {
+  font-size: clamp(20px, 2.2vw, 36px);
+  max-width: 1050px;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 740px) {
+  .company-hero {
+    background: var(--pale);
+  }
+  .company-hero p {
+    max-width: none;
+    font-size: 16px;
+  }
+}
+
+/* Блог и статьи */
+.blog-card {
+  margin-top: 48px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 42px;
+}
+.blog-card__image {
+  width: 100%;
+  border-radius: 14px;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  object-position: right;
+}
+.blog-card__title,
+.article__heading {
+  font-size: clamp(26px, 2.45vw, 39px);
+}
+.article {
+  max-width: 820px;
+}
+.article__title {
+  font-size: clamp(30px, 4vw, 56px);
+}
+.article p {
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.75;
+}
+.article__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(12px, 1.5vw, 16px);
+}
+.article__cell {
+  padding: 15px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.article__cell:first-child {
+  text-align: left;
+  white-space: normal;
+}
+.article__cta {
+  padding: clamp(18px, 4vw, 40px);
+  margin-top: 40px;
+  border-radius: 14px;
+}
+.article__cta-title {
+  margin-bottom: 22px;
+}
+
+@media (max-width: 740px) {
+  .blog-card {
+    margin-top: 20px;
+    padding-top: 24px;
+  }
+  .blog-card__image {
+    aspect-ratio: 2.3;
+  }
+  .article__title {
+    font-size: 8.3vw;
+  }
+  .article__cell {
+    padding-inline: 2px;
+  }
+}

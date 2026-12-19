@@ -7,11 +7,11 @@ export function ArticlePage() {
   const article = articles.find((item) => item.slug === slug);
 
   return (
-    <section className="wrap prose reading">
-      <Link className="text" to="/blog">
+    <section className="container prose article">
+      <Link className="text-link" to="/blog">
         ← Все статьи
       </Link>
-      <h1>{article?.title ?? "Статья не найдена"}</h1>
+      <h1 className="article__title">{article?.title ?? "Статья не найдена"}</h1>
       {article?.date && <small>{article.date}</small>}
       {article?.content.map((block, index) => (
         <ArticleSection key={index} block={block} />

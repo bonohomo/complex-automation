@@ -22,21 +22,21 @@ const features = [
 
 export function Benefits() {
   return (
-    <section id="about">
-      <div className="wrap">
+    <section className="benefits" id="about">
+      <div className="container">
         <Label>О компании</Label>
-        <div className="heading">
+        <div className="section-header">
           <h2>Почему выбирают нас</h2>
-          <Link className="text" to="/about">
+          <Link className="text-link" to="/about">
             Подробнее о компании <ArrowUpRight size={19} />
           </Link>
         </div>
-        <div className="features">
+        <div className="benefits__grid">
           {features.map(({ icon: Icon, title, text }) => (
-            <article key={title}>
-              <Icon size={42} strokeWidth={1.4} />
-              <h3>{title}</h3>
-              <p>{text}</p>
+            <article className="benefits__item" key={title}>
+              <Icon className="benefits__icon" size={42} strokeWidth={1.4} />
+              <h3 className="benefits__title">{title}</h3>
+              <p className="benefits__description">{text}</p>
             </article>
           ))}
         </div>

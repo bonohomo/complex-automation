@@ -27695,9 +27695,9 @@ var X = createLucideIcon("X", [
 
 // src/components/layout/Brand.tsx
 var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
-function Brand() {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, { to: "/", className: "brand", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: "/mark.svg", alt: "" }),
+function Brand({ className }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, { to: "/", className: className ? `brand ${className}` : "brand", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { className: "brand__image", src: "/mark.svg", alt: "" }),
     "Комплексная",
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
     "автоматизация"
@@ -27713,8 +27713,17 @@ var links = [
   ["blog", "Блог"],
   ["contacts", "Контакты"]
 ];
-function Nav({ close }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("nav", { children: links.map(([id, name]) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(NavLink, { onClick: close, to: "/" + id, children: name }, id)) });
+function Nav({ className, close }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("nav", { className: className ? `nav ${className}` : "nav", children: links.map(([id, name]) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+    NavLink,
+    {
+      className: ({ isActive }) => isActive ? "nav__link nav__link--active" : "nav__link",
+      onClick: close,
+      to: "/" + id,
+      children: name
+    },
+    id
+  )) });
 }
 
 // src/data/contacts.ts
@@ -27726,19 +27735,19 @@ var tel = "tel:+79308199701";
 var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
 function Header() {
   const [open, setOpen] = (0, import_react3.useState)(false);
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("header", { className: open ? "open" : "", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "wrap", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Brand, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Nav, { close: () => setOpen(false) }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { className: "phone", href: tel, "aria-label": "Позвонить " + phone, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Phone, { size: 18 }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: phone })
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("header", { className: open ? "header header--open" : "header", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "container header__inner", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Brand, { className: "header__logo" }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Nav, { className: "header__nav", close: () => setOpen(false) }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { className: "header__phone", href: tel, "aria-label": "Позвонить " + phone, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Phone, { className: "header__phone-icon", size: 18 }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "header__phone-number", children: phone })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
       "button",
       {
         "aria-label": "Меню",
         "aria-expanded": open,
-        className: "menu",
+        className: "header__toggle",
         onClick: () => setOpen(!open),
         children: open ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(X, {}) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Menu, {})
       }
@@ -27749,12 +27758,12 @@ function Header() {
 // src/components/layout/Footer.tsx
 var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
 function Footer() {
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("footer", { id: "contacts", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "wrap", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Brand, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Nav, {})
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("footer", { className: "footer", id: "contacts", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "container footer__inner", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "footer__row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Brand, { className: "footer__logo" }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Nav, { className: "footer__nav" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "footer__row", children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: tel, children: phone }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: "mailto:" + email, children: email }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
@@ -27763,9 +27772,9 @@ function Footer() {
         "пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4"
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: "© 2026 ООО «Комплексная автоматизация»" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { children: "ИНН 5250077069 · ОГРН 1225200034399" })
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "footer__row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { className: "footer__legal", children: "© 2026 ООО «Комплексная автоматизация»" }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { className: "footer__legal", children: "ИНН 5250077069 · ОГРН 1225200034399" })
     ] })
   ] }) });
 }
@@ -27787,25 +27796,25 @@ var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
 function ArticleSection({ block }) {
   switch (block.type) {
     case "heading":
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { children: block.text });
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "article__heading", children: block.text });
     case "paragraph":
       return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: block.text });
     case "cta":
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("aside", { className: "pale", children: [
-        block.title && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { children: block.title }),
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("aside", { className: "surface-muted article__cta", children: [
+        block.title && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { className: "article__cta-title", children: block.title }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Button, { href: "/contacts", children: block.text })
       ] });
     case "pdf":
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { className: "text", href: block.href, target: "_blank", rel: "noreferrer", children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { className: "text-link", href: block.href, target: "_blank", rel: "noreferrer", children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(FileText, { size: 19 }),
         block.text,
         " ",
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowUpRight, { size: 16 })
       ] });
     case "table":
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("table", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tr", { children: block.headers.map((name, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { scope: "col", children: name }, i)) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tbody", { children: block.rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tr", { children: row.map((cell, j) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { children: cell }, j)) }, i)) })
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("table", { className: "article__table", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tr", { children: block.headers.map((name, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { className: "article__cell", scope: "col", children: name }, i)) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tbody", { children: block.rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tr", { children: row.map((cell, j) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { className: "article__cell", children: cell }, j)) }, i)) })
       ] }) });
   }
 }
@@ -27917,9 +27926,9 @@ var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
 function ArticlePage() {
   const { slug } = useParams();
   const article = articles.find((item) => item.slug === slug);
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "wrap prose reading", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Link, { className: "text", to: "/blog", children: "← Все статьи" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { children: article?.title ?? "Статья не найдена" }),
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "container prose article", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Link, { className: "text-link", to: "/blog", children: "← Все статьи" }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { className: "article__title", children: article?.title ?? "Статья не найдена" }),
     article?.date && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: article.date }),
     article?.content.map((block, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArticleSection, { block }, index))
   ] });
@@ -27928,32 +27937,32 @@ function ArticlePage() {
 // src/components/ui/Label.tsx
 var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
 function Label({ children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "label", children });
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "section-label", children });
 }
 
 // src/pages/BlogPage.tsx
 var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
 function BlogPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "wrap prose", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "container prose blog", children: [
     /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Label, { children: "Публикации" }),
     /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h1", { children: "Блог" }),
     articles.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: "Публикаций пока нет." }),
     articles.map((article) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
       Link,
       {
-        className: article.image ? "story split" : "story",
+        className: article.image ? "blog-card blog-card--illustrated layout-split" : "blog-card",
         style: article.image ? void 0 : { display: "block" },
         to: "/blog/" + article.slug,
         children: [
-          article.image && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("img", { src: article.image, alt: "", loading: "lazy" }),
+          article.image && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("img", { className: "blog-card__image", src: article.image, alt: "", loading: "lazy" }),
           /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(Label, { children: [
               article.category,
               article.date && " · " + article.date
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { children: article.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { className: "blog-card__title", children: article.title }),
             /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: article.description }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "text", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "text-link", children: [
               "Читать статью ",
               /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ArrowRight, { size: 18 })
             ] })
@@ -27969,15 +27978,15 @@ function BlogPage() {
 var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
 function CompanyPage() {
   return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "intro", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "company-hero", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "container company-hero__inner", children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "О компании" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h1", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h1", { className: "company-hero__title", children: [
         "Комплексная",
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("br", {}),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("em", { children: "автоматизация" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Мы — проектная компания из Кстова Нижегородской области. Разрабатываем системы управления для новых и действующих производств, включая опасные промышленные объекты." }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "action-group company-hero__actions", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Button, { href: "/contacts", children: "Обсудить задачу" }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Link, { to: "/projects", children: [
           "Наши проекты ",
@@ -27985,7 +27994,7 @@ function CompanyPage() {
         ] })
       ] })
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "wrap split prose", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "container layout-split prose company", children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "Подход" }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { children: "Как мы работаем" })
@@ -27997,15 +28006,15 @@ function CompanyPage() {
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Для каждого варианта оцениваем состав оборудования, объём монтажа и затраты на эксплуатацию. Объясняем, как выбранная схема повлияет на проект и его стоимость." }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: "Готовим документацию" }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Разрабатываем проектную и рабочую документацию, пишем прикладные программы для АСУ ТП. При необходимости ведём авторский надзор." }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Link, { className: "text", to: "/documents", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Link, { className: "text-link", to: "/documents", children: [
           "Документы и квалификация ",
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowUpRight, { size: 18 })
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "pale", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "wrap", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "surface-muted company-quote", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "container", children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "Девиз компании" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("blockquote", { children: "«Находить самые оптимальные с технической, экономической и юридической точек зрения решения для выполнения задач заказчика»." })
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("blockquote", { className: "company-quote__text", children: "«Находить самые оптимальные с технической, экономической и юридической точек зрения решения для выполнения задач заказчика»." })
     ] }) })
   ] });
 }
@@ -28030,25 +28039,26 @@ function Contact({ standalone = false }) {
       ].join("\n")
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { id: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "wrap split", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { id: "contact", className: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "container layout-split", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "contact__intro", children: [
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Label, { children: "Консультация" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Title, { className: "section-title", children: standalone ? "Контакты" : "Обсудим ваш проект?" }),
-      standalone && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "607657, Нижегородская обл., г. Кстово, пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Расскажите, что нужно спроектировать или изменить на предприятии. Инженер подскажет, какие исходные данные понадобятся для оценки работ." }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: tel, children: phone }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: "mailto:" + email, children: email })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Title, { className: "section-heading", children: standalone ? "Контакты" : "Обсудим ваш проект?" }),
+      standalone && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "contact__text", children: "607657, Нижегородская обл., г. Кстово, пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "contact__text", children: "Расскажите, что нужно спроектировать или изменить на предприятии. Инженер подскажет, какие исходные данные понадобятся для оценки работ." }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { className: "contact__link", href: tel, children: phone }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { className: "contact__link", href: "mailto:" + email, children: email })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
       "form",
       {
+        className: "contact__form",
         onSubmit: prepare,
         onChange: () => {
           setDraft("");
           setCopied(false);
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "contact__field", children: [
             "Ваше имя",
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
               "input",
@@ -28061,7 +28071,7 @@ function Contact({ standalone = false }) {
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "contact__field", children: [
             "Телефон или электронная почта",
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
               "input",
@@ -28074,12 +28084,12 @@ function Contact({ standalone = false }) {
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "contact__field", children: [
             "Предприятие ",
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("small", { children: "необязательно" }),
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("input", { name: "company", autoComplete: "organization", maxLength: 120 })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "contact__field", children: [
             "Задача ",
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("small", { children: "необязательно" }),
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("textarea", { name: "task", rows: 3, maxLength: 500 })
@@ -28090,8 +28100,8 @@ function Contact({ standalone = false }) {
               /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ArrowUpRight, {})
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("small", { children: "Заявка откроется для проверки. Вы отправите её через свою почту." })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "draft", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: draft }),
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "contact__draft", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "contact__text", children: draft }),
             /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
               "a",
               {
@@ -28106,7 +28116,7 @@ function Contact({ standalone = false }) {
             /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
               "button",
               {
-                className: "text",
+                className: "text-link contact__copy",
                 type: "button",
                 onClick: async () => {
                   try {
@@ -28146,39 +28156,40 @@ var docs = [
   ["sro.pdf", "Выписка из реестра членов СРО"],
   [
     "register.pdf",
-    "Уведомление НОПРИЗ о включении в реестр специалистов · копия без адреса"
+    "Уведомление НОПРИЗ о включении в реестр специалистов"
   ],
   [
     "qualification.pdf",
     "Свидетельство о квалификации главного инженера проекта"
   ],
   ["management.webp", "Сертификат по управлению проектами PMI PMBOK"],
-  ["training.pdf", "Свидетельство об обучении по автоматике нефтепроводов"]
+  ["training.pdf", "Свидетельство об обучении по автоматике нефтепроводов"],
+  ["reference-list.pdf", "Референс лист"]
 ];
 function Documents({ standalone = false }) {
   const Title = standalone ? "h1" : "h2";
-  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("section", { id: "docs", className: "pale", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "wrap split", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("section", { id: "docs", className: "surface-muted documents", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "container layout-split", children: [
     /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { children: [
       /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Label, { children: "СРО и достижения" }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Title, { className: "section-title", children: "Документы и квалификация" }),
-      !standalone && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Link, { className: "text doc-link", to: "/documents", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Title, { className: "section-heading", children: "Документы и квалификация" }),
+      !standalone && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Link, { className: "text-link documents__info", to: "/documents", children: [
         "О документах ",
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(ArrowUpRight, { size: 18 })
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(ArrowUpRight, { className: "documents__link-icon", size: 18 })
       ] }),
-      standalone && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "doc-link", children: "Выписка из реестра относится к организации. Уведомление, свидетельства и сертификат подтверждают квалификацию и обучение специалиста. Каждый файл открывается в новой вкладке." })
+      standalone && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "documents__info", children: "Выписка из реестра относится к организации. Уведомление, свидетельства и сертификат подтверждают квалификацию и обучение специалиста. Каждый файл открывается в новой вкладке." })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { children: docs.map(([src, name]) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
       "a",
       {
-        className: "doc",
+        className: "documents__item",
         href: "/docs/" + src,
         target: "_blank",
         rel: "noreferrer",
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(FileText, {}),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(FileText, { className: "documents__icon" }),
           /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: name }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("small", { children: src.split(".")[1].toUpperCase() }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(ArrowUpRight, {})
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("small", { className: "documents__format", children: src.split(".")[1].toUpperCase() }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(ArrowUpRight, { className: "documents__arrow" })
         ]
       },
       src
@@ -28195,17 +28206,17 @@ function DocumentsPage() {
 // src/components/sections/Hero.tsx
 var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
 function Hero() {
-  return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("section", { className: "hero", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "wrap", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("section", { className: "hero", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "container hero__inner", children: [
     /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Label, { children: "Инженерное проектирование" }),
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("h1", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("h1", { className: "hero__title", children: [
       "Автоматизация",
       /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("br", {}),
       "промышленных",
       /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("br", {}),
       /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("em", { children: "предприятий" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { children: "Проектируем системы управления и безопасности для нефтебаз, НПЗ и других опасных производственных объектов." }),
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "actions", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "hero__description", children: "Проектируем системы управления и безопасности для нефтебаз, НПЗ и других опасных производственных объектов." }),
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "action-group hero__actions", children: [
       /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Button, { children: "Получить консультацию" }),
       /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("a", { href: "#projects", children: [
         /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(MapPinned, { size: 21 }),
@@ -28396,7 +28407,7 @@ var projects_default = [
     id: 15,
     title: "Реконструкция нефтебазы",
     customer: "ООО «ЛУКОЙЛ-Технологии»",
-    cityId: null,
+    cityId: 12,
     description: "Разработка верхнего уровня АСУ ТП в рамках реконструкции нефтебазы.",
     kind: "Модернизация существующего объекта",
     scope: "Рабочая документация по разделу АК",
@@ -28622,6 +28633,12 @@ var cities_default = [
     name: "Волгоград",
     x: 318.6,
     y: 374.7
+  },
+  {
+    id: 12,
+    name: "Казань",
+    x: 378.7,
+    y: 211.9
   }
 ];
 
@@ -28664,26 +28681,26 @@ function ProjectStats() {
       role: "group",
       "aria-label": "Опыт компании",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { children: total }),
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { className: "stats__item", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { className: "stats__caption", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { className: "stats__value", children: total }),
             "Проекты по году начала"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "years", children: years.map(({ year, count }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "stats__years", children: years.map(({ year, count }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "stats__year", children: [
             /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
               "div",
               {
-                className: "column",
+                className: "stats__column",
                 style: { height: count / peak * 100 + "%" },
-                children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("b", { children: count })
+                children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("b", { className: "stats__count", children: count })
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("small", { children: year })
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("small", { className: "stats__year-label", children: year })
           ] }, year)) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("strong", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { className: "stats__item", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { className: "stats__caption", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("strong", { className: "stats__value", children: [
               percent,
               "%"
             ] }),
@@ -28696,11 +28713,12 @@ function ProjectStats() {
               " проектов"
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", { viewBox: "0 0 80 80", "aria-hidden": "true", className: "ring", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", { viewBox: "0 0 80 80", "aria-hidden": "true", className: "stats__ring", children: [
             /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", { cx: "40", cy: "40", r: "34" }),
             /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
               "circle",
               {
+                className: "stats__arc",
                 cx: "40",
                 cy: "40",
                 r: "34",
@@ -28710,9 +28728,9 @@ function ProjectStats() {
             )
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("strong", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { className: "stats__item", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { className: "stats__caption", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("strong", { className: "stats__value", children: [
               inHouse,
               " ",
               /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("small", { children: [
@@ -28722,7 +28740,13 @@ function ProjectStats() {
             ] }),
             "Выполнены полностью своими силами"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "dots", "aria-hidden": "true", children: Array.from({ length: total }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("i", { className: index < inHouse ? "filled" : "" }, index)) })
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "stats__dots", "aria-hidden": "true", children: Array.from({ length: total }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+            "i",
+            {
+              className: index < inHouse ? "stats__dot stats__dot--filled" : "stats__dot"
+            },
+            index
+          )) })
         ] })
       ]
     }
@@ -28749,19 +28773,19 @@ var features = [
   }
 ];
 function Benefits() {
-  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("section", { id: "about", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "wrap", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("section", { className: "benefits", id: "about", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "container", children: [
     /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Label, { children: "О компании" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "heading", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "section-header", children: [
       /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("h2", { children: "Почему выбирают нас" }),
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(Link, { className: "text", to: "/about", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(Link, { className: "text-link", to: "/about", children: [
         "Подробнее о компании ",
         /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(ArrowUpRight, { size: 19 })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "features", children: features.map(({ icon: Icon2, title, text }) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("article", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon2, { size: 42, strokeWidth: 1.4 }),
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("h3", { children: title }),
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { children: text })
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "benefits__grid", children: features.map(({ icon: Icon2, title, text }) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("article", { className: "benefits__item", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon2, { className: "benefits__icon", size: 42, strokeWidth: 1.4 }),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("h3", { className: "benefits__title", children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "benefits__description", children: text })
     ] }, title)) })
   ] }) });
 }
@@ -28794,18 +28818,18 @@ var directions = [
 function Directions() {
   const { ref, visible } = useInView();
   const [active, setActive] = (0, import_react6.useState)(0);
-  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("section", { ref, "data-visible": visible, className: "directions", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "wrap split", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("section", { ref, "data-visible": visible, className: "directions", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "container layout-split", children: [
     /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { children: [
       /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Label, { children: "Направления" }),
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("h2", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("h2", { className: "directions__title", children: [
         "Что мы ",
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("br", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("br", { className: "directions__break" }),
         "проектируем"
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
         "svg",
         {
-          className: "blueprint",
+          className: "directions__blueprint",
           viewBox: "0 0 460 150",
           fill: "none",
           stroke: "currentColor",
@@ -28861,20 +28885,21 @@ function Directions() {
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { children: directions.map(({ title, description, project }, i) => {
       const open = active === i;
-      return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "direction", children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "directions__item", children: [
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("h3", { children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
           "button",
           {
+            className: "directions__toggle",
             "aria-expanded": open,
             "aria-controls": "direction-" + i,
             onClick: () => setActive(open ? null : i),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("small", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("small", { className: "directions__number", children: [
                 "0",
                 i + 1
               ] }),
               title,
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Plus, {})
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Plus, { className: "directions__icon" })
             ]
           }
         ) }),
@@ -28883,12 +28908,13 @@ function Directions() {
           {
             "aria-hidden": !open,
             id: "direction-" + i,
-            className: "panel",
-            children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "panel-body", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { children: description }),
+            className: "directions__panel",
+            children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "directions__clip", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "directions__body", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: "directions__description", children: description }),
               /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
                 Link,
                 {
+                  className: "directions__link",
                   tabIndex: open ? 0 : -1,
                   to: "/projects?project=" + project,
                   children: [
@@ -28911,7 +28937,7 @@ var import_react8 = __toESM(require_react(), 1);
 // src/components/portfolio/ProjectMap.tsx
 var import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
 function ProjectMap({ selected, onSelect }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "map", "aria-label": "Выберите город", children: markers.map(({ id, name, x, y, above, group }) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "project-map", "aria-label": "Выберите город", children: markers.map(({ id, name, x, y, above, group }) => {
     const active = selected.cityId === id;
     const next = (group.indexOf(selected) + 1) % group.length;
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
@@ -28923,9 +28949,9 @@ function ProjectMap({ selected, onSelect }) {
         },
         "aria-label": name + ", проектов " + group.length,
         "aria-pressed": active,
-        className: above ? "pin above" : "pin",
+        className: above ? "project-map__pin project-map__pin--above" : "project-map__pin",
         onClick: () => onSelect(group[next]),
-        children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: name })
+        children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "project-map__city", children: name })
       },
       id
     );
@@ -28949,10 +28975,11 @@ function ProjectList({ search, setSearch, onOpen }) {
       project.share
     ].join(" ").toLowerCase().includes(query)
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "catalog change", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "project-list fade-in", children: [
     /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
       "input",
       {
+        className: "project-list__search",
         placeholder: "Проект, город или заказчик",
         "aria-label": "Поиск по проектам",
         type: "search",
@@ -28960,26 +28987,26 @@ function ProjectList({ search, setSearch, onOpen }) {
         onChange: (e) => setSearch(e.target.value)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("p", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("p", { className: "project-list__count", children: [
       "Найдено проектов — ",
       results.length
     ] }),
-    results.map((p) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { onClick: () => onOpen(p), children: [
+    results.map((p) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { className: "project-list__button", onClick: () => onOpen(p), children: [
       /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("small", { children: [
         "№ ",
         p.id
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { className: "project-list__field", children: [
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("b", { children: p.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("small", { className: "project-customer", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("small", { className: "project-list__customer", children: [
           "Заказчик — ",
           p.customer
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: p.location || "Без привязки" }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ArrowRight, {})
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "project-list__field", children: p.location || "Без привязки" }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ArrowRight, { className: "project-list__arrow" })
     ] }, p.id)),
-    !results.length && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { onClick: () => setSearch(""), children: "Сбросить поиск" })
+    !results.length && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { className: "project-list__button", onClick: () => setSearch(""), children: "Сбросить поиск" })
   ] });
 }
 
@@ -28989,16 +29016,16 @@ function ProjectSlides({ selected }) {
   return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "project-slides", children: mapped.map((project) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(
     "div",
     {
-      className: project === selected ? "change" : void 0,
+      className: project === selected ? "project-slides__item fade-in" : "project-slides__item",
       "aria-hidden": project !== selected,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("strong", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("strong", { className: "project-slides__location", children: [
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(MapPin, { size: 19 }),
           project.location
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: project.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: project.scope }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("small", { className: "project-customer", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { className: "project-slides__title", children: project.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "project-slides__scope", children: project.scope }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("small", { className: "project-slides__customer", children: [
           "Заказчик — ",
           project.customer
         ] }),
@@ -29027,15 +29054,16 @@ function Modal({
   return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
     "dialog",
     {
+      className: "modal",
       ref,
       "aria-label": title,
       onCancel: close,
       onClick: (e) => {
         if (e.target === ref.current) close();
       },
-      children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "inside", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { className: "circle close", "aria-label": "Закрыть", onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(X, {}) }),
-        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h3", { children: title }),
+      children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "modal__body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { className: "icon-button modal__close", "aria-label": "Закрыть", onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(X, {}) }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h3", { className: "modal__title", children: title }),
         children
       ] })
     }
@@ -29046,19 +29074,20 @@ function Modal({
 var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
 function ProjectDetails({ details, standalone, close }) {
   return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(Modal, { title: details.title, close, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { children: details.description || "Наименование объекта не указано в референс-листе." }),
-    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dl", { children: Object.entries({
+    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "project-details__description", children: details.description || "Наименование объекта не указано в референс-листе." }),
+    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dl", { className: "project-details", children: Object.entries({
       Проект: "№ " + details.id,
       Заказчик: details.customer,
       "Город на карте": details.point?.name,
       "Место работ": details.locality,
       Объект: details.kind,
       "Состав работ": details.scope,
-      "Своими силами": /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "share", children: [
+      "Своими силами": /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "project-details__share", children: [
         details.share,
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
           "meter",
           {
+            className: "project-details__meter",
             "aria-label": "Доля собственных работ",
             min: 0,
             max: 100,
@@ -29068,9 +29097,9 @@ function ProjectDetails({ details, standalone, close }) {
       ] }),
       Период: details.dates
     }).map(
-      ([label, value]) => value && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dt", { children: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dd", { children: value })
+      ([label, value]) => value && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "project-details__row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dt", { className: "project-details__label", children: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dd", { className: "project-details__value", children: value })
       ] }, label)
     ) }),
     details.article && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href: details.article, children: "Читать статью" }),
@@ -29118,24 +29147,25 @@ function Portfolio({ standalone = false }) {
     setSelected(project);
     setList(false);
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("section", { id: "projects", ref: section, className: "pale", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "wrap", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("section", { id: "projects", ref: section, className: "surface-muted portfolio", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "container", children: [
     /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(Label, { children: [
       "Портфолио · Городов на карте — ",
       markers.length
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "heading", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(Title, { className: "section-title", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "section-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(Title, { className: "section-heading portfolio__title", children: [
         "География проектов ",
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("sup", { children: projects.length })
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("sup", { className: "portfolio__count", children: projects.length })
       ] }),
-      selected && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "switch", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { "aria-pressed": !list, onClick: () => setList(false), children: [
+      selected && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "view-switch", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { className: "view-switch__button", "aria-pressed": !list, onClick: () => setList(false), children: [
           /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Map2, {}),
           "Карта"
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
           "button",
           {
+            className: "view-switch__button",
             "aria-pressed": list,
             onClick: () => {
               setList(true);
@@ -29150,20 +29180,20 @@ function Portfolio({ standalone = false }) {
       ] })
     ] }),
     list || !selected ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ProjectList, { search, setSearch, onOpen: setDetails }) : /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "atlas change", onClick: () => setPlaying(false), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "portfolio__atlas fade-in", onClick: () => setPlaying(false), children: [
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ProjectMap, { selected, onSelect: choose }),
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("article", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("article", { className: "portfolio__card", children: [
           /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ProjectSlides, { selected }),
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { className: "text", onClick: () => setDetails(selected), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { className: "text-link portfolio__details", onClick: () => setDetails(selected), children: [
             "О проекте ",
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Plus, { size: 19 })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "steps", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "portfolio__controls", children: [
             playing && visible && !details && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
               "span",
               {
                 "aria-hidden": "true",
-                className: "timer",
+                className: "portfolio__timer",
                 style: { animationDuration: slideDuration + "ms" }
               },
               selected.id
@@ -29171,7 +29201,7 @@ function Portfolio({ standalone = false }) {
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
               "button",
               {
-                className: "circle",
+                className: "icon-button",
                 "aria-label": "Назад",
                 onClick: () => step(-1),
                 children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ArrowLeft, {})
@@ -29185,7 +29215,7 @@ function Portfolio({ standalone = false }) {
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
               "button",
               {
-                className: "circle",
+                className: "icon-button",
                 "aria-label": "Вперёд",
                 onClick: () => step(1),
                 children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ArrowRight, {})
@@ -29194,7 +29224,7 @@ function Portfolio({ standalone = false }) {
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
               "button",
               {
-                className: "circle",
+                className: "icon-button portfolio__play",
                 "aria-label": playing ? "Пауза" : "Автопоказ",
                 onClick: (e) => {
                   e.stopPropagation();
@@ -29206,12 +29236,13 @@ function Portfolio({ standalone = false }) {
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "note", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "portfolio__note", children: [
         "Нажмите на город ещё раз, чтобы увидеть следующий проект в нём.",
         " ",
         /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
           "button",
           {
+            className: "portfolio__show-all",
             onClick: () => {
               setList(true);
               setPlaying(false);
@@ -29256,21 +29287,21 @@ var projectStages = [
 ];
 function ProjectStory() {
   const { ref, visible } = useInView();
-  return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("section", { className: "wrap case", id: "perm", "aria-labelledby": "perm-title", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "case-intro", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("section", { className: "container project-story", id: "perm", "aria-labelledby": "perm-title", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "project-story__intro", children: [
       /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Label, { children: "Проект в деталях · Пермь" }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h2", { id: "perm-title", children: "Автоматический учёт топлива на складе ГСМ" }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: "На действующем складе в Перми требовалось автоматизировать учёт топлива. Мы подключились к проекту дважды — при подготовке документации и на этапе внедрения системы." })
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h2", { className: "project-story__title", id: "perm-title", children: "Автоматический учёт топлива на складе ГСМ" }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "project-story__description", children: "На действующем складе в Перми требовалось автоматизировать учёт топлива. Мы подключились к проекту дважды — при подготовке документации и на этапе внедрения системы." })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("ol", { ref, "data-visible": visible, "aria-label": "Этапы работы над проектом", children: projectStages.map(({ icon: Icon2, period, title, description }, index) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("li", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "case-stage", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("ol", { className: "project-story__steps", ref, "data-visible": visible, "aria-label": "Этапы работы над проектом", children: projectStages.map(({ icon: Icon2, period, title, description }, index) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("li", { className: "project-story__step", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "project-story__stage", children: [
         /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Icon2, { "aria-hidden": "true", size: 24, strokeWidth: 1.6 }),
         "Этап ",
         index + 1,
-        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { children: period })
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "project-story__period", children: period })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h3", { children: title }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: description })
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h3", { className: "project-story__heading", children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "project-story__description", children: description })
     ] }, title)) }),
     /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Button, { children: "Обсудить похожую задачу" })
   ] });
@@ -29289,35 +29320,35 @@ function BudgetExample() {
   const [mode, setMode] = (0, import_react9.useState)("total");
   const budget = mode === "total";
   const max = Math.max(...estimates.map((item) => item[mode]));
-  return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("section", { className: "estimate", id: "estimate", "aria-labelledby": "estimate-title", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "wrap estimate-layout", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("section", { className: "budget", id: "estimate", "aria-labelledby": "estimate-title", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "container budget__layout", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "budget__intro", children: [
       /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Label, { children: "Из инженерного блога" }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { id: "estimate-title", children: "Как длина кабеля меняет смету" }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("p", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { className: "budget__title", id: "estimate-title", children: "Как длина кабеля меняет смету" }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("p", { className: "budget__description", children: [
         "Сравнили два варианта системы контроля загазованности для одной нефтебазы. Оборудование стоило одинаково, но дополнительные",
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("strong", { children: "10 090 м" }),
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("strong", { className: "budget__highlight", children: "10 090 м" }),
         " кабеля вместе с монтажом увеличили смету на ",
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("strong", { children: "3 027 000 ₽" }),
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("strong", { className: "budget__highlight", children: "3 027 000 ₽" }),
         "."
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("figure", { ref, "data-visible": visible, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("figcaption", { children: "Сравнение двух вариантов" }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("figure", { className: "budget__chart", ref, "data-visible": visible, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("figcaption", { className: "budget__caption", children: "Сравнение двух вариантов" }),
       /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(
         "div",
         {
-          className: "switch",
+          className: "view-switch budget__switch",
           role: "group",
           "aria-label": "Показатель для сравнения",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { "aria-pressed": budget, onClick: () => setMode("total"), children: "Бюджет" }),
-            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { "aria-pressed": !budget, onClick: () => setMode("length"), children: "Длина кабеля" })
+            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { className: "view-switch__button", "aria-pressed": budget, onClick: () => setMode("total"), children: "Бюджет" }),
+            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { className: "view-switch__button", "aria-pressed": !budget, onClick: () => setMode("length"), children: "Длина кабеля" })
           ]
         }
       ),
-      estimates.map((item) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "cost", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { children: [
+      estimates.map((item) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "budget__row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "budget__summary", children: [
           item.name,
           /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("b", { children: [
             item[mode].toLocaleString("ru-RU"),
@@ -29328,11 +29359,12 @@ function BudgetExample() {
         /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
           "div",
           {
-            className: "bar",
+            className: "budget__bar",
             style: { width: item[mode] / max * 100 + "%" },
             children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
               "span",
               {
+                className: "budget__equipment",
                 style: {
                   width: budget ? equipmentCost / item.total * 100 + "%" : "0%"
                 }
@@ -29341,9 +29373,9 @@ function BudgetExample() {
           }
         )
       ] }, item.name)),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "legend", "aria-live": "polite", children: budget ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { children: "Оборудование" }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { children: "Кабель и монтаж" })
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "budget__legend", "aria-live": "polite", children: budget ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "budget__key", children: "Оборудование" }),
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "budget__key", children: "Кабель и монтаж" })
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("b", { children: [
         "Разница —",
         " ",
@@ -29353,9 +29385,9 @@ function BudgetExample() {
         " ",
         "м"
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("small", { children: "Расчёт для одного объекта. Цены взяты из сравнительного анализа." })
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("small", { className: "budget__disclaimer", children: "Расчёт для одного объекта. Цены взяты из сравнительного анализа." })
     ] }),
-    articles.some((article) => article.slug === "gas-control") && /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(Link, { to: "/blog/gas-control", className: "text", children: [
+    articles.some((article) => article.slug === "gas-control") && /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(Link, { to: "/blog/gas-control", className: "text-link budget__link", children: [
       "Разобрать расчёт ",
       /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ArrowRight, { size: 18 })
     ] })
@@ -29367,7 +29399,7 @@ var import_jsx_runtime27 = __toESM(require_jsx_runtime(), 1);
 function HomePage() {
   return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Hero, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "wrap", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ProjectStats, {}) }),
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "container", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ProjectStats, {}) }),
     /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Benefits, {}),
     /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Directions, {}),
     /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Portfolio, {}),
@@ -29381,7 +29413,7 @@ function HomePage() {
 // src/pages/NotFoundPage.tsx
 var import_jsx_runtime28 = __toESM(require_jsx_runtime(), 1);
 function NotFoundPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "wrap", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "container", children: [
     /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h1", { children: "Страница не найдена" }),
     /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Button, { href: "/", children: "На главную" })
   ] });

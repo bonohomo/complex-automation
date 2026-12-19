@@ -1,0 +1,264 @@
+/* Кнопки и поля ввода */
+.action-group {
+  justify-content: start;
+  gap: 32px;
+  margin-top: 36px;
+}
+.action-group a,
+.text-link,
+.button,
+.icon-button,
+.view-switch__button,
+.portfolio__show-all,
+.project-slides__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.button,
+.action-group .button {
+  background: var(--accent);
+  padding: 17px 24px;
+  color: white;
+  border-radius: 9px;
+  gap: 22px;
+  justify-content: center;
+}
+.button:hover,
+.action-group .button:hover {
+  background: var(--brand);
+  color: white;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.action-group a svg,
+.text-link,
+.portfolio__show-all,
+.project-slides__location {
+  color: var(--accent);
+}
+.action-group .button svg {
+  color: inherit;
+}
+.view-switch {
+  padding: 4px;
+  background: #e4e8f6;
+  border-radius: 11px;
+}
+.view-switch__button {
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.view-switch svg,
+.icon-button svg {
+  width: 19px;
+}
+.view-switch [aria-pressed="true"] {
+  color: var(--accent);
+  background: white;
+  box-shadow: 0 3px 8px #2331610d;
+}
+.icon-button {
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+.icon-button:hover {
+  background: var(--accent);
+  color: white;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-top: 6px;
+  font: 400 16px Montserrat;
+  color: inherit;
+  resize: vertical;
+}
+
+@media (max-width: 1150px) {
+  .action-group {
+    gap: 20px;
+  }
+  .action-group a {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 960px) {
+  .action-group {
+    gap: 16px;
+  }
+  .action-group .button {
+    padding: 15px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 740px) {
+  .action-group {
+    margin-top: 24px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .action-group a,
+  .action-group .button {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .action-group .button {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 450px) {
+  .action-group {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .action-group .button {
+    width: 100%;
+    justify-content: space-between;
+    padding: 16px 20px;
+    font-size: 14px;
+  }
+  .action-group a:not(.button) {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Метки */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 12px;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.135em;
+  color: var(--accent);
+  font-weight: 650;
+  margin-bottom: 19px;
+}
+.section-label:before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background: currentColor;
+}
+
+@media (max-width: 740px) {
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  .section-label:before {
+    width: 23px;
+  }
+}
+
+/* Модальные окна */
+.modal {
+  width: min(94%, 650px);
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  color: inherit;
+  max-height: 85dvh;
+}
+.modal::backdrop {
+  background: #131c4277;
+}
+.modal__body {
+  padding: clamp(22px, 4vw, 48px);
+}
+.modal__close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+.modal__title {
+  padding-right: 36px;
+  margin: 8px 0 20px;
+}
+.project-details__description {
+  margin: 16px 0;
+}
+
+@media (max-width: 740px) {
+  .modal__body .button {
+    font-size: 13px;
+    padding: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open]::backdrop {
+    animation: fade 0.32s ease-out both;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Общие анимации */
+@media (prefers-reduced-motion: no-preference) {
+  .text-link svg,
+  .button svg,
+  .documents__arrow,
+  .benefits__icon {
+    transition: transform 0.3s var(--ease);
+  }
+  .text-link:hover svg,
+  .button:hover svg,
+  .documents__item:hover .documents__arrow {
+    transform: translate(3px, -2px);
+  }
+  .fade-in,
+  .modal[open],
+  .hero__inner > *,
+  .company-hero__inner > * {
+    animation: appear 0.45s var(--ease) both;
+  }
+  .hero__title,
+  .company-hero__title {
+    animation-delay: 0.06s;
+  }
+  .hero__description,
+  .company-hero p {
+    animation-delay: 0.12s;
+  }
+  .hero__actions,
+  .company-hero__actions {
+    animation-delay: 0.18s;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+  }
+}

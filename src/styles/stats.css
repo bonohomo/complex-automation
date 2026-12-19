@@ -1,10 +1,11 @@
+/* Статистика проектов */
 .stats {
   display: grid;
   grid-template-columns: 1.25fr 1fr 1fr;
   border-bottom: 1px solid var(--line);
   padding-block: clamp(30px, 3vw, 54px);
 }
-.stats figure {
+.stats__item {
   margin: 0;
   display: flex;
   justify-content: space-between;
@@ -12,22 +13,22 @@
   align-items: center;
   padding-inline: clamp(16px, 2.6vw, 44px);
 }
-.stats figure:first-child {
+.stats__item:first-child {
   padding-left: 0;
 }
-.stats figure:last-child {
+.stats__item:last-child {
   padding-right: 0;
 }
-.stats figure + figure {
+.stats__item + .stats__item {
   border-left: 1px solid var(--line);
 }
-.stats figcaption {
+.stats__caption {
   font-size: clamp(13px, 1.02vw, 16px);
   line-height: 1.4;
   max-width: 190px;
   font-weight: 550;
 }
-.stats strong {
+.stats__value {
   font-size: clamp(38px, 3.4vw, 56px);
   color: var(--accent);
   font-weight: 620;
@@ -36,74 +37,72 @@
   line-height: 1;
   margin-bottom: 10px;
 }
-.stats strong small {
+.stats__value small {
   font-size: 0.44em;
   letter-spacing: -0.025em;
 }
 .stats small {
   font-weight: 450;
 }
-.years {
+.stats__years {
   display: flex;
   gap: 8px;
   margin: 16px 0 20px;
 }
-.years > div {
+.stats__year {
   height: 52px;
   position: relative;
   display: flex;
   align-items: end;
 }
-.years small {
+.stats__year-label {
   position: absolute;
   top: 100%;
   font-size: 10px;
   left: 50%;
   transform: translateX(-50%);
 }
-.column {
+.stats__column {
   position: relative;
   width: 23px;
   text-align: center;
-  background: #959fe3;
+  background: var(--accent);
   border-radius: 3px 3px 0 0;
   transform-origin: bottom;
 }
-.column b {
+.stats__count {
   position: absolute;
   bottom: 100%;
   left: 0;
   right: 0;
   font-size: 12px;
 }
-.years > div:hover .column {
-  background: var(--accent);
-}
-.ring {
+.stats__ring {
   width: clamp(60px, 5.5vw, 90px);
   stroke-width: 8;
   stroke: var(--line);
   fill: none;
   transform: rotate(-90deg);
 }
-.ring circle + circle {
+.stats__arc {
   stroke: var(--accent);
 }
-.dots {
+.stats__dots {
   display: grid;
   grid-template-columns: repeat(7, clamp(7px, 0.65vw, 11px));
   gap: 5px;
 }
-.dots i {
+.stats__dot {
   border-radius: 50%;
   aspect-ratio: 1;
   background: var(--line);
 }
-.dots .filled {
+.stats__dot--filled {
   background: var(--accent);
 }
+
 @media (max-width: 1100px) {
-  .stats figure {
+  .stats__item {
     flex-direction: column;
     align-items: start;
     gap: 20px;
@@ -111,58 +110,60 @@
   .stats {
     grid-template-columns: repeat(3, 1fr);
   }
-  .dots {
+  .stats__dots {
     gap: 7px;
     grid-template-columns: repeat(7, 10px);
     padding-block: 8px;
   }
 }
+
 @media (max-width: 740px) {
   .stats {
     grid-template-columns: 1fr 1fr;
     gap: 24px 0;
   }
-  .stats figure:first-child {
+  .stats__item:first-child {
     grid-column: 1/-1;
     flex-direction: row;
     align-items: center;
     padding: 0;
   }
-  .stats figure:nth-child(2) {
+  .stats__item:nth-child(2) {
     border: 0;
     padding-left: 0;
   }
-  .stats figure {
+  .stats__item {
     gap: 12px;
   }
-  .stats strong {
+  .stats__value {
     font-size: 34px;
   }
-  .dots {
+  .stats__dots {
     gap: 5px;
     grid-template-columns: repeat(7, 8px);
   }
-  .years {
+  .stats__years {
     gap: 6px;
   }
-  .column {
+  .stats__column {
     width: 20px;
   }
 }
+
 @media (prefers-reduced-motion: no-preference) {
-  .stats[data-visible="true"] .column {
+  .stats[data-visible="true"] .stats__column {
     animation: rise 0.8s var(--ease) both;
   }
-  .stats[data-visible="true"] circle + circle {
+  .stats[data-visible="true"] .stats__arc {
     animation: trace 1.15s var(--ease) both;
   }
-  .stats[data-visible="true"] .filled {
+  .stats[data-visible="true"] .stats__dot--filled {
     animation: rise 0.6s var(--ease) both;
   }
-  .stats[data-visible="true"] i:nth-child(n + 8) {
+  .stats[data-visible="true"] .stats__dot:nth-child(n + 8) {
     animation-delay: 0.1s;
   }
-  .stats[data-visible="true"] i:nth-child(n + 15) {
+  .stats[data-visible="true"] .stats__dot:nth-child(n + 15) {
     animation-delay: 0.2s;
   }
   @keyframes rise {

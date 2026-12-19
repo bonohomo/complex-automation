@@ -12,7 +12,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <div className="wrap">
+      <div className="container">
         <ProjectStats />
       </div>
       <Benefits />

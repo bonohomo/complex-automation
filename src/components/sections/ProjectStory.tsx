@@ -24,28 +24,28 @@ export function ProjectStory() {
   const { ref, visible } = useInView<HTMLOListElement>();
 
   return (
-    <section className="wrap case" id="perm" aria-labelledby="perm-title">
-      <div className="case-intro">
+    <section className="container project-story" id="perm" aria-labelledby="perm-title">
+      <div className="project-story__intro">
         <Label>Проект в деталях · Пермь</Label>
-        <h2 id="perm-title">
+        <h2 className="project-story__title" id="perm-title">
           Автоматический учёт топлива на складе ГСМ
         </h2>
-        <p>
+        <p className="project-story__description">
           На действующем складе в Перми требовалось автоматизировать учёт
           топлива. Мы подключились к проекту дважды — при подготовке документации
           и на этапе внедрения системы.
         </p>
       </div>
-      <ol ref={ref} data-visible={visible} aria-label="Этапы работы над проектом">
+      <ol className="project-story__steps" ref={ref} data-visible={visible} aria-label="Этапы работы над проектом">
         {projectStages.map(({ icon: Icon, period, title, description }, index) => (
-          <li key={title}>
-            <div className="case-stage">
+          <li className="project-story__step" key={title}>
+            <div className="project-story__stage">
               <Icon aria-hidden="true" size={24} strokeWidth={1.6} />
               Этап {index + 1}
-              <span>{period}</span>
+              <span className="project-story__period">{period}</span>
             </div>
-            <h3>{title}</h3>
-            <p>{description}</p>
+            <h3 className="project-story__heading">{title}</h3>
+            <p className="project-story__description">{description}</p>
           </li>
         ))}
       </ol>

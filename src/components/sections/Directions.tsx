@@ -35,15 +35,15 @@ export function Directions() {
   const [active, setActive] = useState<number | null>(0);
   return (
     <section ref={ref} data-visible={visible} className="directions">
-      <div className="wrap split">
+      <div className="container layout-split">
         <div>
           <Label>Направления</Label>
-          <h2>
-            Что мы <br />
+          <h2 className="directions__title">
+            Что мы <br className="directions__break" />
             проектируем
           </h2>
           <svg
-            className="blueprint"
+            className="directions__blueprint"
             viewBox="0 0 460 150"
             fill="none"
             stroke="currentColor"
@@ -81,27 +81,27 @@ export function Directions() {
           {directions.map(({ title, description, project }, i) => {
             const open = active === i;
             return (
-              <div key={title} className="direction">
+              <div key={title} className="directions__item">
                 <h3>
-                  <button
+                  <button className="directions__toggle"
                     aria-expanded={open}
                     aria-controls={"direction-" + i}
                     onClick={() => setActive(open ? null : i)}
                   >
-                    <small>0{i + 1}</small>
+                    <small className="directions__number">0{i + 1}</small>
                     {title}
-                    <Plus />
+                    <Plus className="directions__icon" />
                   </button>
                 </h3>
                 <div
                   aria-hidden={!open}
                   id={"direction-" + i}
-                  className="panel"
+                  className="directions__panel"
                 >
-                  <div>
-                    <div className="panel-body">
-                      <p>{description}</p>
-                      <Link
+                  <div className="directions__clip">
+                    <div className="directions__body">
+                      <p className="directions__description">{description}</p>
+                      <Link className="directions__link"
                         tabIndex={open ? 0 : -1}
                         to={"/projects?project=" + project}
                       >

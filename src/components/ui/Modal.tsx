@@ -20,7 +20,7 @@ export function Modal({
     return () => dialog.close();
   }, []);
   return (
-    <dialog
+    <dialog className="modal"
       ref={ref}
       aria-label={title}
       onCancel={close}
@@ -28,11 +28,11 @@ export function Modal({
         if (e.target === ref.current) close();
       }}
     >
-      <div className="inside">
-        <button className="circle close" aria-label="Закрыть" onClick={close}>
+      <div className="modal__body">
+        <button className="icon-button modal__close" aria-label="Закрыть" onClick={close}>
           <X />
         </button>
-        <h3>{title}</h3>
+        <h3 className="modal__title">{title}</h3>
         {children}
       </div>
     </dialog>

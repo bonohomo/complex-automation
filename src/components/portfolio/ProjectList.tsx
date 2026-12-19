@@ -17,28 +17,28 @@ export function ProjectList({ search, setSearch, onOpen }: ProjectListProps) {
   );
 
   return (
-    <div className="catalog change">
-      <input
+    <div className="project-list fade-in">
+      <input className="project-list__search"
         placeholder="Проект, город или заказчик"
         aria-label="Поиск по проектам"
         type="search"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
-      <p>Найдено проектов — {results.length}</p>
+      <p className="project-list__count">Найдено проектов — {results.length}</p>
       {results.map((p) => (
-        <button key={p.id} onClick={() => onOpen(p)}>
+        <button className="project-list__button" key={p.id} onClick={() => onOpen(p)}>
           <small>№ {p.id}</small>
-          <span>
+          <span className="project-list__field">
             <b>{p.title}</b>
-            <small className="project-customer">Заказчик — {p.customer}</small>
+            <small className="project-list__customer">Заказчик — {p.customer}</small>
           </span>
-          <span>{p.location || "Без привязки"}</span>
-          <ArrowRight />
+          <span className="project-list__field">{p.location || "Без привязки"}</span>
+          <ArrowRight className="project-list__arrow" />
         </button>
       ))}
       {!results.length && (
-        <button onClick={() => setSearch("")}>Сбросить поиск</button>
+        <button className="project-list__button" onClick={() => setSearch("")}>Сбросить поиск</button>
       )}
     </div>
   );
