@@ -82,6 +82,12 @@ export function Contact({ standalone = false }: ContactProps) {
             Задача <small>необязательно</small>
             <textarea name="task" rows={3} maxLength={500} />
           </label>
+          <small>
+            Данные остаются в браузере до открытия почты или копирования текста.{" "}
+            <a href="/privacy.html" target="_blank" rel="noreferrer">
+              <u>Политика обработки персональных данных</u>
+            </a>
+          </small>
           {!draft ? (
             <>
               <button className="button">

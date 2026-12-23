@@ -1,0 +1,38 @@
+body { padding-bottom: var(--notice-space, 0); }
+.analytics-settings:hover { color: #c4cae8; }
+.analytics {
+  position: fixed;
+  z-index: 90;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  inset-inline: 0;
+  margin: auto;
+  width: min(990px, 94%);
+  max-height: 80dvh;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 54px 22px 26px;
+  color: var(--muted);
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 48px #151e4029;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.analytics strong { color: var(--ink); font-size: 17px; }
+.analytics p { margin: 4px 0 7px; }
+.analytics a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.analytics a:hover { color: var(--brand); }
+.analytics-close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; }
+.analytics-actions { display: flex; gap: 10px; }
+.analytics-actions .button { padding: 13px 18px; font-size: 14px; }
+.analytics-actions .button + .button { color: var(--brand); background: var(--pale); }
+.analytics-actions .button + .button:hover { background: #e4e8f6; }
+@media (max-width: 800px) {
+  .analytics { display: block; padding: 18px; font-size: 13px; }
+  .analytics strong { display: block; padding-right: 28px; font-size: 16px; }
+  .analytics-actions { margin-top: 16px; flex-wrap: wrap; }
+  .analytics-actions .button { flex: 1; padding-inline: 8px; font-size: 13px; }
+}

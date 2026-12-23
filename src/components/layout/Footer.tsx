@@ -1,3 +1,4 @@
+import { Analytics } from "./Analytics";
 import { Brand } from "./Brand";
 import { Nav } from "./Nav";
 import { phone, tel, email } from "../../data/contacts";
@@ -18,6 +19,10 @@ export function Footer() {
             <br />
             пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4
           </span>
+        </div>
+        <div className="footer__row">
+          <a href="/privacy.html" target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
+          <Analytics />
         </div>
         <div className="footer__row">
           <small className="footer__legal">© 2026 ООО «Комплексная автоматизация»</small>

@@ -10,9 +10,9 @@ var __commonJS = (cb, mod) => function __require() {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    for (let key2 of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key2) && key2 !== except)
+        __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
   }
   return to;
 };
@@ -471,13 +471,13 @@ var require_react_development = __commonJS({
             }
           }
         }
-        var ReactElement = function(type, key, ref, self, source, owner, props) {
+        var ReactElement = function(type, key2, ref, self, source, owner, props) {
           var element = {
             // This tag allows us to uniquely identify this as a React Element
             $$typeof: REACT_ELEMENT_TYPE,
             // Built-in properties that belong on the element
             type,
-            key,
+            key: key2,
             ref,
             props,
             // Record the component responsible for creating this element.
@@ -513,7 +513,7 @@ var require_react_development = __commonJS({
         function createElement13(type, config, children) {
           var propName;
           var props = {};
-          var key = null;
+          var key2 = null;
           var ref = null;
           var self = null;
           var source = null;
@@ -528,7 +528,7 @@ var require_react_development = __commonJS({
               {
                 checkKeyStringCoercion(config.key);
               }
-              key = "" + config.key;
+              key2 = "" + config.key;
             }
             self = config.__self === void 0 ? null : config.__self;
             source = config.__source === void 0 ? null : config.__source;
@@ -562,9 +562,9 @@ var require_react_development = __commonJS({
             }
           }
           {
-            if (key || ref) {
+            if (key2 || ref) {
               var displayName = typeof type === "function" ? type.displayName || type.name || "Unknown" : type;
-              if (key) {
+              if (key2) {
                 defineKeyPropWarningGetter(props, displayName);
               }
               if (ref) {
@@ -572,7 +572,7 @@ var require_react_development = __commonJS({
               }
             }
           }
-          return ReactElement(type, key, ref, self, source, ReactCurrentOwner.current, props);
+          return ReactElement(type, key2, ref, self, source, ReactCurrentOwner.current, props);
         }
         function cloneAndReplaceKey(oldElement, newKey) {
           var newElement = ReactElement(oldElement.type, newKey, oldElement.ref, oldElement._self, oldElement._source, oldElement._owner, oldElement.props);
@@ -584,7 +584,7 @@ var require_react_development = __commonJS({
           }
           var propName;
           var props = assign({}, element.props);
-          var key = element.key;
+          var key2 = element.key;
           var ref = element.ref;
           var self = element._self;
           var source = element._source;
@@ -598,7 +598,7 @@ var require_react_development = __commonJS({
               {
                 checkKeyStringCoercion(config.key);
               }
-              key = "" + config.key;
+              key2 = "" + config.key;
             }
             var defaultProps;
             if (element.type && element.type.defaultProps) {
@@ -624,20 +624,20 @@ var require_react_development = __commonJS({
             }
             props.children = childArray;
           }
-          return ReactElement(element.type, key, ref, self, source, owner, props);
+          return ReactElement(element.type, key2, ref, self, source, owner, props);
         }
         function isValidElement2(object) {
           return typeof object === "object" && object !== null && object.$$typeof === REACT_ELEMENT_TYPE;
         }
         var SEPARATOR = ".";
         var SUBSEPARATOR = ":";
-        function escape(key) {
+        function escape(key2) {
           var escapeRegex = /[=:]/g;
           var escaperLookup = {
             "=": "=0",
             ":": "=2"
           };
-          var escapedString = key.replace(escapeRegex, function(match) {
+          var escapedString = key2.replace(escapeRegex, function(match) {
             return escaperLookup[match];
           });
           return "$" + escapedString;
@@ -1084,7 +1084,7 @@ var require_react_development = __commonJS({
           }
           return dispatcher.useContext(Context);
         }
-        function useState11(initialState) {
+        function useState12(initialState) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useState(initialState);
         }
@@ -1092,11 +1092,11 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useReducer(reducer, initialArg, init);
         }
-        function useRef7(initialValue) {
+        function useRef8(initialValue) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
-        function useEffect10(create, deps) {
+        function useEffect11(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useEffect(create, deps);
         }
@@ -1403,7 +1403,7 @@ var require_react_development = __commonJS({
             }
           }
         }
-        function checkPropTypes(typeSpecs, values, location, componentName, element) {
+        function checkPropTypes(typeSpecs, values, location2, componentName, element) {
           {
             var has = Function.call.bind(hasOwnProperty);
             for (var typeSpecName in typeSpecs) {
@@ -1411,23 +1411,23 @@ var require_react_development = __commonJS({
                 var error$1 = void 0;
                 try {
                   if (typeof typeSpecs[typeSpecName] !== "function") {
-                    var err = Error((componentName || "React class") + ": " + location + " type `" + typeSpecName + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof typeSpecs[typeSpecName] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`.");
+                    var err = Error((componentName || "React class") + ": " + location2 + " type `" + typeSpecName + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof typeSpecs[typeSpecName] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`.");
                     err.name = "Invariant Violation";
                     throw err;
                   }
-                  error$1 = typeSpecs[typeSpecName](values, typeSpecName, componentName, location, null, "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED");
+                  error$1 = typeSpecs[typeSpecName](values, typeSpecName, componentName, location2, null, "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED");
                 } catch (ex) {
                   error$1 = ex;
                 }
                 if (error$1 && !(error$1 instanceof Error)) {
                   setCurrentlyValidatingElement(element);
-                  error("%s: type specification of %s `%s` is invalid; the type checker function must return `null` or an `Error` but returned a %s. You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument).", componentName || "React class", location, typeSpecName, typeof error$1);
+                  error("%s: type specification of %s `%s` is invalid; the type checker function must return `null` or an `Error` but returned a %s. You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument).", componentName || "React class", location2, typeSpecName, typeof error$1);
                   setCurrentlyValidatingElement(null);
                 }
                 if (error$1 instanceof Error && !(error$1.message in loggedTypeFailures)) {
                   loggedTypeFailures[error$1.message] = true;
                   setCurrentlyValidatingElement(element);
-                  error("Failed %s type: %s", location, error$1.message);
+                  error("Failed %s type: %s", location2, error$1.message);
                   setCurrentlyValidatingElement(null);
                 }
               }
@@ -1566,10 +1566,10 @@ var require_react_development = __commonJS({
           {
             var keys = Object.keys(fragment.props);
             for (var i = 0; i < keys.length; i++) {
-              var key = keys[i];
-              if (key !== "children" && key !== "key") {
+              var key2 = keys[i];
+              if (key2 !== "children" && key2 !== "key") {
                 setCurrentlyValidatingElement$1(fragment);
-                error("Invalid prop `%s` supplied to `React.Fragment`. React.Fragment can only have `key` and `children` props.", key);
+                error("Invalid prop `%s` supplied to `React.Fragment`. React.Fragment can only have `key` and `children` props.", key2);
                 setCurrentlyValidatingElement$1(null);
                 break;
               }
@@ -1879,15 +1879,15 @@ var require_react_development = __commonJS({
         exports.useContext = useContext6;
         exports.useDebugValue = useDebugValue;
         exports.useDeferredValue = useDeferredValue;
-        exports.useEffect = useEffect10;
+        exports.useEffect = useEffect11;
         exports.useId = useId2;
         exports.useImperativeHandle = useImperativeHandle;
         exports.useInsertionEffect = useInsertionEffect;
         exports.useLayoutEffect = useLayoutEffect4;
         exports.useMemo = useMemo5;
         exports.useReducer = useReducer;
-        exports.useRef = useRef7;
-        exports.useState = useState11;
+        exports.useRef = useRef8;
+        exports.useState = useState12;
         exports.useSyncExternalStore = useSyncExternalStore;
         exports.useTransition = useTransition;
         exports.version = ReactVersion;
@@ -2434,7 +2434,7 @@ var require_react_dom_development = __commonJS({
         var HostPortal = 4;
         var HostComponent = 5;
         var HostText = 6;
-        var Fragment16 = 7;
+        var Fragment17 = 7;
         var Mode = 8;
         var ContextConsumer = 9;
         var ContextProvider = 10;
@@ -3591,7 +3591,7 @@ var require_react_dom_development = __commonJS({
               return "DehydratedFragment";
             case ForwardRef:
               return getWrappedName$1(type, type.render, "ForwardRef");
-            case Fragment16:
+            case Fragment17:
               return "Fragment";
             case HostComponent:
               return type;
@@ -4385,8 +4385,8 @@ var require_react_dom_development = __commonJS({
           strokeOpacity: true,
           strokeWidth: true
         };
-        function prefixKey(prefix2, key) {
-          return prefix2 + key.charAt(0).toUpperCase() + key.substring(1);
+        function prefixKey(prefix2, key2) {
+          return prefix2 + key2.charAt(0).toUpperCase() + key2.substring(1);
         }
         var prefixes = ["Webkit", "ms", "Moz", "O"];
         Object.keys(isUnitlessNumber).forEach(function(prop) {
@@ -4535,10 +4535,10 @@ var require_react_dom_development = __commonJS({
         }
         function expandShorthandMap(styles) {
           var expanded = {};
-          for (var key in styles) {
-            var longhands = shorthandToLonghand[key] || [key];
+          for (var key2 in styles) {
+            var longhands = shorthandToLonghand[key2] || [key2];
             for (var i = 0; i < longhands.length; i++) {
-              expanded[longhands[i]] = key;
+              expanded[longhands[i]] = key2;
             }
           }
           return expanded;
@@ -4551,9 +4551,9 @@ var require_react_dom_development = __commonJS({
             var expandedUpdates = expandShorthandMap(styleUpdates);
             var expandedStyles = expandShorthandMap(nextStyles);
             var warnedAbout = {};
-            for (var key in expandedUpdates) {
-              var originalKey = expandedUpdates[key];
-              var correctOriginalKey = expandedStyles[key];
+            for (var key2 in expandedUpdates) {
+              var originalKey = expandedUpdates[key2];
+              var correctOriginalKey = expandedStyles[key2];
               if (correctOriginalKey && originalKey !== correctOriginalKey) {
                 var warningKey = originalKey + "," + correctOriginalKey;
                 if (warnedAbout[warningKey]) {
@@ -5224,10 +5224,10 @@ var require_react_dom_development = __commonJS({
         function warnInvalidARIAProps(type, props) {
           {
             var invalidProps = [];
-            for (var key in props) {
-              var isValid = validateProperty(type, key);
+            for (var key2 in props) {
+              var isValid = validateProperty(type, key2);
               if (!isValid) {
-                invalidProps.push(key);
+                invalidProps.push(key2);
               }
             }
             var unknownPropString = invalidProps.map(function(prop) {
@@ -5367,10 +5367,10 @@ var require_react_dom_development = __commonJS({
         var warnUnknownProperties = function(type, props, eventRegistry) {
           {
             var unknownProps = [];
-            for (var key in props) {
-              var isValid = validateProperty$1(type, key, props[key], eventRegistry);
+            for (var key2 in props) {
+              var isValid = validateProperty$1(type, key2, props[key2], eventRegistry);
               if (!isValid) {
-                unknownProps.push(key);
+                unknownProps.push(key2);
               }
             }
             var unknownPropString = unknownProps.map(function(prop) {
@@ -5675,14 +5675,14 @@ var require_react_dom_development = __commonJS({
             throw new Error("clearCaughtError was called but no error was captured. This error is likely caused by a bug in React. Please file an issue.");
           }
         }
-        function get(key) {
-          return key._reactInternals;
+        function get(key2) {
+          return key2._reactInternals;
         }
-        function has(key) {
-          return key._reactInternals !== void 0;
+        function has(key2) {
+          return key2._reactInternals !== void 0;
         }
-        function set(key, value) {
-          key._reactInternals = value;
+        function set(key2, value) {
+          key2._reactInternals = value;
         }
         var NoFlags = (
           /*                      */
@@ -7257,9 +7257,9 @@ var require_react_dom_development = __commonJS({
           }
           return true;
         }
-        function attemptReplayContinuousQueuedEventInMap(queuedEvent, key, map) {
+        function attemptReplayContinuousQueuedEventInMap(queuedEvent, key2, map) {
           if (attemptReplayContinuousQueuedEvent(queuedEvent)) {
-            map.delete(key);
+            map.delete(key2);
           }
         }
         function replayUnblockedEvents() {
@@ -7590,25 +7590,25 @@ var require_react_dom_development = __commonJS({
           if (fallbackText) {
             return fallbackText;
           }
-          var start;
+          var start2;
           var startValue = startText;
           var startLength = startValue.length;
           var end;
           var endValue = getText();
           var endLength = endValue.length;
-          for (start = 0; start < startLength; start++) {
-            if (startValue[start] !== endValue[start]) {
+          for (start2 = 0; start2 < startLength; start2++) {
+            if (startValue[start2] !== endValue[start2]) {
               break;
             }
           }
-          var minEnd = startLength - start;
+          var minEnd = startLength - start2;
           for (end = 1; end <= minEnd; end++) {
             if (startValue[startLength - end] !== endValue[endLength - end]) {
               break;
             }
           }
           var sliceTail = end > 1 ? 1 - end : void 0;
-          fallbackText = endValue.slice(start, sliceTail);
+          fallbackText = endValue.slice(start2, sliceTail);
           return fallbackText;
         }
         function getText() {
@@ -7855,9 +7855,9 @@ var require_react_dom_development = __commonJS({
         };
         function getEventKey(nativeEvent) {
           if (nativeEvent.key) {
-            var key = normalizeKey[nativeEvent.key] || nativeEvent.key;
-            if (key !== "Unidentified") {
-              return key;
+            var key2 = normalizeKey[nativeEvent.key] || nativeEvent.key;
+            if (key2 !== "Unidentified") {
+              return key2;
             }
           }
           if (nativeEvent.type === "keypress") {
@@ -8468,7 +8468,7 @@ var require_react_dom_development = __commonJS({
         }
         function getModernOffsetsFromPoints(outerNode, anchorNode, anchorOffset, focusNode, focusOffset) {
           var length = 0;
-          var start = -1;
+          var start2 = -1;
           var end = -1;
           var indexWithinAnchor = 0;
           var indexWithinFocus = 0;
@@ -8478,7 +8478,7 @@ var require_react_dom_development = __commonJS({
             var next = null;
             while (true) {
               if (node === anchorNode && (anchorOffset === 0 || node.nodeType === TEXT_NODE)) {
-                start = length + anchorOffset;
+                start2 = length + anchorOffset;
               }
               if (node === focusNode && (focusOffset === 0 || node.nodeType === TEXT_NODE)) {
                 end = length + focusOffset;
@@ -8497,7 +8497,7 @@ var require_react_dom_development = __commonJS({
                 break outer;
               }
               if (parentNode === anchorNode && ++indexWithinAnchor === anchorOffset) {
-                start = length;
+                start2 = length;
               }
               if (parentNode === focusNode && ++indexWithinFocus === focusOffset) {
                 end = length;
@@ -8510,11 +8510,11 @@ var require_react_dom_development = __commonJS({
             }
             node = next;
           }
-          if (start === -1 || end === -1) {
+          if (start2 === -1 || end === -1) {
             return null;
           }
           return {
-            start,
+            start: start2,
             end
           };
         }
@@ -8526,14 +8526,14 @@ var require_react_dom_development = __commonJS({
           }
           var selection = win.getSelection();
           var length = node.textContent.length;
-          var start = Math.min(offsets.start, length);
-          var end = offsets.end === void 0 ? start : Math.min(offsets.end, length);
-          if (!selection.extend && start > end) {
+          var start2 = Math.min(offsets.start, length);
+          var end = offsets.end === void 0 ? start2 : Math.min(offsets.end, length);
+          if (!selection.extend && start2 > end) {
             var temp = end;
-            end = start;
-            start = temp;
+            end = start2;
+            start2 = temp;
           }
-          var startMarker = getNodeForCharacterOffset(node, start);
+          var startMarker = getNodeForCharacterOffset(node, start2);
           var endMarker = getNodeForCharacterOffset(node, end);
           if (startMarker && endMarker) {
             if (selection.rangeCount === 1 && selection.anchorNode === startMarker.node && selection.anchorOffset === startMarker.offset && selection.focusNode === endMarker.node && selection.focusOffset === endMarker.offset) {
@@ -8542,7 +8542,7 @@ var require_react_dom_development = __commonJS({
             var range = doc.createRange();
             range.setStart(startMarker.node, startMarker.offset);
             selection.removeAllRanges();
-            if (start > end) {
+            if (start2 > end) {
               selection.addRange(range);
               selection.extend(endMarker.node, endMarker.offset);
             } else {
@@ -8650,13 +8650,13 @@ var require_react_dom_development = __commonJS({
           };
         }
         function setSelection(input, offsets) {
-          var start = offsets.start;
+          var start2 = offsets.start;
           var end = offsets.end;
           if (end === void 0) {
-            end = start;
+            end = start2;
           }
           if ("selectionStart" in input) {
-            input.selectionStart = start;
+            input.selectionStart = start2;
             input.selectionEnd = Math.min(end, input.value.length);
           } else {
             setOffsets(input, offsets);
@@ -10805,7 +10805,7 @@ var require_react_dom_development = __commonJS({
             }
           }
         }
-        function checkPropTypes(typeSpecs, values, location, componentName, element) {
+        function checkPropTypes(typeSpecs, values, location2, componentName, element) {
           {
             var has2 = Function.call.bind(hasOwnProperty);
             for (var typeSpecName in typeSpecs) {
@@ -10813,23 +10813,23 @@ var require_react_dom_development = __commonJS({
                 var error$1 = void 0;
                 try {
                   if (typeof typeSpecs[typeSpecName] !== "function") {
-                    var err = Error((componentName || "React class") + ": " + location + " type `" + typeSpecName + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof typeSpecs[typeSpecName] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`.");
+                    var err = Error((componentName || "React class") + ": " + location2 + " type `" + typeSpecName + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof typeSpecs[typeSpecName] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`.");
                     err.name = "Invariant Violation";
                     throw err;
                   }
-                  error$1 = typeSpecs[typeSpecName](values, typeSpecName, componentName, location, null, "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED");
+                  error$1 = typeSpecs[typeSpecName](values, typeSpecName, componentName, location2, null, "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED");
                 } catch (ex) {
                   error$1 = ex;
                 }
                 if (error$1 && !(error$1 instanceof Error)) {
                   setCurrentlyValidatingElement(element);
-                  error("%s: type specification of %s `%s` is invalid; the type checker function must return `null` or an `Error` but returned a %s. You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument).", componentName || "React class", location, typeSpecName, typeof error$1);
+                  error("%s: type specification of %s `%s` is invalid; the type checker function must return `null` or an `Error` but returned a %s. You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument).", componentName || "React class", location2, typeSpecName, typeof error$1);
                   setCurrentlyValidatingElement(null);
                 }
                 if (error$1 instanceof Error && !(error$1.message in loggedTypeFailures)) {
                   loggedTypeFailures[error$1.message] = true;
                   setCurrentlyValidatingElement(element);
-                  error("Failed %s type: %s", location, error$1.message);
+                  error("Failed %s type: %s", location2, error$1.message);
                   setCurrentlyValidatingElement(null);
                 }
               }
@@ -10912,8 +10912,8 @@ var require_react_dom_development = __commonJS({
               return instance.__reactInternalMemoizedMaskedChildContext;
             }
             var context = {};
-            for (var key in contextTypes) {
-              context[key] = unmaskedContext[key];
+            for (var key2 in contextTypes) {
+              context[key2] = unmaskedContext[key2];
             }
             {
               var name = getComponentNameFromFiber(workInProgress2) || "Unknown";
@@ -12019,9 +12019,9 @@ var require_react_dom_development = __commonJS({
               return existing;
             }
           }
-          function updateFragment2(returnFiber, current2, fragment, lanes, key) {
-            if (current2 === null || current2.tag !== Fragment16) {
-              var created = createFiberFromFragment(fragment, returnFiber.mode, lanes, key);
+          function updateFragment2(returnFiber, current2, fragment, lanes, key2) {
+            if (current2 === null || current2.tag !== Fragment17) {
+              var created = createFiberFromFragment(fragment, returnFiber.mode, lanes, key2);
               created.return = returnFiber;
               return created;
             } else {
@@ -12070,9 +12070,9 @@ var require_react_dom_development = __commonJS({
             return null;
           }
           function updateSlot(returnFiber, oldFiber, newChild, lanes) {
-            var key = oldFiber !== null ? oldFiber.key : null;
+            var key2 = oldFiber !== null ? oldFiber.key : null;
             if (typeof newChild === "string" && newChild !== "" || typeof newChild === "number") {
-              if (key !== null) {
+              if (key2 !== null) {
                 return null;
               }
               return updateTextNode(returnFiber, oldFiber, "" + newChild, lanes);
@@ -12080,14 +12080,14 @@ var require_react_dom_development = __commonJS({
             if (typeof newChild === "object" && newChild !== null) {
               switch (newChild.$$typeof) {
                 case REACT_ELEMENT_TYPE: {
-                  if (newChild.key === key) {
+                  if (newChild.key === key2) {
                     return updateElement(returnFiber, oldFiber, newChild, lanes);
                   } else {
                     return null;
                   }
                 }
                 case REACT_PORTAL_TYPE: {
-                  if (newChild.key === key) {
+                  if (newChild.key === key2) {
                     return updatePortal(returnFiber, oldFiber, newChild, lanes);
                   } else {
                     return null;
@@ -12100,7 +12100,7 @@ var require_react_dom_development = __commonJS({
                 }
               }
               if (isArray(newChild) || getIteratorFn(newChild)) {
-                if (key !== null) {
+                if (key2 !== null) {
                   return null;
                 }
                 return updateFragment2(returnFiber, oldFiber, newChild, lanes, null);
@@ -12156,20 +12156,20 @@ var require_react_dom_development = __commonJS({
                 case REACT_ELEMENT_TYPE:
                 case REACT_PORTAL_TYPE:
                   warnForMissingKey(child, returnFiber);
-                  var key = child.key;
-                  if (typeof key !== "string") {
+                  var key2 = child.key;
+                  if (typeof key2 !== "string") {
                     break;
                   }
                   if (knownKeys === null) {
                     knownKeys = /* @__PURE__ */ new Set();
-                    knownKeys.add(key);
+                    knownKeys.add(key2);
                     break;
                   }
-                  if (!knownKeys.has(key)) {
-                    knownKeys.add(key);
+                  if (!knownKeys.has(key2)) {
+                    knownKeys.add(key2);
                     break;
                   }
-                  error("Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.", key);
+                  error("Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.", key2);
                   break;
                 case REACT_LAZY_TYPE:
                   var payload = child._payload;
@@ -12417,13 +12417,13 @@ var require_react_dom_development = __commonJS({
             return created;
           }
           function reconcileSingleElement(returnFiber, currentFirstChild, element, lanes) {
-            var key = element.key;
+            var key2 = element.key;
             var child = currentFirstChild;
             while (child !== null) {
-              if (child.key === key) {
+              if (child.key === key2) {
                 var elementType = element.type;
                 if (elementType === REACT_FRAGMENT_TYPE) {
-                  if (child.tag === Fragment16) {
+                  if (child.tag === Fragment17) {
                     deleteRemainingChildren(returnFiber, child.sibling);
                     var existing = useFiber(child, element.props.children);
                     existing.return = returnFiber;
@@ -12470,10 +12470,10 @@ var require_react_dom_development = __commonJS({
             }
           }
           function reconcileSinglePortal(returnFiber, currentFirstChild, portal, lanes) {
-            var key = portal.key;
+            var key2 = portal.key;
             var child = currentFirstChild;
             while (child !== null) {
-              if (child.key === key) {
+              if (child.key === key2) {
                 if (child.tag === HostPortal && child.stateNode.containerInfo === portal.containerInfo && child.stateNode.implementation === portal.implementation) {
                   deleteRemainingChildren(returnFiber, child.sibling);
                   var existing = useFiber(child, portal.children || []);
@@ -14234,22 +14234,22 @@ var require_react_dom_development = __commonJS({
         }
         function mountTransition() {
           var _mountState = mountState(false), isPending = _mountState[0], setPending = _mountState[1];
-          var start = startTransition3.bind(null, setPending);
+          var start2 = startTransition3.bind(null, setPending);
           var hook = mountWorkInProgressHook();
-          hook.memoizedState = start;
-          return [isPending, start];
+          hook.memoizedState = start2;
+          return [isPending, start2];
         }
         function updateTransition() {
           var _updateState = updateState(), isPending = _updateState[0];
           var hook = updateWorkInProgressHook();
-          var start = hook.memoizedState;
-          return [isPending, start];
+          var start2 = hook.memoizedState;
+          return [isPending, start2];
         }
         function rerenderTransition() {
           var _rerenderState = rerenderState(), isPending = _rerenderState[0];
           var hook = updateWorkInProgressHook();
-          var start = hook.memoizedState;
-          return [isPending, start];
+          var start2 = hook.memoizedState;
+          return [isPending, start2];
         }
         var isUpdatingOpaqueValueInRenderPhase = false;
         function getIsUpdatingOpaqueValueInRenderPhaseInDEV() {
@@ -15358,9 +15358,9 @@ var require_react_dom_development = __commonJS({
             if (callback === null || typeof callback === "function") {
               return;
             }
-            var key = callerName + "_" + callback;
-            if (!didWarnOnInvalidCallback.has(key)) {
-              didWarnOnInvalidCallback.add(key);
+            var key2 = callerName + "_" + callback;
+            if (!didWarnOnInvalidCallback.has(key2)) {
+              didWarnOnInvalidCallback.add(key2);
               error("%s(...): Expected the last optional `callback` argument to be a function. Instead received: %s.", callerName, callback);
             }
           };
@@ -17899,7 +17899,7 @@ var require_react_dom_development = __commonJS({
               var _resolvedProps2 = workInProgress2.elementType === type ? _unresolvedProps2 : resolveDefaultProps(type, _unresolvedProps2);
               return updateForwardRef(current2, workInProgress2, type, _resolvedProps2, renderLanes2);
             }
-            case Fragment16:
+            case Fragment17:
               return updateFragment(current2, workInProgress2, renderLanes2);
             case Mode:
               return updateMode(current2, workInProgress2, renderLanes2);
@@ -18171,7 +18171,7 @@ var require_react_dom_development = __commonJS({
             case SimpleMemoComponent:
             case FunctionComponent:
             case ForwardRef:
-            case Fragment16:
+            case Fragment17:
             case Mode:
             case Profiler:
             case ContextConsumer:
@@ -22138,9 +22138,9 @@ var require_react_dom_development = __commonJS({
             hasBadMapPolyfill = true;
           }
         }
-        function FiberNode(tag, pendingProps, key, mode) {
+        function FiberNode(tag, pendingProps, key2, mode) {
           this.tag = tag;
-          this.key = key;
+          this.key = key2;
           this.elementType = null;
           this.type = null;
           this.stateNode = null;
@@ -22181,8 +22181,8 @@ var require_react_dom_development = __commonJS({
             }
           }
         }
-        var createFiber = function(tag, pendingProps, key, mode) {
-          return new FiberNode(tag, pendingProps, key, mode);
+        var createFiber = function(tag, pendingProps, key2, mode) {
+          return new FiberNode(tag, pendingProps, key2, mode);
         };
         function shouldConstruct$1(Component4) {
           var prototype = Component4.prototype;
@@ -22324,7 +22324,7 @@ var require_react_dom_development = __commonJS({
           }
           return createFiber(HostRoot, null, null, mode);
         }
-        function createFiberFromTypeAndProps(type, key, pendingProps, owner, mode, lanes) {
+        function createFiberFromTypeAndProps(type, key2, pendingProps, owner, mode, lanes) {
           var fiberTag = IndeterminateComponent;
           var resolvedType = type;
           if (typeof type === "function") {
@@ -22343,7 +22343,7 @@ var require_react_dom_development = __commonJS({
           } else {
             getTag: switch (type) {
               case REACT_FRAGMENT_TYPE:
-                return createFiberFromFragment(pendingProps.children, mode, lanes, key);
+                return createFiberFromFragment(pendingProps.children, mode, lanes, key2);
               case REACT_STRICT_MODE_TYPE:
                 fiberTag = Mode;
                 mode |= StrictLegacyMode;
@@ -22352,13 +22352,13 @@ var require_react_dom_development = __commonJS({
                 }
                 break;
               case REACT_PROFILER_TYPE:
-                return createFiberFromProfiler(pendingProps, mode, lanes, key);
+                return createFiberFromProfiler(pendingProps, mode, lanes, key2);
               case REACT_SUSPENSE_TYPE:
-                return createFiberFromSuspense(pendingProps, mode, lanes, key);
+                return createFiberFromSuspense(pendingProps, mode, lanes, key2);
               case REACT_SUSPENSE_LIST_TYPE:
-                return createFiberFromSuspenseList(pendingProps, mode, lanes, key);
+                return createFiberFromSuspenseList(pendingProps, mode, lanes, key2);
               case REACT_OFFSCREEN_TYPE:
-                return createFiberFromOffscreen(pendingProps, mode, lanes, key);
+                return createFiberFromOffscreen(pendingProps, mode, lanes, key2);
               case REACT_LEGACY_HIDDEN_TYPE:
               // eslint-disable-next-line no-fallthrough
               case REACT_SCOPE_TYPE:
@@ -22407,7 +22407,7 @@ var require_react_dom_development = __commonJS({
               }
             }
           }
-          var fiber = createFiber(fiberTag, pendingProps, key, mode);
+          var fiber = createFiber(fiberTag, pendingProps, key2, mode);
           fiber.elementType = type;
           fiber.type = resolvedType;
           fiber.lanes = lanes;
@@ -22422,27 +22422,27 @@ var require_react_dom_development = __commonJS({
             owner = element._owner;
           }
           var type = element.type;
-          var key = element.key;
+          var key2 = element.key;
           var pendingProps = element.props;
-          var fiber = createFiberFromTypeAndProps(type, key, pendingProps, owner, mode, lanes);
+          var fiber = createFiberFromTypeAndProps(type, key2, pendingProps, owner, mode, lanes);
           {
             fiber._debugSource = element._source;
             fiber._debugOwner = element._owner;
           }
           return fiber;
         }
-        function createFiberFromFragment(elements, mode, lanes, key) {
-          var fiber = createFiber(Fragment16, elements, key, mode);
+        function createFiberFromFragment(elements, mode, lanes, key2) {
+          var fiber = createFiber(Fragment17, elements, key2, mode);
           fiber.lanes = lanes;
           return fiber;
         }
-        function createFiberFromProfiler(pendingProps, mode, lanes, key) {
+        function createFiberFromProfiler(pendingProps, mode, lanes, key2) {
           {
             if (typeof pendingProps.id !== "string") {
               error('Profiler must specify an "id" of type `string` as a prop. Received the type `%s` instead.', typeof pendingProps.id);
             }
           }
-          var fiber = createFiber(Profiler, pendingProps, key, mode | ProfileMode);
+          var fiber = createFiber(Profiler, pendingProps, key2, mode | ProfileMode);
           fiber.elementType = REACT_PROFILER_TYPE;
           fiber.lanes = lanes;
           {
@@ -22453,20 +22453,20 @@ var require_react_dom_development = __commonJS({
           }
           return fiber;
         }
-        function createFiberFromSuspense(pendingProps, mode, lanes, key) {
-          var fiber = createFiber(SuspenseComponent, pendingProps, key, mode);
+        function createFiberFromSuspense(pendingProps, mode, lanes, key2) {
+          var fiber = createFiber(SuspenseComponent, pendingProps, key2, mode);
           fiber.elementType = REACT_SUSPENSE_TYPE;
           fiber.lanes = lanes;
           return fiber;
         }
-        function createFiberFromSuspenseList(pendingProps, mode, lanes, key) {
-          var fiber = createFiber(SuspenseListComponent, pendingProps, key, mode);
+        function createFiberFromSuspenseList(pendingProps, mode, lanes, key2) {
+          var fiber = createFiber(SuspenseListComponent, pendingProps, key2, mode);
           fiber.elementType = REACT_SUSPENSE_LIST_TYPE;
           fiber.lanes = lanes;
           return fiber;
         }
-        function createFiberFromOffscreen(pendingProps, mode, lanes, key) {
-          var fiber = createFiber(OffscreenComponent, pendingProps, key, mode);
+        function createFiberFromOffscreen(pendingProps, mode, lanes, key2) {
+          var fiber = createFiber(OffscreenComponent, pendingProps, key2, mode);
           fiber.elementType = REACT_OFFSCREEN_TYPE;
           fiber.lanes = lanes;
           var primaryChildInstance = {
@@ -22609,15 +22609,15 @@ var require_react_dom_development = __commonJS({
           return root3;
         }
         var ReactVersion = "18.3.1";
-        function createPortal(children, containerInfo, implementation) {
-          var key = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : null;
+        function createPortal2(children, containerInfo, implementation) {
+          var key2 = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : null;
           {
-            checkKeyStringCoercion(key);
+            checkKeyStringCoercion(key2);
           }
           return {
             // This tag allow us to uniquely identify this as a React Portal
             $$typeof: REACT_PORTAL_TYPE,
-            key: key == null ? null : "" + key,
+            key: key2 == null ? null : "" + key2,
             children,
             containerInfo,
             implementation
@@ -22845,17 +22845,17 @@ var require_react_dom_development = __commonJS({
         var setSuspenseHandler = null;
         {
           var copyWithDeleteImpl = function(obj, path, index2) {
-            var key = path[index2];
+            var key2 = path[index2];
             var updated = isArray(obj) ? obj.slice() : assign({}, obj);
             if (index2 + 1 === path.length) {
               if (isArray(updated)) {
-                updated.splice(key, 1);
+                updated.splice(key2, 1);
               } else {
-                delete updated[key];
+                delete updated[key2];
               }
               return updated;
             }
-            updated[key] = copyWithDeleteImpl(obj[key], path, index2 + 1);
+            updated[key2] = copyWithDeleteImpl(obj[key2], path, index2 + 1);
             return updated;
           };
           var copyWithDelete = function(obj, path) {
@@ -22901,9 +22901,9 @@ var require_react_dom_development = __commonJS({
             if (index2 >= path.length) {
               return value;
             }
-            var key = path[index2];
+            var key2 = path[index2];
             var updated = isArray(obj) ? obj.slice() : assign({}, obj);
-            updated[key] = copyWithSetImpl(obj[key], path, index2 + 1, value);
+            updated[key2] = copyWithSetImpl(obj[key2], path, index2 + 1, value);
             return updated;
           };
           var copyWithSet = function(obj, path, value) {
@@ -23462,11 +23462,11 @@ var require_react_dom_development = __commonJS({
         setRestoreImplementation(restoreControlledState$3);
         setBatchingImplementation(batchedUpdates$1, discreteUpdates, flushSync);
         function createPortal$1(children, container) {
-          var key = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : null;
+          var key2 = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : null;
           if (!isValidContainer(container)) {
             throw new Error("Target container is not a DOM element.");
           }
-          return createPortal(children, container, null, key);
+          return createPortal2(children, container, null, key2);
         }
         function renderSubtreeIntoContainer(parentComponent, element, containerNode, callback) {
           return unstable_renderSubtreeIntoContainer(parentComponent, element, containerNode, callback);
@@ -24000,7 +24000,7 @@ var require_react_jsx_runtime_development = __commonJS({
             }
           }
         }
-        function checkPropTypes(typeSpecs, values, location, componentName, element) {
+        function checkPropTypes(typeSpecs, values, location2, componentName, element) {
           {
             var has = Function.call.bind(hasOwnProperty);
             for (var typeSpecName in typeSpecs) {
@@ -24008,23 +24008,23 @@ var require_react_jsx_runtime_development = __commonJS({
                 var error$1 = void 0;
                 try {
                   if (typeof typeSpecs[typeSpecName] !== "function") {
-                    var err = Error((componentName || "React class") + ": " + location + " type `" + typeSpecName + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof typeSpecs[typeSpecName] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`.");
+                    var err = Error((componentName || "React class") + ": " + location2 + " type `" + typeSpecName + "` is invalid; it must be a function, usually from the `prop-types` package, but received `" + typeof typeSpecs[typeSpecName] + "`.This often happens because of typos such as `PropTypes.function` instead of `PropTypes.func`.");
                     err.name = "Invariant Violation";
                     throw err;
                   }
-                  error$1 = typeSpecs[typeSpecName](values, typeSpecName, componentName, location, null, "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED");
+                  error$1 = typeSpecs[typeSpecName](values, typeSpecName, componentName, location2, null, "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED");
                 } catch (ex) {
                   error$1 = ex;
                 }
                 if (error$1 && !(error$1 instanceof Error)) {
                   setCurrentlyValidatingElement(element);
-                  error("%s: type specification of %s `%s` is invalid; the type checker function must return `null` or an `Error` but returned a %s. You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument).", componentName || "React class", location, typeSpecName, typeof error$1);
+                  error("%s: type specification of %s `%s` is invalid; the type checker function must return `null` or an `Error` but returned a %s. You may have forgotten to pass an argument to the type checker creator (arrayOf, instanceOf, objectOf, oneOf, oneOfType, and shape all require an argument).", componentName || "React class", location2, typeSpecName, typeof error$1);
                   setCurrentlyValidatingElement(null);
                 }
                 if (error$1 instanceof Error && !(error$1.message in loggedTypeFailures)) {
                   loggedTypeFailures[error$1.message] = true;
                   setCurrentlyValidatingElement(element);
-                  error("Failed %s type: %s", location, error$1.message);
+                  error("Failed %s type: %s", location2, error$1.message);
                   setCurrentlyValidatingElement(null);
                 }
               }
@@ -24139,13 +24139,13 @@ var require_react_jsx_runtime_development = __commonJS({
             });
           }
         }
-        var ReactElement = function(type, key, ref, self, source, owner, props) {
+        var ReactElement = function(type, key2, ref, self, source, owner, props) {
           var element = {
             // This tag allows us to uniquely identify this as a React Element
             $$typeof: REACT_ELEMENT_TYPE,
             // Built-in properties that belong on the element
             type,
-            key,
+            key: key2,
             ref,
             props,
             // Record the component responsible for creating this element.
@@ -24182,19 +24182,19 @@ var require_react_jsx_runtime_development = __commonJS({
           {
             var propName;
             var props = {};
-            var key = null;
+            var key2 = null;
             var ref = null;
             if (maybeKey !== void 0) {
               {
                 checkKeyStringCoercion(maybeKey);
               }
-              key = "" + maybeKey;
+              key2 = "" + maybeKey;
             }
             if (hasValidKey(config)) {
               {
                 checkKeyStringCoercion(config.key);
               }
-              key = "" + config.key;
+              key2 = "" + config.key;
             }
             if (hasValidRef(config)) {
               ref = config.ref;
@@ -24213,16 +24213,16 @@ var require_react_jsx_runtime_development = __commonJS({
                 }
               }
             }
-            if (key || ref) {
+            if (key2 || ref) {
               var displayName = typeof type === "function" ? type.displayName || type.name || "Unknown" : type;
-              if (key) {
+              if (key2) {
                 defineKeyPropWarningGetter(props, displayName);
               }
               if (ref) {
                 defineRefPropWarningGetter(props, displayName);
               }
             }
-            return ReactElement(type, key, ref, self, source, ReactCurrentOwner.current, props);
+            return ReactElement(type, key2, ref, self, source, ReactCurrentOwner.current, props);
           }
         }
         var ReactCurrentOwner$1 = ReactSharedInternals.ReactCurrentOwner;
@@ -24366,10 +24366,10 @@ var require_react_jsx_runtime_development = __commonJS({
           {
             var keys = Object.keys(fragment.props);
             for (var i = 0; i < keys.length; i++) {
-              var key = keys[i];
-              if (key !== "children" && key !== "key") {
+              var key2 = keys[i];
+              if (key2 !== "children" && key2 !== "key") {
                 setCurrentlyValidatingElement$1(fragment);
-                error("Invalid prop `%s` supplied to `React.Fragment`. React.Fragment can only have `key` and `children` props.", key);
+                error("Invalid prop `%s` supplied to `React.Fragment`. React.Fragment can only have `key` and `children` props.", key2);
                 setCurrentlyValidatingElement$1(null);
                 break;
               }
@@ -24382,7 +24382,7 @@ var require_react_jsx_runtime_development = __commonJS({
           }
         }
         var didWarnAboutKeySpread = {};
-        function jsxWithValidation(type, props, key, isStaticChildren, source, self) {
+        function jsxWithValidation(type, props, key2, isStaticChildren, source, self) {
           {
             var validType = isValidElementType(type);
             if (!validType) {
@@ -24409,7 +24409,7 @@ var require_react_jsx_runtime_development = __commonJS({
               }
               error("React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: %s.%s", typeString, info);
             }
-            var element = jsxDEV(type, props, key, source, self);
+            var element = jsxDEV(type, props, key2, source, self);
             if (element == null) {
               return element;
             }
@@ -24454,21 +24454,21 @@ var require_react_jsx_runtime_development = __commonJS({
             return element;
           }
         }
-        function jsxWithValidationStatic(type, props, key) {
+        function jsxWithValidationStatic(type, props, key2) {
           {
-            return jsxWithValidation(type, props, key, true);
+            return jsxWithValidation(type, props, key2, true);
           }
         }
-        function jsxWithValidationDynamic(type, props, key) {
+        function jsxWithValidationDynamic(type, props, key2) {
           {
-            return jsxWithValidation(type, props, key, false);
+            return jsxWithValidation(type, props, key2, false);
           }
         }
-        var jsx32 = jsxWithValidationDynamic;
-        var jsxs27 = jsxWithValidationStatic;
+        var jsx33 = jsxWithValidationDynamic;
+        var jsxs28 = jsxWithValidationStatic;
         exports.Fragment = REACT_FRAGMENT_TYPE;
-        exports.jsx = jsx32;
-        exports.jsxs = jsxs27;
+        exports.jsx = jsx33;
+        exports.jsxs = jsxs28;
       })();
     }
   }
@@ -24554,20 +24554,20 @@ function warning(cond, message) {
 function createKey() {
   return Math.random().toString(36).substring(2, 10);
 }
-function getHistoryState(location, index) {
+function getHistoryState(location2, index) {
   return {
-    usr: location.state,
-    key: location.key,
+    usr: location2.state,
+    key: location2.key,
     idx: index,
-    masked: location.mask ? {
-      pathname: location.pathname,
-      search: location.search,
-      hash: location.hash
+    masked: location2.mask ? {
+      pathname: location2.pathname,
+      search: location2.search,
+      hash: location2.hash
     } : void 0
   };
 }
-function createLocation(current, to, state = null, key, mask) {
-  let location = {
+function createLocation(current, to, state = null, key2, mask) {
+  let location2 = {
     pathname: typeof current === "string" ? current : current.pathname,
     search: "",
     hash: "",
@@ -24577,10 +24577,10 @@ function createLocation(current, to, state = null, key, mask) {
     // full Locations now and avoid the need to run through this flow at all
     // But that's a pretty big refactor to the current test suite so going to
     // keep as is for the time being and just let any incoming keys take precedence
-    key: to && to.key || key || createKey(),
+    key: to && to.key || key2 || createKey(),
     mask
   };
-  return location;
+  return location2;
 }
 function createPath({
   pathname = "/",
@@ -24637,11 +24637,11 @@ function getUrlBasedHistory(getLocation, createHref2, validateLocation, options 
   }
   function push(to, state) {
     action = "PUSH";
-    let location = isLocation(to) ? to : createLocation(history.location, to, state);
-    if (validateLocation) validateLocation(location, to);
+    let location2 = isLocation(to) ? to : createLocation(history.location, to, state);
+    if (validateLocation) validateLocation(location2, to);
     index = getIndex() + 1;
-    let historyState = getHistoryState(location, index);
-    let url = history.createHref(location.mask || location);
+    let historyState = getHistoryState(location2, index);
+    let url = history.createHref(location2.mask || location2);
     try {
       globalHistory.pushState(historyState, "", url);
     } catch (error) {
@@ -24656,11 +24656,11 @@ function getUrlBasedHistory(getLocation, createHref2, validateLocation, options 
   }
   function replace2(to, state) {
     action = "REPLACE";
-    let location = isLocation(to) ? to : createLocation(history.location, to, state);
-    if (validateLocation) validateLocation(location, to);
+    let location2 = isLocation(to) ? to : createLocation(history.location, to, state);
+    if (validateLocation) validateLocation(location2, to);
     index = getIndex();
-    let historyState = getHistoryState(location, index);
-    let url = history.createHref(location.mask || location);
+    let historyState = getHistoryState(location2, index);
+    let url = history.createHref(location2.mask || location2);
     globalHistory.replaceState(historyState, "", url);
     if (v5Compat && listener) {
       listener({ action, location: history.location, delta: 0 });
@@ -24746,9 +24746,9 @@ function isExplicitUrl(destination, target) {
 }
 function validateDocumentNavigationTarget(destination) {
   let normalized = destination.replace(/[\t\n\r]/g, "");
-  let start = 0;
-  while (normalized.charCodeAt(start) <= 32) start++;
-  normalized = normalized.slice(start);
+  let start2 = 0;
+  while (normalized.charCodeAt(start2) <= 32) start2++;
+  normalized = normalized.slice(start2);
   if (!ABSOLUTE_URL_REGEX.test(normalized)) return;
   let target;
   try {
@@ -24785,8 +24785,8 @@ function matchRoutes(routes, locationArg, basename = "/") {
   return matchRoutesImpl(routes, locationArg, basename, false);
 }
 function matchRoutesImpl(routes, locationArg, basename, allowPartial, precomputedBranches) {
-  let location = typeof locationArg === "string" ? parsePath(locationArg) : locationArg;
-  let pathname = stripBasename(location.pathname || "/", basename);
+  let location2 = typeof locationArg === "string" ? parsePath(locationArg) : locationArg;
+  let pathname = stripBasename(location2.pathname || "/", basename);
   if (pathname == null) {
     return null;
   }
@@ -25311,9 +25311,9 @@ var invalidProtocols = [
   // eslint-disable-next-line no-script-url
   "javascript:"
 ];
-function hasInvalidProtocol(location) {
+function hasInvalidProtocol(location2) {
   try {
-    return invalidProtocols.includes(new URL(location).protocol);
+    return invalidProtocols.includes(new URL(location2).protocol);
   } catch {
     return false;
   }
@@ -25525,18 +25525,18 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     );
   }
   let locationFromContext = useLocation();
-  let location;
+  let location2;
   if (locationArg) {
     let parsedLocationArg = typeof locationArg === "string" ? parsePath(locationArg) : locationArg;
     invariant(
       parentPathnameBase === "/" || parsedLocationArg.pathname?.startsWith(parentPathnameBase),
       `When overriding the location using \`<Routes location>\` or \`useRoutes(routes, location)\`, the location pathname must begin with the portion of the URL pathname that was matched by all parent routes. The current pathname base is "${parentPathnameBase}" but pathname "${parsedLocationArg.pathname}" was given in the \`location\` prop.`
     );
-    location = parsedLocationArg;
+    location2 = parsedLocationArg;
   } else {
-    location = locationFromContext;
+    location2 = locationFromContext;
   }
-  let pathname = location.pathname || "/";
+  let pathname = location2.pathname || "/";
   let remainingPathname = pathname;
   if (parentPathnameBase !== "/") {
     let parentSegments = parentPathnameBase.replace(/^\//, "").split("/");
@@ -25555,11 +25555,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
   if (ENABLE_DEV_WARNINGS) {
     warning(
       parentRoute || matches != null,
-      `No routes matched location "${location.pathname}${location.search}${location.hash}" `
+      `No routes matched location "${location2.pathname}${location2.search}${location2.hash}" `
     );
     warning(
       matches == null || matches[matches.length - 1].route.element !== void 0 || matches[matches.length - 1].route.Component !== void 0 || matches[matches.length - 1].route.lazy !== void 0,
-      `Matched leaf route at location "${location.pathname}${location.search}${location.hash}" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an "empty" page.`
+      `Matched leaf route at location "${location2.pathname}${location2.search}${location2.hash}" does not have an element or Component. This means it will render an <Outlet /> with a null value by default resulting in an "empty" page.`
     );
   }
   let renderedMatches = _renderMatches(
@@ -25603,7 +25603,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
             state: null,
             key: "default",
             mask: void 0,
-            ...location
+            ...location2
           },
           navigationType: "POP"
           /* Pop */
@@ -25964,9 +25964,9 @@ function useNavigateStable() {
   return navigate;
 }
 var alreadyWarned = {};
-function warningOnce(key, cond, message) {
-  if (!cond && !alreadyWarned[key]) {
-    alreadyWarned[key] = true;
+function warningOnce(key2, cond, message) {
+  if (!cond && !alreadyWarned[key2]) {
+    alreadyWarned[key2] = true;
     warning(false, message);
   }
 }
@@ -26065,7 +26065,7 @@ function Router({
     search = "",
     hash = "",
     state = null,
-    key = "default",
+    key: key2 = "default",
     mask
   } = locationProp;
   let locationContext = React3.useMemo(() => {
@@ -26079,12 +26079,12 @@ function Router({
         search,
         hash,
         state,
-        key,
+        key: key2,
         mask
       },
       navigationType
     };
-  }, [basename, pathname, search, hash, state, key, navigationType, mask]);
+  }, [basename, pathname, search, hash, state, key2, navigationType, mask]);
   warning(
     locationContext != null,
     `<Router basename="${basename}"> is not able to match the URL "${pathname}${search}${hash}" because it does not start with the basename, so the <Router> won't render anything.`
@@ -26096,9 +26096,9 @@ function Router({
 }
 function Routes({
   children,
-  location
+  location: location2
 }) {
-  return useRoutes(createRoutesFromChildren(children), location);
+  return useRoutes(createRoutesFromChildren(children), location2);
 }
 function createRoutesFromChildren(children, parentPath = []) {
   let routes = [];
@@ -26175,10 +26175,10 @@ function shouldProcessLinkClick(event, target) {
 }
 function createSearchParams(init = "") {
   return new URLSearchParams(
-    typeof init === "string" || Array.isArray(init) || init instanceof URLSearchParams ? init : Object.keys(init).reduce((memo2, key) => {
-      let value = init[key];
+    typeof init === "string" || Array.isArray(init) || init instanceof URLSearchParams ? init : Object.keys(init).reduce((memo2, key2) => {
+      let value = init[key2];
       return memo2.concat(
-        Array.isArray(value) ? value.map((v) => [key, v]) : [[key, value]]
+        Array.isArray(value) ? value.map((v) => [key2, v]) : [[key2, value]]
       );
     }, [])
   );
@@ -26186,10 +26186,10 @@ function createSearchParams(init = "") {
 function getSearchParamsForLocation(locationSearch, defaultSearchParams) {
   let searchParams = createSearchParams(locationSearch);
   if (defaultSearchParams) {
-    defaultSearchParams.forEach((_, key) => {
-      if (!searchParams.has(key)) {
-        defaultSearchParams.getAll(key).forEach((value) => {
-          searchParams.append(key, value);
+    defaultSearchParams.forEach((_, key2) => {
+      if (!searchParams.has(key2)) {
+        defaultSearchParams.getAll(key2).forEach((value) => {
+          searchParams.append(key2, value);
         });
       }
     });
@@ -26374,7 +26374,7 @@ async function getKeyedPrefetchLinks(matches, manifest, routeModules) {
     )
   );
 }
-function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, location, mode) {
+function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, location2, mode) {
   let isNew = (match, index) => {
     if (!currentMatches[index]) return true;
     return match.route.id !== currentMatches[index].route.id;
@@ -26404,7 +26404,7 @@ function getNewMatchesForLinks(page, nextMatches, currentMatches, manifest, loca
       if (match.route.shouldRevalidate) {
         let routeChoice = match.route.shouldRevalidate({
           currentUrl: new URL(
-            location.pathname + location.search + location.hash,
+            location2.pathname + location2.search + location2.hash,
             window.origin
           ),
           currentParams: currentMatches[0]?.params || {},
@@ -26449,8 +26449,8 @@ function dedupeHrefs(hrefs) {
 function sortKeys(obj) {
   let sorted = {};
   let keys = Object.keys(obj).sort();
-  for (let key of keys) {
-    sorted[key] = obj[key];
+  for (let key2 of keys) {
+    sorted[key2] = obj[key2];
   }
   return sorted;
 }
@@ -26462,10 +26462,10 @@ function dedupeLinkDescriptors(descriptors, preloads) {
     if (alreadyModulePreload) {
       return deduped;
     }
-    let key = JSON.stringify(sortKeys(descriptor));
-    if (!set.has(key)) {
-      set.add(key);
-      deduped.push({ key, link: descriptor });
+    let key2 = JSON.stringify(sortKeys(descriptor));
+    if (!set.has(key2)) {
+      set.add(key2);
+      deduped.push({ key: key2, link: descriptor });
     }
     return deduped;
   }, []);
@@ -26604,11 +26604,11 @@ function RSCPrefetchPageLinksImpl({
   matches: nextMatches,
   ...linkProps
 }) {
-  let location = useLocation();
+  let location2 = useLocation();
   let { future } = useFrameworkContext();
   let { basename } = useDataRouterContext2();
   let dataHrefs = React8.useMemo(() => {
-    if (page === location.pathname + location.search + location.hash) {
+    if (page === location2.pathname + location2.search + location2.hash) {
       return [];
     }
     let url = singleFetchUrl(
@@ -26634,7 +26634,7 @@ function RSCPrefetchPageLinksImpl({
     basename,
     future.v8_trailingSlashAwareDataRequests,
     page,
-    location,
+    location2,
     nextMatches
   ]);
   return /* @__PURE__ */ React8.createElement(React8.Fragment, null, dataHrefs.map((href) => /* @__PURE__ */ React8.createElement("link", { key: href, rel: "prefetch", as: "fetch", href, ...linkProps })));
@@ -26644,7 +26644,7 @@ function PrefetchPageLinksImpl({
   matches: nextMatches,
   ...linkProps
 }) {
-  let location = useLocation();
+  let location2 = useLocation();
   let { future, manifest, routeModules } = useFrameworkContext();
   let { basename } = useDataRouterContext2();
   let { loaderData, matches } = useDataRouterStateContext();
@@ -26654,10 +26654,10 @@ function PrefetchPageLinksImpl({
       nextMatches,
       matches,
       manifest,
-      location,
+      location2,
       "data"
     ),
-    [page, nextMatches, matches, manifest, location]
+    [page, nextMatches, matches, manifest, location2]
   );
   let newMatchesForAssets = React8.useMemo(
     () => getNewMatchesForLinks(
@@ -26665,13 +26665,13 @@ function PrefetchPageLinksImpl({
       nextMatches,
       matches,
       manifest,
-      location,
+      location2,
       "assets"
     ),
-    [page, nextMatches, matches, manifest, location]
+    [page, nextMatches, matches, manifest, location2]
   );
   let dataHrefs = React8.useMemo(() => {
-    if (page === location.pathname + location.search + location.hash) {
+    if (page === location2.pathname + location2.search + location2.hash) {
       return [];
     }
     let routesParams = /* @__PURE__ */ new Set();
@@ -26709,7 +26709,7 @@ function PrefetchPageLinksImpl({
     basename,
     future.v8_trailingSlashAwareDataRequests,
     loaderData,
-    location,
+    location2,
     manifest,
     newMatchesForData,
     nextMatches,
@@ -26721,13 +26721,13 @@ function PrefetchPageLinksImpl({
     [newMatchesForAssets, manifest]
   );
   let keyedPrefetchLinks = useKeyedPrefetchLinks(newMatchesForAssets);
-  return /* @__PURE__ */ React8.createElement(React8.Fragment, null, dataHrefs.map((href) => /* @__PURE__ */ React8.createElement("link", { key: href, rel: "prefetch", as: "fetch", href, ...linkProps })), moduleHrefs.map((href) => /* @__PURE__ */ React8.createElement("link", { key: href, rel: "modulepreload", href, ...linkProps })), keyedPrefetchLinks.map(({ key, link }) => (
+  return /* @__PURE__ */ React8.createElement(React8.Fragment, null, dataHrefs.map((href) => /* @__PURE__ */ React8.createElement("link", { key: href, rel: "prefetch", as: "fetch", href, ...linkProps })), moduleHrefs.map((href) => /* @__PURE__ */ React8.createElement("link", { key: href, rel: "modulepreload", href, ...linkProps })), keyedPrefetchLinks.map(({ key: key2, link }) => (
     // these don't spread `linkProps` because they are full link descriptors
     // already with their own props
     /* @__PURE__ */ React8.createElement(
       "link",
       {
-        key,
+        key: key2,
         nonce: linkProps.nonce,
         ...link,
         crossOrigin: link.crossOrigin ?? linkProps.crossOrigin
@@ -26848,13 +26848,13 @@ var Link = React10.forwardRef(
     let parsed = parseToInfo(to, basename);
     to = parsed.to;
     let href = useHref(to, { relative });
-    let location = useLocation();
+    let location2 = useLocation();
     let maskedHref = null;
     if (mask) {
       let resolved = resolveTo(
         mask,
         [],
-        location.mask ? location.mask.pathname : "/",
+        location2.mask ? location2.mask.pathname : "/",
         true
       );
       if (basename !== "/") {
@@ -26918,14 +26918,14 @@ var NavLink = React10.forwardRef(
     ...rest
   }, ref) {
     let path = useResolvedPath(to, { relative: rest.relative });
-    let location = useLocation();
+    let location2 = useLocation();
     let routerState = React10.useContext(DataRouterStateContext);
     let { navigator: navigator2, basename } = React10.useContext(NavigationContext);
     let isTransitioning = routerState != null && // Conditional usage is OK here because the usage of a data router is static
     // eslint-disable-next-line react-hooks/rules-of-hooks
     useViewTransitionState(path) && viewTransition === true;
     let toPathname = navigator2.encodeLocation ? navigator2.encodeLocation(path).pathname : path.pathname;
-    let locationPathname = location.pathname;
+    let locationPathname = location2.pathname;
     let nextLocationPathname = routerState && routerState.navigation && routerState.navigation.location ? routerState.navigation.location.pathname : null;
     if (!caseSensitive) {
       locationPathname = locationPathname.toLowerCase();
@@ -27038,19 +27038,19 @@ function ScrollRestoration({
 }) {
   let remixContext = React10.useContext(FrameworkContext);
   let { basename } = React10.useContext(NavigationContext);
-  let location = useLocation();
+  let location2 = useLocation();
   let matches = useMatches();
   useScrollRestoration({ getKey, storageKey });
   let ssrKey = React10.useMemo(
     () => {
       if (!remixContext || !getKey) return null;
       let userKey = getScrollRestorationKey(
-        location,
+        location2,
         matches,
         basename,
         getKey
       );
-      return userKey !== location.key ? userKey : null;
+      return userKey !== location2.key ? userKey : null;
     },
     // Nah, we only need this the first time for the SSR render
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -27061,8 +27061,8 @@ function ScrollRestoration({
   }
   let restoreScroll = ((storageKey2, restoreKey) => {
     if (!window.history.state || !window.history.state.key) {
-      let key = Math.random().toString(32).slice(2);
-      window.history.replaceState({ key }, "");
+      let key2 = Math.random().toString(32).slice(2);
+      window.history.replaceState({ key: key2 }, "");
     }
     try {
       let positions = JSON.parse(sessionStorage.getItem(storageKey2) || "{}");
@@ -27117,13 +27117,13 @@ function useLinkClickHandler(to, {
   useTransitions
 } = {}) {
   let navigate = useNavigate();
-  let location = useLocation();
+  let location2 = useLocation();
   let path = useResolvedPath(to, { relative });
   return React10.useCallback(
     (event) => {
       if (shouldProcessLinkClick(event, target)) {
         event.preventDefault();
-        let replace2 = replaceProp !== void 0 ? replaceProp : createPath(location) === createPath(path);
+        let replace2 = replaceProp !== void 0 ? replaceProp : createPath(location2) === createPath(path);
         let doNavigate = () => navigate(to, {
           replace: replace2,
           mask,
@@ -27141,7 +27141,7 @@ function useLinkClickHandler(to, {
       }
     },
     [
-      location,
+      location2,
       navigate,
       path,
       replaceProp,
@@ -27164,18 +27164,18 @@ function useSearchParams(defaultInit) {
   );
   let defaultSearchParamsRef = React10.useRef(createSearchParams(defaultInit));
   let hasSetSearchParamsRef = React10.useRef(false);
-  let location = useLocation();
+  let location2 = useLocation();
   let searchParams = React10.useMemo(
     () => (
       // Only merge in the defaults if we haven't yet called setSearchParams.
       // Once we call that we want those to take precedence, otherwise you can't
       // remove a param with setSearchParams({}) if it has an initial value
       getSearchParamsForLocation(
-        location.search,
+        location2.search,
         hasSetSearchParamsRef.current ? null : defaultSearchParamsRef.current
       )
     ),
-    [location.search]
+    [location2.search]
   );
   let navigate = useNavigate();
   let setSearchParams = React10.useCallback(
@@ -27208,8 +27208,8 @@ function useSubmit() {
         basename
       );
       if (options.navigate === false) {
-        let key = options.fetcherKey || getUniqueFetcherId();
-        await routerFetch(key, currentRouteId, options.action || action, {
+        let key2 = options.fetcherKey || getUniqueFetcherId();
+        await routerFetch(key2, currentRouteId, options.action || action, {
           defaultShouldRevalidate: options.defaultShouldRevalidate,
           preventScrollReset: options.preventScrollReset,
           formData,
@@ -27243,9 +27243,9 @@ function useFormAction(action, { relative } = {}) {
   invariant(routeContext, "useFormAction must be used inside a RouteContext");
   let [match] = routeContext.matches.slice(-1);
   let path = { ...useResolvedPath(action ? action : ".", { relative }) };
-  let location = useLocation();
+  let location2 = useLocation();
   if (action == null) {
-    path.search = location.search;
+    path.search = location2.search;
     let params = new URLSearchParams(path.search);
     let indexValues = params.getAll("index");
     let hasNakedIndexParam = indexValues.some((v) => v === "");
@@ -27268,25 +27268,25 @@ function useFormAction(action, { relative } = {}) {
 }
 var SCROLL_RESTORATION_STORAGE_KEY = "react-router-scroll-positions";
 var savedScrollPositions = {};
-function getScrollRestorationKey(location, matches, basename, getKey) {
-  let key = null;
+function getScrollRestorationKey(location2, matches, basename, getKey) {
+  let key2 = null;
   if (getKey) {
     if (basename !== "/") {
-      key = getKey(
+      key2 = getKey(
         {
-          ...location,
-          pathname: stripBasename(location.pathname, basename) || location.pathname
+          ...location2,
+          pathname: stripBasename(location2.pathname, basename) || location2.pathname
         },
         matches
       );
     } else {
-      key = getKey(location, matches);
+      key2 = getKey(location2, matches);
     }
   }
-  if (key == null) {
-    key = location.key;
+  if (key2 == null) {
+    key2 = location2.key;
   }
-  return key;
+  return key2;
 }
 function useScrollRestoration({
   getKey,
@@ -27301,7 +27301,7 @@ function useScrollRestoration({
     /* UseScrollRestoration */
   );
   let { basename } = React10.useContext(NavigationContext);
-  let location = useLocation();
+  let location2 = useLocation();
   let matches = useMatches();
   let navigation = useNavigation();
   React10.useEffect(() => {
@@ -27313,8 +27313,8 @@ function useScrollRestoration({
   usePageHide(
     React10.useCallback(() => {
       if (navigation.state === "idle") {
-        let key = getScrollRestorationKey(location, matches, basename, getKey);
-        savedScrollPositions[key] = window.scrollY;
+        let key2 = getScrollRestorationKey(location2, matches, basename, getKey);
+        savedScrollPositions[key2] = window.scrollY;
       }
       try {
         sessionStorage.setItem(
@@ -27328,7 +27328,7 @@ function useScrollRestoration({
         );
       }
       window.history.scrollRestoration = "auto";
-    }, [navigation.state, getKey, basename, location, matches, storageKey])
+    }, [navigation.state, getKey, basename, location2, matches, storageKey])
   );
   if (typeof document !== "undefined") {
     React10.useLayoutEffect(() => {
@@ -27346,7 +27346,7 @@ function useScrollRestoration({
       let disableScrollRestoration = router?.enableScrollRestoration(
         savedScrollPositions,
         () => window.scrollY,
-        getKey ? (location2, matches2) => getScrollRestorationKey(location2, matches2, basename, getKey) : void 0
+        getKey ? (location22, matches2) => getScrollRestorationKey(location22, matches2, basename, getKey) : void 0
       );
       return () => disableScrollRestoration && disableScrollRestoration();
     }, [router, basename, getKey]);
@@ -27359,9 +27359,9 @@ function useScrollRestoration({
         return;
       }
       try {
-        if (location.hash) {
+        if (location2.hash) {
           let el = document.getElementById(
-            decodeURIComponent(location.hash.slice(1))
+            decodeURIComponent(location2.hash.slice(1))
           );
           if (el) {
             el.scrollIntoView();
@@ -27371,7 +27371,7 @@ function useScrollRestoration({
       } catch {
         warning(
           false,
-          `"${location.hash.slice(
+          `"${location2.hash.slice(
             1
           )}" is not a decodable element ID. The view will not scroll to it.`
         );
@@ -27380,7 +27380,7 @@ function useScrollRestoration({
         return;
       }
       window.scrollTo(0, 0);
-    }, [location, restoreScrollPosition, preventScrollReset]);
+    }, [location2, restoreScrollPosition, preventScrollReset]);
   }
 }
 function usePageHide(callback, options) {
@@ -27413,7 +27413,7 @@ function useViewTransitionState(to, { relative } = {}) {
 }
 
 // src/App.tsx
-var import_react10 = __toESM(require_react(), 1);
+var import_react11 = __toESM(require_react(), 1);
 
 // src/components/layout/Header.tsx
 var import_react3 = __toESM(require_react(), 1);
@@ -27755,66 +27755,208 @@ function Header() {
   ] }) });
 }
 
-// src/components/layout/Footer.tsx
+// src/components/layout/Analytics.tsx
+var import_react4 = __toESM(require_react(), 1);
+var import_react_dom = __toESM(require_react_dom(), 1);
 var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+var key = "ka.analytics.v1";
+var counter = 115348966;
+var host = window;
+function readChoice() {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "null")?.choice;
+    if (value === "allow" || value === "deny") return value;
+  } catch {
+  }
+  return null;
+}
+function start() {
+  if (!host.ym) {
+    const queue = function() {
+      (queue.a ??= []).push(arguments);
+    };
+    queue.l = Date.now();
+    host.ym = queue;
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://mc.yandex.ru/metrika/tag.js?id=" + counter;
+    script.referrerPolicy = "origin";
+    document.head.append(script);
+  }
+  host.ym(counter, "init", {
+    defer: true,
+    webvisor: false,
+    clickmap: false,
+    trackLinks: false,
+    accurateTrackBounce: false,
+    sendTitle: false,
+    referrer: "",
+    url: location.origin + location.pathname
+  });
+}
+function Analytics() {
+  const { pathname } = useLocation();
+  const [choice, setChoice] = (0, import_react4.useState)(readChoice);
+  const [editing, setEditing] = (0, import_react4.useState)(false);
+  const trigger = (0, import_react4.useRef)(null);
+  const panel = (0, import_react4.useRef)(null);
+  const visible = editing || !choice;
+  const enabled = choice === "allow";
+  (0, import_react4.useEffect)(() => {
+    function sync(event) {
+      if (event.key === key || event.key === null) {
+        setChoice(readChoice());
+        setEditing(false);
+      }
+    }
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+  (0, import_react4.useEffect)(() => {
+    if (!enabled) return;
+    start();
+    return () => host.ym?.(counter, "destruct");
+  }, [enabled]);
+  (0, import_react4.useEffect)(() => {
+    if (enabled) host.ym?.(counter, "hit", location.origin + pathname, { referer: "" });
+  }, [enabled, pathname]);
+  (0, import_react4.useEffect)(() => {
+    const node = panel.current;
+    if (!visible || !node) return;
+    if (editing) node.focus({ preventScroll: true });
+    const observer = new ResizeObserver(() => {
+      document.body.style.setProperty("--notice-space", node.offsetHeight + 42 + "px");
+    });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      document.body.style.removeProperty("--notice-space");
+    };
+  }, [visible, editing]);
+  function save(next) {
+    try {
+      localStorage.setItem(key, JSON.stringify({ choice: next, date: (/* @__PURE__ */ new Date()).toISOString() }));
+    } catch {
+    }
+    setChoice(next);
+    if (editing) trigger.current?.focus({ preventScroll: true });
+    setEditing(false);
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      "button",
+      {
+        className: "analytics-settings",
+        ref: trigger,
+        "aria-expanded": visible,
+        onClick: () => setEditing(true),
+        children: "Настройки аналитики"
+      }
+    ),
+    visible && (0, import_react_dom.createPortal)(
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+        "aside",
+        {
+          className: "analytics",
+          "aria-labelledby": "analytics-title",
+          ref: panel,
+          tabIndex: -1,
+          onKeyDown: (e) => {
+            if (e.key === "Escape") save(choice ?? "deny");
+          },
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { id: "analytics-title", children: choice ? enabled ? "Аналитика включена" : "Аналитика отключена" : "Разрешите Яндекс Метрику?" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { children: "С вашего согласия мы используем Яндекс Метрику и файлы cookie, чтобы анализировать посещаемость и улучшать работу сайта." }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: "/analytics-consent.html", target: "_blank", rel: "noreferrer", children: "Текст согласия" }),
+              " · ",
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: "/privacy.html", target: "_blank", rel: "noreferrer", children: "Политика обработки данных" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "analytics-actions", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "button", onClick: () => save("allow"), children: "Разрешить" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { className: "button", onClick: () => save("deny"), children: enabled ? "Отключить" : "Отказаться" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "button",
+              {
+                className: "analytics-close",
+                "aria-label": choice ? "Закрыть без изменений" : "Закрыть без согласия",
+                onClick: () => save(choice ?? "deny"),
+                children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(X, { size: 20 })
+              }
+            )
+          ]
+        }
+      ),
+      document.body
+    )
+  ] });
+}
+
+// src/components/layout/Footer.tsx
+var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
 function Footer() {
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("footer", { className: "footer", id: "contacts", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "container footer__inner", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "footer__row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Brand, { className: "footer__logo" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Nav, { className: "footer__nav" })
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("footer", { className: "footer", id: "contacts", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "container footer__inner", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "footer__row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Brand, { className: "footer__logo" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Nav, { className: "footer__nav" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "footer__row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: tel, children: phone }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: "mailto:" + email, children: email }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "footer__row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: tel, children: phone }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: "mailto:" + email, children: email }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { children: [
         "607657, Нижегородская обл., г. Кстово,",
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("br", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("br", {}),
         "пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4"
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "footer__row", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { className: "footer__legal", children: "© 2026 ООО «Комплексная автоматизация»" }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("small", { className: "footer__legal", children: "ИНН 5250077069 · ОГРН 1225200034399" })
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "footer__row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: "/privacy.html", target: "_blank", rel: "noreferrer", children: "Политика обработки персональных данных" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Analytics, {})
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "footer__row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { className: "footer__legal", children: "© 2026 ООО «Комплексная автоматизация»" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { className: "footer__legal", children: "ИНН 5250077069 · ОГРН 1225200034399" })
     ] })
   ] }) });
 }
 
 // src/components/ui/Button.tsx
-var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
 function Button({
   children,
   href = "#contact"
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Link, { className: "button", to: href, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Link, { className: "button", to: href, children: [
     children,
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ArrowUpRight, { size: 20 })
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowUpRight, { size: 20 })
   ] });
 }
 
 // src/components/blog/ArticleSection.tsx
-var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
 function ArticleSection({ block }) {
   switch (block.type) {
     case "heading":
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "article__heading", children: block.text });
+      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { className: "article__heading", children: block.text });
     case "paragraph":
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: block.text });
+      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: block.text });
     case "cta":
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("aside", { className: "surface-muted article__cta", children: [
-        block.title && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { className: "article__cta-title", children: block.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Button, { href: "/contacts", children: block.text })
+      return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("aside", { className: "surface-muted article__cta", children: [
+        block.title && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "article__cta-title", children: block.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Button, { href: "/contacts", children: block.text })
       ] });
     case "pdf":
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { className: "text-link", href: block.href, target: "_blank", rel: "noreferrer", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(FileText, { size: 19 }),
+      return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("a", { className: "text-link", href: block.href, target: "_blank", rel: "noreferrer", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(FileText, { size: 19 }),
         block.text,
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ArrowUpRight, { size: 16 })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArrowUpRight, { size: 16 })
       ] });
     case "table":
-      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("table", { className: "article__table", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tr", { children: block.headers.map((name, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { className: "article__cell", scope: "col", children: name }, i)) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tbody", { children: block.rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tr", { children: row.map((cell, j) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { className: "article__cell", children: cell }, j)) }, i)) })
+      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("table", { className: "article__table", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("tr", { children: block.headers.map((name, i) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "article__cell", scope: "col", children: name }, i)) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("tbody", { children: block.rows.map((row, i) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("tr", { children: row.map((cell, j) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("td", { className: "article__cell", children: cell }, j)) }, i)) })
       ] }) });
   }
 }
@@ -27922,31 +28064,31 @@ function readArticles(records) {
 var articles = readArticles(articles_default);
 
 // src/pages/ArticlePage.tsx
-var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
 function ArticlePage() {
   const { slug } = useParams();
   const article = articles.find((item) => item.slug === slug);
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "container prose article", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Link, { className: "text-link", to: "/blog", children: "← Все статьи" }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { className: "article__title", children: article?.title ?? "Статья не найдена" }),
-    article?.date && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: article.date }),
-    article?.content.map((block, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ArticleSection, { block }, index))
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "container prose article", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Link, { className: "text-link", to: "/blog", children: "← Все статьи" }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h1", { className: "article__title", children: article?.title ?? "Статья не найдена" }),
+    article?.date && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { children: article.date }),
+    article?.content.map((block, index) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ArticleSection, { block }, index))
   ] });
 }
 
 // src/components/ui/Label.tsx
-var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
 function Label({ children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "section-label", children });
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "section-label", children });
 }
 
 // src/components/sections/Contact.tsx
-var import_react4 = __toESM(require_react(), 1);
-var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+var import_react5 = __toESM(require_react(), 1);
+var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
 function Contact({ standalone = false }) {
   const Title = standalone ? "h1" : "h2";
-  const [draft, setDraft] = (0, import_react4.useState)("");
-  const [copied, setCopied] = (0, import_react4.useState)(false);
+  const [draft, setDraft] = (0, import_react5.useState)("");
+  const [copied, setCopied] = (0, import_react5.useState)(false);
   function prepare(e) {
     e.preventDefault();
     const data3 = new FormData(e.currentTarget);
@@ -27960,16 +28102,16 @@ function Contact({ standalone = false }) {
       ].join("\n")
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("section", { id: "contact", className: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "container layout-split", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "contact__intro", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Label, { children: "Консультация" }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Title, { className: "section-heading", children: standalone ? "Контакты" : "Обсудим ваш проект?" }),
-      standalone && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "contact__text", children: "607657, Нижегородская обл., г. Кстово, пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4" }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "contact__text", children: "Расскажите, что нужно спроектировать или изменить на предприятии. Инженер подскажет, какие исходные данные понадобятся для оценки работ." }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "contact__link", href: tel, children: phone }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("a", { className: "contact__link", href: "mailto:" + email, children: email })
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { id: "contact", className: "contact", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "container layout-split", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "contact__intro", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "Консультация" }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Title, { className: "section-heading", children: standalone ? "Контакты" : "Обсудим ваш проект?" }),
+      standalone && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "contact__text", children: "607657, Нижегородская обл., г. Кстово, пр-т Капитана Рачкова, д. 21, пом. 2, оф. 4" }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "contact__text", children: "Расскажите, что нужно спроектировать или изменить на предприятии. Инженер подскажет, какие исходные данные понадобятся для оценки работ." }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { className: "contact__link", href: tel, children: phone }),
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { className: "contact__link", href: "mailto:" + email, children: email })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
       "form",
       {
         className: "contact__form",
@@ -27979,9 +28121,9 @@ function Contact({ standalone = false }) {
           setCopied(false);
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "contact__field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "contact__field", children: [
             "Ваше имя",
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
               "input",
               {
                 name: "name",
@@ -27992,9 +28134,9 @@ function Contact({ standalone = false }) {
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "contact__field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "contact__field", children: [
             "Телефон или электронная почта",
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
               "input",
               {
                 name: "contact",
@@ -28005,36 +28147,41 @@ function Contact({ standalone = false }) {
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "contact__field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "contact__field", children: [
             "Предприятие ",
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: "необязательно" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("input", { name: "company", autoComplete: "organization", maxLength: 120 })
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("small", { children: "необязательно" }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("input", { name: "company", autoComplete: "organization", maxLength: 120 })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "contact__field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "contact__field", children: [
             "Задача ",
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: "необязательно" }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("textarea", { name: "task", rows: 3, maxLength: 500 })
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("small", { children: "необязательно" }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("textarea", { name: "task", rows: 3, maxLength: 500 })
           ] }),
-          !draft ? /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { className: "button", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("small", { children: [
+            "Данные остаются в браузере до открытия почты или копирования текста.",
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: "/privacy.html", target: "_blank", rel: "noreferrer", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("u", { children: "Политика обработки персональных данных" }) })
+          ] }),
+          !draft ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { className: "button", children: [
               "Подготовить заявку ",
-              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ArrowUpRight, {})
+              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowUpRight, {})
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("small", { children: "Заявка откроется для проверки. Вы отправите её через свою почту." })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "contact__draft", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "contact__text", children: draft }),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("small", { children: "Заявка откроется для проверки. Вы отправите её через свою почту." })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "contact__draft", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "contact__text", children: draft }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
               "a",
               {
                 className: "button",
                 href: "mailto:" + email + "?subject=" + encodeURIComponent("Консультация по проектированию") + "&body=" + encodeURIComponent(draft),
                 children: [
                   "Открыть почту ",
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ArrowUpRight, {})
+                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowUpRight, {})
                 ]
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
               "button",
               {
                 className: "text-link contact__copy",
@@ -28048,12 +28195,12 @@ function Contact({ standalone = false }) {
                   }
                 },
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Copy, { size: 16 }),
+                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Copy, { size: 16 }),
                   copied ? "Скопировано" : "Скопировать текст"
                 ]
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("small", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("small", { children: [
               "Чтобы заявка дошла до инженера, отправьте письмо на ",
               email,
               "."
@@ -28066,31 +28213,31 @@ function Contact({ standalone = false }) {
 }
 
 // src/pages/BlogPage.tsx
-var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
 function BlogPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "container prose blog", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Label, { children: "Публикации" }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h1", { children: "Блог" }),
-      articles.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Публикаций пока нет." }),
-      articles.map((article) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "container prose blog", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Label, { children: "Публикации" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h1", { children: "Блог" }),
+      articles.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Публикаций пока нет." }),
+      articles.map((article) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
         Link,
         {
           className: article.image ? "blog-card blog-card--illustrated layout-split" : "blog-card",
           style: article.image ? void 0 : { display: "block" },
           to: "/blog/" + article.slug,
           children: [
-            article.image && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("img", { className: "blog-card__image", src: article.image, alt: "", loading: "lazy" }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Label, { children: [
+            article.image && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("img", { className: "blog-card__image", src: article.image, alt: "", loading: "lazy" }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Label, { children: [
                 article.category,
                 article.date && " · " + article.date
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { className: "blog-card__title", children: article.title }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: article.description }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "text-link", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h2", { className: "blog-card__title", children: article.title }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: article.description }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "text-link", children: [
                 "Читать статью ",
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ArrowRight, { size: 18 })
+                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ArrowRight, { size: 18 })
               ] })
             ] })
           ]
@@ -28098,64 +28245,64 @@ function BlogPage() {
         article.slug
       ))
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Contact, {})
-  ] });
-}
-
-// src/pages/CompanyPage.tsx
-var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
-function CompanyPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { className: "company-hero", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "container company-hero__inner", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Label, { children: "О компании" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("h1", { className: "company-hero__title", children: [
-        "Комплексная",
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("br", {}),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("em", { children: "автоматизация" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Мы — проектная компания из Кстова Нижегородской области. Разрабатываем системы управления для новых и действующих производств, включая опасные промышленные объекты." }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "action-group company-hero__actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Button, { href: "/contacts", children: "Обсудить задачу" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Link, { to: "/projects", children: [
-          "Наши проекты ",
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ArrowRight, { size: 19 })
-        ] })
-      ] })
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("section", { className: "container layout-split prose company", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Label, { children: "Подход" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h2", { children: "Как мы работаем" })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "Изучаем производство" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Обсуждаем с инженерами предприятия, какие процессы нужно автоматизировать. При реконструкции уточняем, какое оборудование останется в работе и как подключить к нему новые системы." }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "Сравниваем варианты" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Для каждого варианта оцениваем состав оборудования, объём монтажа и затраты на эксплуатацию. Объясняем, как выбранная схема повлияет на проект и его стоимость." }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "Готовим документацию" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "Разрабатываем проектную и рабочую документацию, пишем прикладные программы для АСУ ТП. При необходимости ведём авторский надзор." }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Link, { className: "text-link", to: "/documents", children: [
-          "Документы и квалификация ",
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ArrowUpRight, { size: 18 })
-        ] })
-      ] })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("section", { className: "surface-muted company-quote", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "container", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Label, { children: "Девиз компании" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("blockquote", { className: "company-quote__text", children: "«Находить самые оптимальные с технической, экономической и юридической точек зрения решения для выполнения задач заказчика»." })
-    ] }) }),
     /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Contact, {})
   ] });
 }
 
-// src/pages/ContactsPage.tsx
+// src/pages/CompanyPage.tsx
 var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
+function CompanyPage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("section", { className: "company-hero", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "container company-hero__inner", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Label, { children: "О компании" }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("h1", { className: "company-hero__title", children: [
+        "Комплексная",
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("br", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("em", { children: "автоматизация" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: "Мы — проектная компания из Кстова Нижегородской области. Разрабатываем системы управления для новых и действующих производств, включая опасные промышленные объекты." }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "action-group company-hero__actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Button, { href: "/contacts", children: "Обсудить задачу" }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Link, { to: "/projects", children: [
+          "Наши проекты ",
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ArrowRight, { size: 19 })
+        ] })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("section", { className: "container layout-split prose company", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Label, { children: "Подход" }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h2", { children: "Как мы работаем" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "Изучаем производство" }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: "Обсуждаем с инженерами предприятия, какие процессы нужно автоматизировать. При реконструкции уточняем, какое оборудование останется в работе и как подключить к нему новые системы." }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "Сравниваем варианты" }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: "Для каждого варианта оцениваем состав оборудования, объём монтажа и затраты на эксплуатацию. Объясняем, как выбранная схема повлияет на проект и его стоимость." }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "Готовим документацию" }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: "Разрабатываем проектную и рабочую документацию, пишем прикладные программы для АСУ ТП. При необходимости ведём авторский надзор." }),
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Link, { className: "text-link", to: "/documents", children: [
+          "Документы и квалификация ",
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ArrowUpRight, { size: 18 })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("section", { className: "surface-muted company-quote", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "container", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Label, { children: "Девиз компании" }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("blockquote", { className: "company-quote__text", children: "«Находить самые оптимальные с технической, экономической и юридической точек зрения решения для выполнения задач заказчика»." })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Contact, {})
+  ] });
+}
+
+// src/pages/ContactsPage.tsx
+var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
 function ContactsPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Contact, { standalone: true });
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Contact, { standalone: true });
 }
 
 // src/components/sections/Documents.tsx
-var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
 var docs = [
   ["sro.pdf", "Выписка из реестра членов СРО"],
   [
@@ -28172,17 +28319,17 @@ var docs = [
 ];
 function Documents({ standalone = false }) {
   const Title = standalone ? "h1" : "h2";
-  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("section", { id: "docs", className: "surface-muted documents", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "container layout-split", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Label, { children: "СРО и достижения" }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Title, { className: "section-heading", children: "Документы и квалификация" }),
-      !standalone && /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(Link, { className: "text-link documents__info", to: "/documents", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("section", { id: "docs", className: "surface-muted documents", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "container layout-split", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Label, { children: "СРО и достижения" }),
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Title, { className: "section-heading", children: "Документы и квалификация" }),
+      !standalone && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(Link, { className: "text-link documents__info", to: "/documents", children: [
         "О документах ",
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(ArrowUpRight, { className: "documents__link-icon", size: 18 })
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(ArrowUpRight, { className: "documents__link-icon", size: 18 })
       ] }),
-      standalone && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "documents__info", children: "Выписка из реестра относится к организации. Уведомление, свидетельства и сертификат подтверждают квалификацию и обучение специалиста. Каждый файл открывается в новой вкладке." })
+      standalone && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "documents__info", children: "Выписка из реестра относится к организации. Уведомление, свидетельства и сертификат подтверждают квалификацию и обучение специалиста. Каждый файл открывается в новой вкладке." })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { children: docs.map(([src, name]) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { children: docs.map(([src, name]) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
       "a",
       {
         className: "documents__item",
@@ -28190,10 +28337,10 @@ function Documents({ standalone = false }) {
         target: "_blank",
         rel: "noreferrer",
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(FileText, { className: "documents__icon" }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: name }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("small", { className: "documents__format", children: src.split(".")[1].toUpperCase() }),
-          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(ArrowUpRight, { className: "documents__arrow" })
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(FileText, { className: "documents__icon" }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("b", { children: name }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("small", { className: "documents__format", children: src.split(".")[1].toUpperCase() }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(ArrowUpRight, { className: "documents__arrow" })
         ]
       },
       src
@@ -28202,31 +28349,31 @@ function Documents({ standalone = false }) {
 }
 
 // src/pages/DocumentsPage.tsx
-var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
 function DocumentsPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Documents, { standalone: true }),
-    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Contact, {})
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Documents, { standalone: true }),
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Contact, {})
   ] });
 }
 
 // src/components/sections/Hero.tsx
-var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
 function Hero() {
-  return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("section", { className: "hero", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "container hero__inner", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Label, { children: "Инженерное проектирование" }),
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("h1", { className: "hero__title", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("section", { className: "hero", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "container hero__inner", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Label, { children: "Инженерное проектирование" }),
+    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("h1", { className: "hero__title", children: [
       "Автоматизация",
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("br", {}),
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("br", {}),
       "промышленных",
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("br", {}),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("em", { children: "предприятий" })
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("br", {}),
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("em", { children: "предприятий" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "hero__description", children: "Проектируем системы управления и безопасности для нефтебаз, НПЗ и других опасных производственных объектов." }),
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "action-group hero__actions", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Button, { children: "Получить консультацию" }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("a", { href: "#projects", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(MapPinned, { size: 21 }),
+    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "hero__description", children: "Проектируем системы управления и безопасности для нефтебаз, НПЗ и других опасных производственных объектов." }),
+    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "action-group hero__actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Button, { children: "Получить консультацию" }),
+      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("a", { href: "#projects", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(MapPinned, { size: 21 }),
         "Карта проектов"
       ] })
     ] })
@@ -28234,11 +28381,11 @@ function Hero() {
 }
 
 // src/hooks/useInView.ts
-var import_react5 = __toESM(require_react(), 1);
+var import_react6 = __toESM(require_react(), 1);
 function useInView() {
-  const ref = (0, import_react5.useRef)(null);
-  const [visible, setVisible] = (0, import_react5.useState)(false);
-  (0, import_react5.useEffect)(() => {
+  const ref = (0, import_react6.useRef)(null);
+  const [visible, setVisible] = (0, import_react6.useState)(false);
+  (0, import_react6.useEffect)(() => {
     const element = ref.current;
     if (!element) return;
     const observer = new IntersectionObserver(
@@ -28654,8 +28801,8 @@ var points = cities_default;
 var data2 = projects_default;
 var projects = data2.map((project) => {
   const point = points.find((city) => city.id === project.cityId);
-  const location = [point?.name, project.locality].filter(Boolean).join(" · ");
-  return { ...project, point, location };
+  const location2 = [point?.name, project.locality].filter(Boolean).join(" · ");
+  return { ...project, point, location: location2 };
 });
 var mapped = projects.filter((project) => project.point);
 var markers = points.map((point) => ({
@@ -28664,7 +28811,7 @@ var markers = points.map((point) => ({
 })).filter((marker) => marker.group.length > 0);
 
 // src/components/sections/ProjectStats.tsx
-var import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
 var total = projects.length;
 var modernized = projects.filter(
   (p) => p.kind.startsWith("Модернизация")
@@ -28674,12 +28821,12 @@ var percent = Math.round(modernized / total * 100);
 var starts = projects.map((p) => p.dates.slice(3, 7));
 var years = [...new Set(starts)].sort().map((year) => ({
   year,
-  count: starts.filter((start) => start === year).length
+  count: starts.filter((start2) => start2 === year).length
 }));
 var peak = Math.max(...years.map((item) => item.count));
 function ProjectStats() {
   const { ref, visible } = useInView();
-  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
     "div",
     {
       className: "stats",
@@ -28688,41 +28835,41 @@ function ProjectStats() {
       role: "group",
       "aria-label": "Опыт компании",
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { className: "stats__item", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { className: "stats__caption", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { className: "stats__value", children: total }),
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("figure", { className: "stats__item", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("figcaption", { className: "stats__caption", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("strong", { className: "stats__value", children: total }),
             "Проекты по году начала"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "stats__years", children: years.map(({ year, count }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "stats__year", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "stats__years", children: years.map(({ year, count }) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "stats__year", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
               "div",
               {
                 className: "stats__column",
                 style: { height: count / peak * 100 + "%" },
-                children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("b", { className: "stats__count", children: count })
+                children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("b", { className: "stats__count", children: count })
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("small", { className: "stats__year-label", children: year })
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("small", { className: "stats__year-label", children: year })
           ] }, year)) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { className: "stats__item", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { className: "stats__caption", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("strong", { className: "stats__value", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("figure", { className: "stats__item", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("figcaption", { className: "stats__caption", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("strong", { className: "stats__value", children: [
               percent,
               "%"
             ] }),
             "Модернизация объектов",
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("br", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("small", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("br", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("small", { children: [
               modernized,
               " из ",
               total,
               " проектов"
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("svg", { viewBox: "0 0 80 80", "aria-hidden": "true", className: "stats__ring", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", { cx: "40", cy: "40", r: "34" }),
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", { viewBox: "0 0 80 80", "aria-hidden": "true", className: "stats__ring", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", { cx: "40", cy: "40", r: "34" }),
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
               "circle",
               {
                 className: "stats__arc",
@@ -28735,19 +28882,19 @@ function ProjectStats() {
             )
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figure", { className: "stats__item", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("figcaption", { className: "stats__caption", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("strong", { className: "stats__value", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("figure", { className: "stats__item", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("figcaption", { className: "stats__caption", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("strong", { className: "stats__value", children: [
               inHouse,
               " ",
-              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("small", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("small", { children: [
                 "из ",
                 total
               ] })
             ] }),
             "Выполнены полностью своими силами"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "stats__dots", "aria-hidden": "true", children: Array.from({ length: total }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "stats__dots", "aria-hidden": "true", children: Array.from({ length: total }, (_, index) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
             "i",
             {
               className: index < inHouse ? "stats__dot stats__dot--filled" : "stats__dot"
@@ -28761,7 +28908,7 @@ function ProjectStats() {
 }
 
 // src/components/sections/Benefits.tsx
-var import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1);
 var features = [
   {
     icon: MessagesSquare,
@@ -28780,26 +28927,26 @@ var features = [
   }
 ];
 function Benefits() {
-  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("section", { className: "benefits", id: "about", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "container", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Label, { children: "О компании" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "section-header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("h2", { children: "Почему выбирают нас" }),
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(Link, { className: "text-link", to: "/about", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("section", { className: "benefits", id: "about", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "container", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Label, { children: "О компании" }),
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "section-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("h2", { children: "Почему выбирают нас" }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(Link, { className: "text-link", to: "/about", children: [
         "Подробнее о компании ",
-        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(ArrowUpRight, { size: 19 })
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(ArrowUpRight, { size: 19 })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "benefits__grid", children: features.map(({ icon: Icon2, title, text }) => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("article", { className: "benefits__item", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Icon2, { className: "benefits__icon", size: 42, strokeWidth: 1.4 }),
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("h3", { className: "benefits__title", children: title }),
-      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "benefits__description", children: text })
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "benefits__grid", children: features.map(({ icon: Icon2, title, text }) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("article", { className: "benefits__item", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Icon2, { className: "benefits__icon", size: 42, strokeWidth: 1.4 }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("h3", { className: "benefits__title", children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: "benefits__description", children: text })
     ] }, title)) })
   ] }) });
 }
 
 // src/components/sections/Directions.tsx
-var import_react6 = __toESM(require_react(), 1);
-var import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1);
+var import_react7 = __toESM(require_react(), 1);
+var import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
 var directions = [
   {
     title: "Управление производством",
@@ -28824,16 +28971,16 @@ var directions = [
 ];
 function Directions() {
   const { ref, visible } = useInView();
-  const [active, setActive] = (0, import_react6.useState)(0);
-  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("section", { ref, "data-visible": visible, className: "directions", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "container layout-split", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Label, { children: "Направления" }),
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("h2", { className: "directions__title", children: [
+  const [active, setActive] = (0, import_react7.useState)(0);
+  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("section", { ref, "data-visible": visible, className: "directions", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "container layout-split", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Label, { children: "Направления" }),
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("h2", { className: "directions__title", children: [
         "Что мы ",
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("br", { className: "directions__break" }),
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("br", { className: "directions__break" }),
         "проектируем"
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(
         "svg",
         {
           className: "directions__blueprint",
@@ -28842,36 +28989,36 @@ function Directions() {
           stroke: "currentColor",
           "aria-hidden": "true",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
               "path",
               {
                 strokeDasharray: "7 5",
                 d: "M0 125H460M74 21V146M255 0V146M355 35V146M0 50H415"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("g", { strokeWidth: "1.4", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("g", { strokeWidth: "1.4", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
                 "path",
                 {
                   pathLength: "1",
                   d: "M15 125V68Q74 36 133 68V125ZM15 68H133M26 62V48H122V62M26 54H122M40 48V59M56 48V55M74 48V55M92 48V55M109 48V60M15 113L113 68M15 117L121 68M23 108L121 63M116 75V125M124 75V125"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
                 "path",
                 {
                   pathLength: "1",
                   d: "M168 125V23Q181 7 194 23V125ZM168 30H194M168 37H194M159 51H203V61H159ZM159 86H203V96H159ZM182 17V7H255V35M182 17V12H250V35"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
                 "path",
                 {
                   pathLength: "1",
                   d: "M213 125V45Q255 21 297 45V125ZM213 45H297M213 53H297M224 125V55M230 125V55M305 125V88H421V125ZM315 88V75H411V88M315 80H411M330 75V88M355 75V88M380 75V88M393 75V88M347 75V43H363V75M345 43H365V38H345Z"
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
                 "path",
                 {
                   pathLength: "1",
@@ -28879,7 +29026,7 @@ function Directions() {
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
               "path",
               {
                 pathLength: "1",
@@ -28890,10 +29037,10 @@ function Directions() {
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { children: directions.map(({ title, description, project }, i) => {
+    /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { children: directions.map(({ title, description, project }, i) => {
       const open = active === i;
-      return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "directions__item", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("h3", { children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "directions__item", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(
           "button",
           {
             className: "directions__toggle",
@@ -28901,24 +29048,24 @@ function Directions() {
             "aria-controls": "direction-" + i,
             onClick: () => setActive(open ? null : i),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("small", { className: "directions__number", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("small", { className: "directions__number", children: [
                 "0",
                 i + 1
               ] }),
               title,
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Plus, { className: "directions__icon" })
+              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Plus, { className: "directions__icon" })
             ]
           }
         ) }),
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
           "div",
           {
             "aria-hidden": !open,
             id: "direction-" + i,
             className: "directions__panel",
-            children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "directions__clip", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "directions__body", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: "directions__description", children: description }),
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "directions__clip", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "directions__body", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { className: "directions__description", children: description }),
+              /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(
                 Link,
                 {
                   className: "directions__link",
@@ -28926,7 +29073,7 @@ function Directions() {
                   to: "/projects?project=" + project,
                   children: [
                     "Посмотреть пример ",
-                    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(ArrowRight, { size: 17 })
+                    /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(ArrowRight, { size: 17 })
                   ]
                 }
               )
@@ -28939,15 +29086,15 @@ function Directions() {
 }
 
 // src/components/portfolio/Portfolio.tsx
-var import_react8 = __toESM(require_react(), 1);
+var import_react9 = __toESM(require_react(), 1);
 
 // src/components/portfolio/ProjectMap.tsx
-var import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1);
 function ProjectMap({ selected, onSelect }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "project-map", "aria-label": "Выберите город", children: markers.map(({ id, name, x, y, above, group }) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "project-map", "aria-label": "Выберите город", children: markers.map(({ id, name, x, y, above, group }) => {
     const active = selected.cityId === id;
     const next = (group.indexOf(selected) + 1) % group.length;
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
       "button",
       {
         style: {
@@ -28958,7 +29105,7 @@ function ProjectMap({ selected, onSelect }) {
         "aria-pressed": active,
         className: above ? "project-map__pin project-map__pin--above" : "project-map__pin",
         onClick: () => onSelect(group[next]),
-        children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "project-map__city", children: name })
+        children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "project-map__city", children: name })
       },
       id
     );
@@ -28966,7 +29113,7 @@ function ProjectMap({ selected, onSelect }) {
 }
 
 // src/components/portfolio/ProjectList.tsx
-var import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
 function ProjectList({ search, setSearch, onOpen }) {
   const query = search.trim().toLowerCase();
   const results = projects.filter(
@@ -28982,8 +29129,8 @@ function ProjectList({ search, setSearch, onOpen }) {
       project.share
     ].join(" ").toLowerCase().includes(query)
   );
-  return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "project-list fade-in", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "project-list fade-in", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
       "input",
       {
         className: "project-list__search",
@@ -28994,49 +29141,49 @@ function ProjectList({ search, setSearch, onOpen }) {
         onChange: (e) => setSearch(e.target.value)
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("p", { className: "project-list__count", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "project-list__count", children: [
       "Найдено проектов — ",
       results.length
     ] }),
-    results.map((p) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { className: "project-list__button", onClick: () => onOpen(p), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("small", { children: [
+    results.map((p) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { className: "project-list__button", onClick: () => onOpen(p), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("small", { children: [
         "№ ",
         p.id
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { className: "project-list__field", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("b", { children: p.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("small", { className: "project-list__customer", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { className: "project-list__field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: p.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("small", { className: "project-list__customer", children: [
           "Заказчик — ",
           p.customer
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "project-list__field", children: p.location || "Без привязки" }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(ArrowRight, { className: "project-list__arrow" })
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "project-list__field", children: p.location || "Без привязки" }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(ArrowRight, { className: "project-list__arrow" })
     ] }, p.id)),
-    !results.length && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { className: "project-list__button", onClick: () => setSearch(""), children: "Сбросить поиск" })
+    !results.length && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { className: "project-list__button", onClick: () => setSearch(""), children: "Сбросить поиск" })
   ] });
 }
 
 // src/components/portfolio/ProjectSlides.tsx
-var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
 function ProjectSlides({ selected }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "project-slides", children: mapped.map((project) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "project-slides", children: mapped.map((project) => /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(
     "div",
     {
       className: project === selected ? "project-slides__item fade-in" : "project-slides__item",
       "aria-hidden": project !== selected,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("strong", { className: "project-slides__location", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(MapPin, { size: 19 }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("strong", { className: "project-slides__location", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(MapPin, { size: 19 }),
           project.location
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { className: "project-slides__title", children: project.title }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "project-slides__scope", children: project.scope }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("small", { className: "project-slides__customer", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h3", { className: "project-slides__title", children: project.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "project-slides__scope", children: project.scope }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("small", { className: "project-slides__customer", children: [
           "Заказчик — ",
           project.customer
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("small", { children: project.dates })
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("small", { children: project.dates })
       ]
     },
     project.id
@@ -29044,21 +29191,21 @@ function ProjectSlides({ selected }) {
 }
 
 // src/components/ui/Modal.tsx
-var import_react7 = __toESM(require_react(), 1);
-var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
+var import_react8 = __toESM(require_react(), 1);
+var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
 function Modal({
   title,
   children,
   close
 }) {
-  const ref = (0, import_react7.useRef)(null);
-  (0, import_react7.useEffect)(() => {
+  const ref = (0, import_react8.useRef)(null);
+  (0, import_react8.useEffect)(() => {
     const dialog = ref.current;
     if (!dialog) return;
     dialog.showModal();
     return () => dialog.close();
   }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
     "dialog",
     {
       className: "modal",
@@ -29068,9 +29215,9 @@ function Modal({
       onClick: (e) => {
         if (e.target === ref.current) close();
       },
-      children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "modal__body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { className: "icon-button modal__close", "aria-label": "Закрыть", onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(X, {}) }),
-        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h3", { className: "modal__title", children: title }),
+      children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "modal__body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { className: "icon-button modal__close", "aria-label": "Закрыть", onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(X, {}) }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h3", { className: "modal__title", children: title }),
         children
       ] })
     }
@@ -29078,20 +29225,20 @@ function Modal({
 }
 
 // src/components/portfolio/ProjectDetails.tsx
-var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
 function ProjectDetails({ details, standalone, close }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(Modal, { title: details.title, close, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "project-details__description", children: details.description || "Наименование объекта не указано в референс-листе." }),
-    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dl", { className: "project-details", children: Object.entries({
+  return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(Modal, { title: details.title, close, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "project-details__description", children: details.description || "Наименование объекта не указано в референс-листе." }),
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("dl", { className: "project-details", children: Object.entries({
       Проект: "№ " + details.id,
       Заказчик: details.customer,
       "Город на карте": details.point?.name,
       "Место работ": details.locality,
       Объект: details.kind,
       "Состав работ": details.scope,
-      "Своими силами": /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("span", { className: "project-details__share", children: [
+      "Своими силами": /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { className: "project-details__share", children: [
         details.share,
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
           "meter",
           {
             className: "project-details__meter",
@@ -29104,30 +29251,30 @@ function ProjectDetails({ details, standalone, close }) {
       ] }),
       Период: details.dates
     }).map(
-      ([label, value]) => value && /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "project-details__row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dt", { className: "project-details__label", children: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("dd", { className: "project-details__value", children: value })
+      ([label, value]) => value && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "project-details__row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("dt", { className: "project-details__label", children: label }),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("dd", { className: "project-details__value", children: value })
       ] }, label)
     ) }),
-    details.article && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href: details.article, children: "Читать статью" }),
-    /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Button, { href: standalone ? "/contacts" : "#contact", children: "Обсудить похожую задачу" }) })
+    details.article && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { href: details.article, children: "Читать статью" }),
+    /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Button, { href: standalone ? "/contacts" : "#contact", children: "Обсудить похожую задачу" }) })
   ] });
 }
 
 // src/components/portfolio/Portfolio.tsx
-var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
 var slideDuration = 9e3;
 function Portfolio({ standalone = false }) {
   const Title = standalone ? "h1" : "h2";
   const [params] = useSearchParams();
   const example = mapped.find((p) => p.id === Number(params.get("project")));
-  const [selected, setSelected] = (0, import_react8.useState)(
+  const [selected, setSelected] = (0, import_react9.useState)(
     example ?? mapped.find((p) => p.id === 7) ?? mapped[0]
   );
-  const [details, setDetails] = (0, import_react8.useState)(null);
-  const [list, setList] = (0, import_react8.useState)(false);
-  const [search, setSearch] = (0, import_react8.useState)("");
-  const [playing, setPlaying] = (0, import_react8.useState)(
+  const [details, setDetails] = (0, import_react9.useState)(null);
+  const [list, setList] = (0, import_react9.useState)(false);
+  const [search, setSearch] = (0, import_react9.useState)("");
+  const [playing, setPlaying] = (0, import_react9.useState)(
     !example && !matchMedia("(prefers-reduced-motion: reduce)").matches
   );
   const { ref: section, visible } = useInView();
@@ -29136,7 +29283,7 @@ function Portfolio({ standalone = false }) {
     if (!mapped.length) return;
     setSelected(mapped[(index + direction + mapped.length) % mapped.length]);
   }
-  (0, import_react8.useEffect)(() => {
+  (0, import_react9.useEffect)(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const stop = () => {
       if (preference.matches) setPlaying(false);
@@ -29144,7 +29291,7 @@ function Portfolio({ standalone = false }) {
     preference.addEventListener("change", stop);
     return () => preference.removeEventListener("change", stop);
   }, []);
-  (0, import_react8.useEffect)(() => {
+  (0, import_react9.useEffect)(() => {
     if (mapped.length < 2 || !playing || list || !visible || details) return;
     const timer = setTimeout(() => step(1), slideDuration);
     return () => clearTimeout(timer);
@@ -29154,25 +29301,25 @@ function Portfolio({ standalone = false }) {
     setSelected(project);
     setList(false);
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("section", { id: "projects", ref: section, className: "surface-muted portfolio", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "container", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(Label, { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("section", { id: "projects", ref: section, className: "surface-muted portfolio", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "container", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(Label, { children: [
       "Портфолио · Городов на карте — ",
       markers.length
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "section-header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(Title, { className: "section-heading portfolio__title", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "section-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(Title, { className: "section-heading portfolio__title", children: [
         "География проектов ",
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("sup", { className: "portfolio__count", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("sup", { className: "portfolio__count", children: [
           projects.length,
           " проектов"
         ] })
       ] }),
-      selected && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "view-switch", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { className: "view-switch__button", "aria-pressed": !list, onClick: () => setList(false), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Map2, {}),
+      selected && /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "view-switch", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("button", { className: "view-switch__button", "aria-pressed": !list, onClick: () => setList(false), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Map2, {}),
           "Карта"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(
           "button",
           {
             className: "view-switch__button",
@@ -29182,24 +29329,24 @@ function Portfolio({ standalone = false }) {
               setPlaying(false);
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(List, {}),
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(List, {}),
               "Список"
             ]
           }
         )
       ] })
     ] }),
-    list || !selected ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ProjectList, { search, setSearch, onOpen: setDetails }) : /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "portfolio__atlas fade-in", onClick: () => setPlaying(false), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ProjectMap, { selected, onSelect: choose }),
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("article", { className: "portfolio__card", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ProjectSlides, { selected }),
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("button", { className: "text-link portfolio__details", onClick: () => setDetails(selected), children: [
+    list || !selected ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ProjectList, { search, setSearch, onOpen: setDetails }) : /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(import_jsx_runtime25.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "portfolio__atlas fade-in", onClick: () => setPlaying(false), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ProjectMap, { selected, onSelect: choose }),
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("article", { className: "portfolio__card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ProjectSlides, { selected }),
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("button", { className: "text-link portfolio__details", onClick: () => setDetails(selected), children: [
             "О проекте ",
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Plus, { size: 19 })
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Plus, { size: 19 })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "portfolio__controls", children: [
-            playing && visible && !details && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "portfolio__controls", children: [
+            playing && visible && !details && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
               "span",
               {
                 "aria-hidden": "true",
@@ -29208,30 +29355,30 @@ function Portfolio({ standalone = false }) {
               },
               selected.id
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
               "button",
               {
                 className: "icon-button",
                 "aria-label": "Назад",
                 onClick: () => step(-1),
-                children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ArrowLeft, {})
+                children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ArrowLeft, {})
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("span", { children: [
               String(index + 1).padStart(2, "0"),
               " / ",
               mapped.length
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
               "button",
               {
                 className: "icon-button",
                 "aria-label": "Вперёд",
                 onClick: () => step(1),
-                children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ArrowRight, {})
+                children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ArrowRight, {})
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
               "button",
               {
                 className: "icon-button portfolio__play",
@@ -29240,16 +29387,16 @@ function Portfolio({ standalone = false }) {
                   e.stopPropagation();
                   setPlaying(!playing);
                 },
-                children: playing ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Pause, {}) : /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Play, {})
+                children: playing ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Pause, {}) : /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Play, {})
               }
             )
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "portfolio__note", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("p", { className: "portfolio__note", children: [
         "Нажмите на город ещё раз, чтобы увидеть следующий проект в нём.",
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(
           "button",
           {
             className: "portfolio__show-all",
@@ -29262,13 +29409,13 @@ function Portfolio({ standalone = false }) {
               "Посмотреть все ",
               projects.length,
               " проектов ",
-              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(ArrowRight, { size: 16 })
+              /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(ArrowRight, { size: 16 })
             ]
           }
         )
       ] })
     ] }),
-    details && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+    details && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
       ProjectDetails,
       {
         details,
@@ -29280,7 +29427,7 @@ function Portfolio({ standalone = false }) {
 }
 
 // src/components/sections/ProjectStory.tsx
-var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime26 = __toESM(require_jsx_runtime(), 1);
 var projectStages = [
   {
     icon: FilePenLine,
@@ -29297,29 +29444,29 @@ var projectStages = [
 ];
 function ProjectStory() {
   const { ref, visible } = useInView();
-  return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("section", { className: "container project-story", id: "perm", "aria-labelledby": "perm-title", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "project-story__intro", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Label, { children: "Проект в деталях · Пермь" }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h2", { className: "project-story__title", id: "perm-title", children: "Автоматический учёт топлива на складе ГСМ" }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "project-story__description", children: "На действующем складе в Перми требовалось автоматизировать учёт топлива. Мы подключились к проекту дважды — при подготовке документации и на этапе внедрения системы." })
+  return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("section", { className: "container project-story", id: "perm", "aria-labelledby": "perm-title", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "project-story__intro", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Label, { children: "Проект в деталях · Пермь" }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { className: "project-story__title", id: "perm-title", children: "Автоматический учёт топлива на складе ГСМ" }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "project-story__description", children: "На действующем складе в Перми требовалось автоматизировать учёт топлива. Мы подключились к проекту дважды — при подготовке документации и на этапе внедрения системы." })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("ol", { className: "project-story__steps", ref, "data-visible": visible, "aria-label": "Этапы работы над проектом", children: projectStages.map(({ icon: Icon2, period, title, description }, index) => /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("li", { className: "project-story__step", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "project-story__stage", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Icon2, { "aria-hidden": "true", size: 24, strokeWidth: 1.6 }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("ol", { className: "project-story__steps", ref, "data-visible": visible, "aria-label": "Этапы работы над проектом", children: projectStages.map(({ icon: Icon2, period, title, description }, index) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("li", { className: "project-story__step", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "project-story__stage", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Icon2, { "aria-hidden": "true", size: 24, strokeWidth: 1.6 }),
         "Этап ",
         index + 1,
-        /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("span", { className: "project-story__period", children: period })
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "project-story__period", children: period })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h3", { className: "project-story__heading", children: title }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "project-story__description", children: description })
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h3", { className: "project-story__heading", children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "project-story__description", children: description })
     ] }, title)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Button, { children: "Обсудить похожую задачу" })
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Button, { children: "Обсудить похожую задачу" })
   ] });
 }
 
 // src/components/sections/BudgetExample.tsx
-var import_react9 = __toESM(require_react(), 1);
-var import_jsx_runtime26 = __toESM(require_jsx_runtime(), 1);
+var import_react10 = __toESM(require_react(), 1);
+var import_jsx_runtime27 = __toESM(require_jsx_runtime(), 1);
 var equipmentCost = 5362125;
 var estimates = [
   { name: "RS-485", length: 4785, total: 6797625 },
@@ -29327,51 +29474,51 @@ var estimates = [
 ];
 function BudgetExample() {
   const { ref, visible } = useInView();
-  const [mode, setMode] = (0, import_react9.useState)("total");
+  const [mode, setMode] = (0, import_react10.useState)("total");
   const budget = mode === "total";
   const max = Math.max(...estimates.map((item) => item[mode]));
-  return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("section", { className: "budget", id: "estimate", "aria-labelledby": "estimate-title", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "container budget__layout", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "budget__intro", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Label, { children: "Из инженерного блога" }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { className: "budget__title", id: "estimate-title", children: "Как длина кабеля меняет смету" }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("p", { className: "budget__description", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("section", { className: "budget", id: "estimate", "aria-labelledby": "estimate-title", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "container budget__layout", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "budget__intro", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Label, { children: "Из инженерного блога" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h2", { className: "budget__title", id: "estimate-title", children: "Как длина кабеля меняет смету" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("p", { className: "budget__description", children: [
         "Сравнили два варианта системы контроля загазованности для одной нефтебазы. Оборудование стоило одинаково, но дополнительные",
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("strong", { className: "budget__highlight", children: "10 090 м" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("strong", { className: "budget__highlight", children: "10 090 м" }),
         " кабеля вместе с монтажом увеличили смету на ",
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("strong", { className: "budget__highlight", children: "3 027 000 ₽" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("strong", { className: "budget__highlight", children: "3 027 000 ₽" }),
         "."
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("figure", { className: "budget__chart", ref, "data-visible": visible, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("figcaption", { className: "budget__caption", children: "Сравнение двух вариантов" }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("figure", { className: "budget__chart", ref, "data-visible": visible, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("figcaption", { className: "budget__caption", children: "Сравнение двух вариантов" }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(
         "div",
         {
           className: "view-switch budget__switch",
           role: "group",
           "aria-label": "Показатель для сравнения",
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { className: "view-switch__button", "aria-pressed": budget, onClick: () => setMode("total"), children: "Бюджет" }),
-            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { className: "view-switch__button", "aria-pressed": !budget, onClick: () => setMode("length"), children: "Длина кабеля" })
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "view-switch__button", "aria-pressed": budget, onClick: () => setMode("total"), children: "Бюджет" }),
+            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "view-switch__button", "aria-pressed": !budget, onClick: () => setMode("length"), children: "Длина кабеля" })
           ]
         }
       ),
-      estimates.map((item) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "budget__row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "budget__summary", children: [
+      estimates.map((item) => /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "budget__row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "budget__summary", children: [
           item.name,
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("b", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { children: [
             item[mode].toLocaleString("ru-RU"),
             " ",
             budget ? "₽" : "м"
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
           "div",
           {
             className: "budget__bar",
             style: { width: item[mode] / max * 100 + "%" },
-            children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
               "span",
               {
                 className: "budget__equipment",
@@ -29383,10 +29530,10 @@ function BudgetExample() {
           }
         )
       ] }, item.name)),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "budget__legend", "aria-live": "polite", children: budget ? /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "budget__key", children: "Оборудование" }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "budget__key", children: "Кабель и монтаж" })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("b", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "budget__legend", "aria-live": "polite", children: budget ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "budget__key", children: "Оборудование" }),
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "budget__key", children: "Кабель и монтаж" })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("b", { children: [
         "Разница —",
         " ",
         (estimates[1].length - estimates[0].length).toLocaleString(
@@ -29395,55 +29542,55 @@ function BudgetExample() {
         " ",
         "м"
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("small", { className: "budget__disclaimer", children: "Расчёт для одного объекта. Цены взяты из сравнительного анализа." })
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("small", { className: "budget__disclaimer", children: "Расчёт для одного объекта. Цены взяты из сравнительного анализа." })
     ] }),
-    articles.some((article) => article.slug === "gas-control") && /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(Link, { to: "/blog/gas-control", className: "text-link budget__link", children: [
+    articles.some((article) => article.slug === "gas-control") && /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(Link, { to: "/blog/gas-control", className: "text-link budget__link", children: [
       "Разобрать расчёт ",
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ArrowRight, { size: 18 })
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ArrowRight, { size: 18 })
     ] })
   ] }) });
 }
 
 // src/pages/HomePage.tsx
-var import_jsx_runtime27 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime28 = __toESM(require_jsx_runtime(), 1);
 function HomePage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Hero, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "container", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ProjectStats, {}) }),
-    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Benefits, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Directions, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Portfolio, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ProjectStory, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Documents, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(BudgetExample, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Contact, {})
+  return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Hero, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "container", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ProjectStats, {}) }),
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Benefits, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Directions, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Portfolio, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ProjectStory, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Documents, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BudgetExample, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Contact, {})
   ] });
 }
 
 // src/pages/NotFoundPage.tsx
-var import_jsx_runtime28 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime29 = __toESM(require_jsx_runtime(), 1);
 function NotFoundPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("section", { className: "container", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("h1", { children: "Страница не найдена" }),
-    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Button, { href: "/", children: "На главную" })
+  return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("section", { className: "container", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("h1", { children: "Страница не найдена" }),
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Button, { href: "/", children: "На главную" })
   ] });
 }
 
 // src/pages/ProjectsPage.tsx
-var import_jsx_runtime29 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime30 = __toESM(require_jsx_runtime(), 1);
 function ProjectsPage() {
-  return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Portfolio, { standalone: true }),
-    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Contact, {})
+  return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Portfolio, { standalone: true }),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Contact, {})
   ] });
 }
 
 // src/App.tsx
-var import_jsx_runtime30 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime31 = __toESM(require_jsx_runtime(), 1);
 function App() {
   const { pathname, hash, search } = useLocation();
   const path = pathname.replace(/\/$/, "");
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     const title = document.querySelector("main h1")?.textContent;
     document.title = (path && title ? title : "Автоматизация промышленных предприятий") + " — Комплексная автоматизация";
     const target = document.getElementById(hash.slice(1));
@@ -29451,29 +29598,29 @@ function App() {
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [path, hash, search]);
   if (!path && ["#blog", "#about", "#contacts"].includes(hash))
-    return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Navigate, { replace: true, to: "/" + hash.slice(1) });
-  return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Header, {}, path),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("main", { children: /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(Routes, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(HomePage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/about", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(CompanyPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/blog", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(BlogPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/blog/:slug", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ArticlePage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/projects", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ProjectsPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/documents", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(DocumentsPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "/contacts", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ContactsPage, {}) }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(NotFoundPage, {}) })
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Navigate, { replace: true, to: "/" + hash.slice(1) });
+  return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Header, {}, path),
+    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("main", { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Routes, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(HomePage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/about", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(CompanyPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/blog", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(BlogPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/blog/:slug", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ArticlePage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/projects", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ProjectsPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/documents", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(DocumentsPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "/contacts", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ContactsPage, {}) }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(NotFoundPage, {}) })
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Footer, {})
+    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Footer, {})
   ] });
 }
 
 // src/main.tsx
-var import_jsx_runtime31 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime32 = __toESM(require_jsx_runtime(), 1);
 var root = document.getElementById("root");
 if (!root) throw new Error("Не найден контейнер приложения");
 (0, import_client.createRoot)(root).render(
-  /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(App, {}) })
+  /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(App, {}) })
 );
 /*! Bundled license information:
 

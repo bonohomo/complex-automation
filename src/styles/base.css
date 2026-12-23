@@ -26,6 +26,7 @@
   color: var(--ink);
   --ease: cubic-bezier(0.22, 0.75, 0.22, 1);
   scroll-padding-top: 82px;
+  scroll-behavior: smooth;
 }
 
 @media (max-width: 960px) {
