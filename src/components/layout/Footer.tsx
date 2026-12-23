@@ -22,7 +22,7 @@ export function Footer() {
         </div>
         <div className="footer__row">
           <a href="/privacy.html" target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
-          <Analytics />
+          {process.env.YANDEX_METRIKA_ENABLED === "true" && <Analytics />}
         </div>
         <div className="footer__row">
           <small className="footer__legal">© 2026 ООО «Комплексная автоматизация»</small>

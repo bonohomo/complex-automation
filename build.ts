@@ -1,7 +1,9 @@
 import { articles } from "./src/data/articles.ts";
-import { existsSync, copyFileSync, cpSync, mkdirSync, rmSync } from "node:fs";
+import { existsSync, copyFileSync, cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { build, context, type BuildOptions } from "esbuild";
+
+const YANDEX_METRIKA_ENABLED = false;
 
 const pages = [
   "about",
@@ -28,6 +30,7 @@ const options: BuildOptions = {
   minify: !development,
   sourcemap: development,
   define: {
+    "process.env.YANDEX_METRIKA_ENABLED": JSON.stringify(String(YANDEX_METRIKA_ENABLED)),
     "process.env.NODE_ENV": development ? '"development"' : '"production"',
   },
 };
@@ -47,6 +50,10 @@ if (mode === "build") {
   rmSync("dist", { recursive: true, force: true });
   cpSync("public", "dist", { recursive: true });
   await build(options);
+
+  // При смене режима браузер должен запросить новую сборку.
+  const index = readFileSync("dist/index.html", "utf8");
+  writeFileSync("dist/index.html", index.replace("/assets/main.js", "/assets/main.js?v=" + Date.now()));
 
   // При открытии вложенного адреса браузер также должен получить приложение.
   for (const page of pages) {
