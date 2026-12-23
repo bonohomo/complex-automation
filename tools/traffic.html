@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Статистика запросов • Комплексная автоматизация</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:5vw 4vw;background:#f3f5fc;color:#151e40;font:16px/1.55 system-ui}
+header{color:#4145b7;font-weight:650}h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:16px 0}
+p,small{color:#505b75}section{background:white;border:1px solid #d8dded;border-radius:16px;padding:clamp(14px,3vw,30px);margin:18px 0}
+button,input::file-selector-button{font:600 14px system-ui;color:white;background:#4145b7;padding:13px 18px;border:0;border-radius:9px;cursor:pointer;margin-right:12px}
+button:hover,input::file-selector-button:hover{background:#302f7e}input{max-width:100%}strong{font-size:26px;display:block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 3px;border-bottom:1px solid #d8dded;overflow-wrap:anywhere}td:last-child,th:last-child{text-align:right}
+td:nth-child(2){color:#4145b7}summary{cursor:pointer}h2{font-size:20px}
+</style>
+<header>Комплексная автоматизация / Локальный отчёт</header>
+<h1>Запросы страниц сайта</h1>
+<p>Выберите журналы доступа только для complex-automation.ru за непересекающиеся периоды. Файлы обрабатываются в браузере без передачи по сети.</p>
+<section>
+<input id="files" type="file" multiple aria-label="Выбрать журналы доступа">
+<p id="status" role="status">Поддерживаются обычные логи Apache и Nginx в формате Common или Combined, в том числе сжатые gzip.</p>
+<details><summary>Как читать отчёт</summary>
+<p>Выгрузите журнал доступа домена из панели хостинга. Не выбирайте одновременно копии одного журнала или логи разных уровней сервера. Храните их вне публичной папки сайта. После обработки удалите рабочие копии.</p>
+<p>Считаются запросы GET известных страниц с ответом 200 или 304. Дата берётся из журнала без перевода часового пояса. Файлы ресурсов, ошибки и параметры адресов исключаются. По строке браузера отсеивается часть роботов. В формате Common такой строки нет.</p>
+<p>Повторные загрузки учитываются. Переходы внутри React без запроса HTML и просмотры из локального кеша могут не попасть в журнал. Это число запросов, по нему нельзя установить количество людей или долю отказавшихся от Метрики.</p></details>
+</section>
+<section id="report" hidden>
+<strong id="total"></strong><p id="stats"></p>
+<button id="download">Скачать CSV</button>
+<h2>По дням и страницам</h2>
+<table><thead><tr><th>Дата</th><th>Страница</th><th>Запросы</th></tr></thead><tbody></tbody></table>
+</section>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const paths=new Set(['/', '/projects','/contacts','/blog','/about','/documents','/privacy.html','/analytics-consent.html',"/blog/gas-control"]);
+let rows=[];
+async function readFile(file, consume) {
+  let stream=file.stream();
+  const bytes=new Uint8Array(await file.slice(0,2).arrayBuffer());
+  if(bytes[0]===31 && bytes[1]===139) stream=stream.pipeThrough(new DecompressionStream('gzip'));
+  const reader=stream.pipeThrough(new TextDecoderStream()).getReader();
+  let remainder='';
+  while(true){
+    const {value,done}=await reader.read();
+    if(done) break;
+    const lines=(remainder+value).split(/\r?\n/);
+    remainder=lines.pop();
+    if(remainder.length>1048576) throw Error();
+    lines.forEach(consume);
+  }
+  if(remainder) consume(remainder);
+}
+get('files').onchange=async function(){
+  get('report').hidden=true;
+  const files=Array.from(this.files);
+  if(!files.length)return;
+  this.disabled=true;
+  rows=[];
+  const counts=new Map();
+  let lines=0,parsed=0,bots=0,total=0;
+  function consume(line){
+    if(!line.trim())return;
+    lines++;
+    const m=line.match(/\[(\d\d?)\/([A-Za-z]{3})\/(\d{4}):[^\]]+\]\s+"(\S+) (\S+) HTTP\/[\d.]+"\s+(\d{3})\s+(?:\d+|-)(?:\s+"(?:[^"\\]|\\.)*"\s+"((?:[^"\\]|\\.)*)")?/);
+    if(!m)return;
+    const [,day,mon,year,method,url,status,agent='']=m;
+    const month=months.indexOf(mon)+1;
+    if(!month || +day<1 || +day>31)return;
+    parsed++;
+    if(method!=='GET'|| !['200','304'].includes(status))return;
+    const path=url.split(/[?#]/,1)[0].replace(/\/index\.html$/,'/').replace(/\/$/,'')||'/';
+    if(!paths.has(path))return;
+    if(/bot|spider|crawler|slurp|headless|preview|uptime|lighthouse|curl\/|wget\//i.test(agent)){bots++;return}
+    const date=year+'-'+String(month).padStart(2,'0')+'-'+day.padStart(2,'0');
+    const key=date+';'+path;
+    counts.set(key,(counts.get(key)||0)+1);
+    total++;
+  }
+  try{
+    for(const [i,file] of files.entries()){
+      get('status').textContent='Обработка файла '+(i+1)+' из '+files.length+'…';
+      await readFile(file,consume);
+    }
+    get('status').textContent=parsed?'Распознано строк журнала — '+parsed+' из '+lines+'.':'Формат не распознан. Выберите текстовый журнал доступа Common или Combined.';
+    if(!parsed)return;
+    rows=Array.from(counts.keys()).sort().map(key=>[...key.split(';'),counts.get(key)]);
+    get('total').textContent='Запросов страниц — '+total.toLocaleString('ru');
+    get('stats').textContent='Исключено запросов вероятных роботов — '+bots+'. Пропущено нераспознанных строк — '+(lines-parsed)+'.';
+    const tbody=document.querySelector('tbody');
+    tbody.replaceChildren();
+    for(const row of rows){
+      const tr=tbody.insertRow();
+      for(const field of row)tr.insertCell().textContent=field;
+    }
+    get('report').hidden=false;
+    get('download').hidden=!total;
+  }catch{get('status').textContent='Не удалось прочитать журнал. Распакуйте архив и выберите текстовый файл.'}
+  finally{this.disabled=false;this.value=''}
+};
+get('download').onclick=()=>{
+  const text='\uFEFFДата;Страница;Запросы\r\n'+rows.map(row=>row.join(';')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+  a.download='traffic.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+</script></html>

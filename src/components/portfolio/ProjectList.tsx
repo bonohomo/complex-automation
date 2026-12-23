@@ -18,7 +18,7 @@ export function ProjectList({ search, setSearch, onOpen }: ProjectListProps) {
 
   return (
     <div className="project-list fade-in">
-      <input className="project-list__search"
+      <input className="project-list__search ym-disable-keys ym-hide-content"
         placeholder="Проект, город или заказчик"
         aria-label="Поиск по проектам"
         type="search"

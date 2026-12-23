@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 import { X } from "lucide-react";
 import "../../styles/analytics.css";
 
-const key = "ka.analytics.v1";
+const key = "ka.analytics.v2";
 const counter = 115348966;
 type Choice = "allow" | "deny" | null;
 type Ym = ((id: number, method: string, ...args: unknown[]) => void) & {
@@ -16,6 +16,8 @@ const host = window as Window & { ym?: Ym };
 function readChoice(): Choice {
   try {
     const value = JSON.parse(localStorage.getItem(key) || "null")?.choice;
+    if (!value && JSON.parse(localStorage.getItem("ka.analytics.v1") || "null")?.choice === "deny")
+      return "deny";
     if (value === "allow" || value === "deny") return value;
   } catch { /* Хранилище может быть недоступно. */ }
   return null;
@@ -33,8 +35,8 @@ function start() {
     document.head.append(script);
   }
   host.ym(counter, "init", {
-    defer: true, webvisor: false, clickmap: false, trackLinks: false,
-    accurateTrackBounce: false, sendTitle: false, referrer: "",
+    defer: true, webvisor: true, clickmap: true, trackLinks: true,
+    accurateTrackBounce: true, sendTitle: false, referrer: "",
     url: location.origin + location.pathname,
   });
 }
@@ -85,7 +87,10 @@ export function Analytics() {
 
   function save(next: Choice) {
     try {
-      localStorage.setItem(key, JSON.stringify({ choice: next, date: new Date().toISOString() }));
+      if (next !== choice) {
+        localStorage.setItem(key, JSON.stringify({ choice: next, date: new Date().toISOString() }));
+        localStorage.removeItem("ka.analytics.v1");
+      }
     } catch { /* Выбор сохраняется в памяти текущей страницы. */ }
     setChoice(next);
     if (editing) trigger.current?.focus({ preventScroll: true });
@@ -99,11 +104,11 @@ export function Analytics() {
       <aside className="analytics" aria-labelledby="analytics-title" ref={panel} tabIndex={-1}
         onKeyDown={e => { if (e.key === "Escape") save(choice ?? "deny"); }}>
         <div>
-          <strong id="analytics-title">{choice ? enabled ? "Аналитика включена" : "Аналитика отключена" : "Разрешите Яндекс Метрику?"}</strong>
-          <p>С вашего согласия мы используем Яндекс Метрику и файлы cookie, чтобы анализировать посещаемость и улучшать работу сайта.</p>
-          <a href="/analytics-consent.html" target="_blank" rel="noreferrer">Текст согласия</a>
+          <strong id="analytics-title">{choice ? enabled ? "Аналитика включена" : "Аналитика отключена" : "Мы используем cookie"}</strong>
+          <p>С вашего разрешения Яндекс Метрика использует cookie и записывает действия на страницах через Вебвизор. Это помогает нам оценивать посещаемость и улучшать сайт.</p>
+          <a href="/analytics-consent.html" target="_blank" rel="noreferrer">Согласие на обработку данных</a>
           {" · "}
-          <a href="/privacy.html" target="_blank" rel="noreferrer">Политика обработки данных</a>
+          <a href="/privacy.html" target="_blank" rel="noreferrer">Политика конфиденциальности</a>
         </div>
         <div className="analytics-actions">
           <button className="button" onClick={() => save("allow")}>Разрешить</button>

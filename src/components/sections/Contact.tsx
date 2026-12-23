@@ -47,7 +47,7 @@ export function Contact({ standalone = false }: ContactProps) {
           <a className="contact__link" href={"mailto:" + email}>{email}</a>
         </div>
         <form
-          className="contact__form"
+          className="contact__form ym-hide-content"
           onSubmit={prepare}
           onChange={() => {
             setDraft("");
@@ -56,7 +56,7 @@ export function Contact({ standalone = false }: ContactProps) {
         >
           <label className="contact__field">
             Ваше имя
-            <input
+            <input className="ym-disable-keys"
               name="name"
               autoComplete="name"
               required
@@ -66,7 +66,7 @@ export function Contact({ standalone = false }: ContactProps) {
           </label>
           <label className="contact__field">
             Телефон или электронная почта
-            <input
+            <input className="ym-disable-keys"
               name="contact"
               required
               pattern="([^@\s]+@[^@\s]+[.][^@\s]+|\+?([ \(\)\-]*[0-9]){7,15})"
@@ -76,11 +76,11 @@ export function Contact({ standalone = false }: ContactProps) {
           </label>
           <label className="contact__field">
             Предприятие <small>необязательно</small>
-            <input name="company" autoComplete="organization" maxLength={120} />
+            <input className="ym-disable-keys" name="company" autoComplete="organization" maxLength={120} />
           </label>
           <label className="contact__field">
             Задача <small>необязательно</small>
-            <textarea name="task" rows={3} maxLength={500} />
+            <textarea className="ym-disable-keys" name="task" rows={3} maxLength={500} />
           </label>
           <small>
             Данные остаются в браузере до открытия почты или копирования текста.{" "}
@@ -100,19 +100,16 @@ export function Contact({ standalone = false }: ContactProps) {
           ) : (
             <div className="contact__draft">
               <p className="contact__text">{draft}</p>
-              <a
+              <button
+                type="button"
                 className="button"
-                href={
-                  "mailto:" +
-                  email +
-                  "?subject=" +
-                  encodeURIComponent("Консультация по проектированию") +
-                  "&body=" +
-                  encodeURIComponent(draft)
-                }
+                onClick={() => {
+                  const subject = encodeURIComponent("Консультация по проектированию");
+                  window.location.href = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(draft)}`;
+                }}
               >
                 Открыть почту <ArrowUpRight />
-              </a>
+              </button>
               <button
                 className="text-link contact__copy"
                 type="button"
